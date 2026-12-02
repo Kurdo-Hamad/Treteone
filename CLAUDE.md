@@ -386,8 +386,10 @@ repeated. From the mockup, in order:
 6. **Capability grid** — eight items, small placeholder, noun-plus-clause heading,
    three lines.
 7. **Hard-to-find** — navy band, copy left, numbered "what to send" list right
-8. **Brand marquee** — two rows in opposite directions, pause on hover/focus, edge
-   fades; the moving rows are `aria-hidden` with a plain list for assistive tech
+8. **Brand marquee** — two rows in opposite directions, edge fades; the moving
+   rows are `aria-hidden` with a plain list for assistive tech. They keep moving
+   on hover and focus; only the pause/play button stops them (client request,
+   Dec 2026)
 9. **"About our work"** — two cards on the pale band
 
 Nothing animates into existence that was not already readable. Reveals apply only
@@ -848,7 +850,8 @@ One entrance for the site (18px rise, ease-out-expo, 70ms stagger) from
 on screen at load. `.ruled` hairlines draw in. Page-hero and split photos
 drift on scroll (CSS scroll-driven, `animation-timeline` in its own rule).
 Photo tiles scale to 1.05 on hover and keyboard focus. The marquee runs 60s in
-opposite directions and pauses on hover, on focus or with its button.
+opposite directions and stops only with its pause/play button: it keeps
+moving on hover and focus (client request, Dec 2026).
 Reduced motion stops all of it: the hero rests on slide one, the marquee
 wraps into a static list, and nothing reveals.
 
