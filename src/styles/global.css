@@ -334,7 +334,7 @@
     font-family: var(--font-stack-display);
     font-weight: var(--weight-ui);
     font-size: var(--fs-body-sm);
-    line-height: 1.2;
+    line-height: 1.6;
     text-decoration: none;
     cursor: pointer;
     transition: background var(--dur-fast), color var(--dur-fast), scale .12s var(--ease);
@@ -360,7 +360,7 @@
     font-family: var(--font-stack-display);
     font-weight: var(--weight-ui);
     font-size: var(--fs-body-sm);
-    line-height: 1.2;
+    line-height: 1.6;
     text-decoration: none;
     /* The 44px touch target, without moving the drawn rule. */
     position: relative;
@@ -368,7 +368,7 @@
   .tlink::before {
     content: '';
     position: absolute;
-    inset: -12px 0 -8px;
+    inset: -8px 0 -6px;
   }
   .tlink:hover { color: var(--fg-action); }
 

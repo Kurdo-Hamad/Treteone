@@ -12,17 +12,10 @@ export const products: ProductsStrings = {
   'meta.products.description':
     '十二个工业产品大类：自动化、仪器仪表、电气、电机与传动、泵、压缩机、阀门、MRO备件等。',
 
-  // ---- /products page head ------------------------------------------------
-  'products.page.title': '工厂运转所需的一切，一份询价即可。',
-  'products.page.lead':
-    '这些大类用来判断您要的物品是否在我们的供应范围内。我们不备库存，每一项都按您提供的规格报价。',
-  'products.rows.enquire': '询价',
-
   // ---- navy scope band ----------------------------------------------------
   'scope.band.title': '从一个零件到一整套系统',
 
   // ---- list labels ---------------------------------------------------------
-  'products.listLabel': '产品大类',
 
   // ---- design v3 ------------------------------------------------------------
   'products.hero.title': '产品',

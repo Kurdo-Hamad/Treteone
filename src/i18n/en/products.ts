@@ -12,18 +12,8 @@ export const products = {
   'meta.products.description':
     'Twelve industrial product categories sourced from Guangzhou: automation, instrumentation, electrical, motors and drives, pumps, compressors, valves, MRO spares and more.',
 
-  // ---- /products page head (approved mockup, #v-products) -----------------
-  'products.page.title': 'Everything behind the plant, in one enquiry.',
-  'products.page.lead':
-    'Categories tell you whether your item is within scope. Nothing is held in stock, and every line is quoted against the specification you send.',
-  /** The action at the end of every index row. */
-  'products.rows.enquire': 'Enquire',
-
-  // ---- navy scope band on /products (ScopeSteps) --------------------------
+  // ---- photo scope band on /products (PhotoScopeBand) ---------------------
   'scope.band.title': 'From one component to a complete system',
-
-  /** Accessible name of the category list (IndexRows). */
-  'products.listLabel': 'Product categories',
 
   // ---- design v3 (reference/design-v3/products.html) ----------------------
   'products.hero.title': 'Products',

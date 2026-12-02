@@ -31,8 +31,8 @@ export const scopeStages: readonly ScopeStage[] = [
     slug: 'component',
     name: { en: 'Component', zh: '零件' },
     description: {
-      en: 'A bearing, a seal, a sensor — identified from a photograph or a worn original.',
-      zh: '一只轴承、一套密封、一个传感器——凭照片或磨损的旧件即可确认。',
+      en: 'A bearing, a seal, a sensor, identified from a photograph or a worn original.',
+      zh: '一只轴承、一套密封、一个传感器，凭照片或磨损的旧件即可确认。',
     },
     image: imgComponent,
   },

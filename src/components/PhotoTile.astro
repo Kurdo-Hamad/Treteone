@@ -62,6 +62,9 @@ const hasMedia = Astro.slots.has('media');
 
   .ptile__title {
     margin: 20px 0 6px;
+    /* Tile titles are short and set in a narrow column: balance moves the
+       ampersand to the second line ("Instrumentation / & measurement"). */
+    text-wrap: pretty;
     color: var(--fg-heading);
   }
   .ptile--card .ptile__title {
