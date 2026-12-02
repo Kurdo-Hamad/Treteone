@@ -11,12 +11,7 @@ export const sourcing = {
   'meta.sourcing.description':
     'Obsolete, discontinued and unmarked industrial parts. Send a part number, a nameplate photo or a BOQ and we investigate it. How an enquiry is handled, in five steps.',
 
-  // ---- /sourcing page head (approved mockup, #v-sourcing) -----------------
-  'sourcing.page.title': 'How a part with no working reference gets traced.',
-  'sourcing.page.lead':
-    'An enquiry usually reaches us after the obvious routes have failed. The work is methodical rather than mysterious: establish what the item actually is, then establish who still makes something that satisfies the same duty.',
-
-  // ---- the four definition blocks -----------------------------------------
+  // ---- "What we check": the four blocks -----------------------------------------
   'sourcing.def.superseded.title': 'Superseded references',
   'sourcing.def.superseded.body':
     'Manufacturers renumber, and ranges move between brands after an acquisition. A reference that returns nothing today was often valid two or three revisions ago, and the current equivalent is usually reachable from the original.',
@@ -41,7 +36,7 @@ export const sourcing = {
   'sourcing.what.boq': 'Excel bill of quantities or a multi-line list',
   'sourcing.what.description': 'A written description, if that is all there is',
 
-  // ---- five-step process (ProcessSteps) -----------------------------------
+  // ---- five-step process (StepColumns) -----------------------------------
   'process.title': 'After you send it',
   /** n is the step number ("1"). */
   'process.stepLabel': (n: string) => `Step ${n}`,

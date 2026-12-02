@@ -1,13 +1,13 @@
 {
-  "hash": "c881372e44823c92",
-  "generated": "2026-12-02T11:28:30.335Z",
-  "glyphCount": 681,
+  "hash": "0edeec4b9aa8d124",
+  "generated": "2026-12-02T11:30:39.819Z",
+  "glyphCount": 680,
   "weightRange": [
     400,
     700
   ],
-  "woff2Bytes": 168700,
-  "cssBytes": 6498,
+  "woff2Bytes": 168916,
+  "cssBytes": 6490,
   "codepoints": [
     12289,
     12290,
@@ -595,7 +595,6 @@
     36141,
     36152,
     36164,
-    36208,
     36215,
     36229,
     36275,

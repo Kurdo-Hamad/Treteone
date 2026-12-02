@@ -1,7 +1,7 @@
 import type { Localised } from '~/i18n/ui';
 
 /**
- * The 5 sourcing steps (CLAUDE.md §3), shown on /sourcing by ProcessSteps.
+ * The 5 sourcing steps (CLAUDE.md §3), shown on /sourcing by StepColumns.
  * Wording is the approved mockup's, verbatim ("What happens after you press
  * send."). The older ProcessTimeline component reads the same array.
  *
@@ -37,7 +37,7 @@ export const processSteps: readonly ProcessStep[] = [
     slug: 'verify',
     name: { en: 'Verify', zh: '核验' },
     description: {
-      en: 'Specification, available documentation and the supplier itself are checked before a price is issued.',
+      en: 'Specification, documentation and the supplier itself are checked before a price is issued.',
       zh: '在报价之前，核对规格、可获得的技术文件以及供应商本身。',
     },
   },
@@ -45,7 +45,7 @@ export const processSteps: readonly ProcessStep[] = [
     slug: 'quote',
     name: { en: 'Quote', zh: '报价' },
     description: {
-      en: 'Price and lead time, with any equivalent marked as an equivalent and the trade-off stated plainly.',
+      en: 'Price and lead time, with any equivalent marked as one and the trade-off stated plainly.',
       zh: '提供价格和交期；任何替代件都明确标注为替代件，并直接说明取舍。',
     },
   },

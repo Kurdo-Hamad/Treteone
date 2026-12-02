@@ -12,12 +12,7 @@ export const sourcing: SourcingStrings = {
   'meta.sourcing.description':
     '停产、淘汰及无标识的工业备件。发送部件号、铭牌照片或清单，我们来查。询价处理的五个步骤。',
 
-  // ---- /sourcing page head ------------------------------------------------
-  'sourcing.page.title': '没有可用型号的部件，如何追溯。',
-  'sourcing.page.lead':
-    '询价到我们这里时，常规渠道通常已经走不通了。这项工作靠的是方法，而不是运气：先确定这个物品究竟是什么，再确定谁仍在生产能满足同样工况的产品。',
-
-  // ---- the four definition blocks -----------------------------------------
+  // ---- "What we check": the four blocks -----------------------------------------
   'sourcing.def.superseded.title': '已被替代的型号',
   'sourcing.def.superseded.body':
     '制造商会重新编号，产品系列也会在并购后转到别的品牌。今天查不到的型号，往往在两三个版本之前还是有效的，从原始型号通常可以追到现行的对应型号。',

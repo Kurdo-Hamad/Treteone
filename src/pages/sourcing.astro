@@ -1,25 +1,29 @@
 ---
-import DefinitionGrid from '~/components/DefinitionGrid.astro';
-import PageHead from '~/components/PageHead.astro';
-import { pageImage } from '~/data/standIns';
-import ProcessSteps from '~/components/ProcessSteps.astro';
+import NavyListBand from '~/components/NavyListBand.astro';
+import PageHero from '~/components/PageHero.astro';
+import Statement from '~/components/Statement.astro';
+import StepColumns from '~/components/StepColumns.astro';
 import { quoteHref } from '~/data/navigation';
 import { processSteps } from '~/data/process';
+import { pageImage } from '~/data/standIns';
 import { getLangFromUrl, localisePath, pick, useTranslations } from '~/i18n/ui';
 import Base from '~/layouts/Base.astro';
 
 /**
- * /sourcing — page head, four definition blocks, the navy "what to send"
- * band, then the five-step process (CLAUDE.md §3; mockup #v-sourcing).
+ * /sourcing — design v3 (reference/design-v3/sourcing.html, CLAUDE.md §17):
+ * page hero ("Hard-to-find parts") → statement → "What we check" (h2 in
+ * columns 1–3, four blocks in a 2×2 grid from column 4) → navy "Send
+ * whatever you have." band → "After you send it", five step columns. No
+ * closing call to action: the navy band carries it.
  *
- * Rendered for both languages: src/pages/zh/sourcing.astro renders this file,
- * and every string resolves from the route's language.
+ * Rendered for both languages: src/pages/zh/sourcing.astro renders this
+ * file, and every string resolves from the route's language.
  */
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const definitions = [
+const checks = [
   { title: t('sourcing.def.superseded.title'), body: t('sourcing.def.superseded.body') },
   { title: t('sourcing.def.nameplate.title'), body: t('sourcing.def.nameplate.body') },
   { title: t('sourcing.def.equivalents.title'), body: t('sourcing.def.equivalents.body') },
@@ -42,72 +46,74 @@ const steps = processSteps.map((step, i) => ({
 ---
 
 <Base title={t('meta.sourcing.title')} description={t('meta.sourcing.description')}>
-  <PageHead
-    title={t('sourcing.page.title')}
-    lead={t('sourcing.page.lead')}
-    image={pageImage('sourcing')?.image}
-  >
-    <DefinitionGrid items={definitions} />
-  </PageHead>
+  <PageHero
+    title={t('sourcing.hero.title')}
+    lead={t('sourcing.hero.lead')}
+    image={pageImage('sourcing')}
+  />
 
-  <section class="navy" aria-labelledby="send-title">
-    <div class="wrap sec">
-      <div class="split">
-        <div>
-          <h2 id="send-title">{t('sourcing.what.title')}</h2>
-          <p class="lead split__lead">{t('sourcing.what.lead')}</p>
-          <p class="split__cta">
-            <a class="btn" href={localisePath(quoteHref, lang)}>{t('sourcing.what.cta')}</a>
-          </p>
-        </div>
-        <ol class="checklist">
-          {
-            toSend.map((item) => <li>{item}</li>)
-          }
-        </ol>
+  <Statement text={t('sourcing.statement')} />
+
+  <section aria-labelledby="check-title">
+    <div class="wrap grid12 check">
+      <h2 class="c-1-3 check__title" id="check-title">{t('sourcing.check.heading')}</h2>
+      <div class="c-4-rest check__grid">
+        {
+          checks.map((check) => (
+            <div class="check__item ruled">
+              <h3 class="check__name">{check.title}</h3>
+              <p class="body check__body">{check.body}</p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <section class="wrap sec" aria-labelledby="process-title">
-    <h2 id="process-title">{t('process.title')}</h2>
-    <ProcessSteps steps={steps} />
+  <NavyListBand
+    id="send-title"
+    title={t('sourcing.what.title')}
+    lead={t('sourcing.what.lead')}
+    cta={t('sourcing.what.cta')}
+    href={localisePath(quoteHref, lang)}
+    items={toSend}
+    listLabel={t('home.htf.listLabel')}
+  />
+
+  <section aria-labelledby="process-title">
+    <div class="wrap process">
+      <h2 id="process-title" class="process__title">{t('process.title')}</h2>
+      <StepColumns steps={steps} />
+    </div>
   </section>
 </Base>
 
 <style>
-  /* Mockup .split: copy left, list right; one column below 960px. */
-  .split {
+  .check {
+    row-gap: 40px;
+    padding-bottom: var(--sec-y);
+  }
+  .check__title { min-width: 220px; }
+  .check__grid {
     display: grid;
-    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-    gap: clamp(26px, 4vw, 60px);
-    align-items: center;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 56px 48px;
   }
-  .split__lead {
-    margin-top: 18px;
+  .check__item {
+    min-width: 0;
+    padding-top: 24px;
   }
-  .split__cta {
-    margin-top: 24px;
+  .check__name {
+    margin-bottom: 12px;
+    font-size: var(--fs-item);
+    line-height: 1.15;
+    letter-spacing: -.02em;
   }
+  .check__body { font-size: var(--fs-body-sm); }
 
-  /* The "what to send" list, on navy. A set, not a sequence: no numbers.
-     Each row stands on the shared ruled-entry hairline (global.css). */
-  .checklist {
-    list-style: none;
-    margin: 26px 0 0;
-    padding: 0;
-    border-top: 1px solid var(--line-dark);
+  .process {
+    padding-top: var(--sec-y);
+    padding-bottom: clamp(96px, 10vw, 160px);
   }
-  .checklist li {
-    padding: 18px 0;
-    font-size: var(--fs-lead);
-    line-height: 1.45;
-    color: var(--on-dark-1);
-  }
-
-  @media (max-width: 60rem) {
-    .split {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
+  .process__title { margin-bottom: 56px; }
 </style>
