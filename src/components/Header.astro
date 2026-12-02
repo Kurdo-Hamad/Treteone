@@ -1,5 +1,4 @@
 ---
-import Icon from '~/components/Icon.astro';
 import { company } from '~/data/company';
 import { homeHref, primaryNav, quoteHref } from '~/data/navigation';
 import {
@@ -11,14 +10,17 @@ import {
 } from '~/i18n/ui';
 
 /**
- * Masthead, from the approved mockup (reference/mockup.html).
+ * Masthead (design v3, CLAUDE.md §17). Navy, 76px, sticky:
  *
- * One row, solid navy, sticky:  logo slot · nav (right) · language · quote pill.
- * Below 960px the nav folds into a hamburger and a drawer under the bar.
+ *   TRETEONE.                Home Products … About 中文   [Request a quote]
+ *
+ * Below 900px the nav folds into a "Menu" button that opens the drawer. A
+ * short "Quote" button stays in the bar on phones (§13: the phone is the
+ * primary visitor; client decision, 2 Dec 2026), and "Request a quote" leads
+ * the drawer.
  *
  * The language control is a real link to the real route in the other
- * language (§2), never a button that swaps text in place. The mockup has no
- * language control; it is added here because the site is bilingual.
+ * language (§2), never a button that swaps text in place.
  */
 
 const lang = getLangFromUrl(Astro.url);
@@ -35,57 +37,54 @@ const other =
     ? { ...otherRaw, href: localisePath(homeHref, otherRaw.lang) }
     : otherRaw;
 const quote = localisePath(quoteHref, lang);
+const nav = primaryNav.map((item) => {
+  const href = localisePath(item.href, lang);
+  return { href, label: t(item.key), current: isCurrent(href) };
+});
 ---
 
 <header class="masthead" data-header>
-  <div class="wrap mast-top">
+  <div class="wrap bar">
     {/*
       ===== LOGO SLOT =====
-      A fixed-height box: 34px tall, 28px on phones. Width is free.
-      To use the real logo, replace the <span class="brand-mark"> below with
+      To use the real logo, replace the <span class="mark"> below with
         <img src="/treteone-logo.svg" alt="" />   or an inline <svg>.
-      The img/svg inherits the slot's height (height: 100%, width: auto), so
-      the bar does not move. Keep alt="" — the link's aria-label already names
-      the company. The SVG must contain real vector paths (CLAUDE.md §10).
+      The img/svg takes the slot's height (24px), so the bar does not move.
+      Keep alt="" — the link's aria-label already names the company. The SVG
+      must contain real vector paths (CLAUDE.md §10).
     */}
     <a class="brand" href={localisePath(homeHref, lang)} aria-label={t('nav.home')}>
-      <span class="brand-mark" aria-hidden="true">{company.tradingName}<i>.</i></span>
+      <span class="mark" aria-hidden="true">{company.tradingName}<i>.</i></span>
     </a>
 
-    <nav class="mast-nav" aria-label={t('nav.label')}>
+    <nav class="nav" aria-label={t('nav.label')}>
       {
-        primaryNav.map((item) => {
-          const href = localisePath(item.href, lang);
-          return (
-            <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
-              {t(item.key)}
-            </a>
-          );
-        })
+        nav.map((item) => (
+          <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+      {
+        other && (
+          <a
+            href={other.href}
+            hreflang={other.hreflang}
+            lang={other.hreflang}
+            aria-label={t('lang.switchTo')(languages[other.lang].label)}
+          >
+            {languages[other.lang].short}
+          </a>
+        )
       }
     </nav>
 
-    {
-      other && (
-        <a
-          class="lang"
-          href={other.href}
-          hreflang={other.hreflang}
-          lang={other.hreflang}
-          aria-label={t('lang.switchTo')(languages[other.lang].label)}
-        >
-          {languages[other.lang].short}
-        </a>
-      )
-    }
-
-    <a class="pill" href={quote} aria-current={isCurrent(quote) ? 'page' : undefined}>
+    <a class="quote" href={quote} aria-current={isCurrent(quote) ? 'page' : undefined}>
       <span class="lg">{t('cta.quote')}</span><span class="sm">{t('cta.quoteShort')}</span>
-      <Icon name="arrow-right" />
     </a>
 
     <button
-      class="burger"
+      class="menu"
       type="button"
       aria-controls="site-drawer"
       aria-expanded="false"
@@ -94,22 +93,19 @@ const quote = localisePath(quoteHref, lang);
       data-label-open={t('nav.openMenu')}
       data-label-close={t('nav.closeMenu')}
     >
-      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      {t('nav.menu')}
     </button>
   </div>
 
-
   <div class="drawer" id="site-drawer" data-header-drawer>
     <nav class="wrap" aria-label={t('nav.label')}>
+      <a class="btn drawer__quote" href={quote}>{t('cta.quote')}</a>
       {
-        primaryNav.map((item) => {
-          const href = localisePath(item.href, lang);
-          return (
-            <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
-              {t(item.key)}
-            </a>
-          );
-        })
+        nav.map((item) => (
+          <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
       }
       {
         other && (
@@ -118,7 +114,6 @@ const quote = localisePath(quoteHref, lang);
           </a>
         )
       }
-      <a class="cta" href={quote}>{t('cta.quote')}</a>
     </nav>
   </div>
 </header>
@@ -128,11 +123,12 @@ const quote = localisePath(quoteHref, lang);
 </script>
 
 <style>
-  /* The masthead is a navy ground: it sets its own roles, so the focus ring
-     inside it is cyan-light (§4, §11) without any extra class. */
+  /* The masthead is a navy ground: it sets its own roles (focus ring
+     cyan-light, §4, §11). */
   .masthead {
     --focus: var(--focus-dark);
-    --fg-link: var(--text-link-dark);
+    --fg-action: var(--on-dark-1);
+    --border-control: var(--on-dark-line);
 
     position: sticky;
     top: 0;
@@ -143,25 +139,21 @@ const quote = localisePath(quoteHref, lang);
     color: var(--text-inverse);
   }
 
-  .mast-top {
+  .bar {
     display: flex;
     align-items: center;
-    gap: clamp(16px, 2.4vw, 34px);
-    padding-block: 15px;
-    transition: padding-block .22s var(--ease);
-  }
-  .masthead.is-stuck .mast-top {
-    padding-block: 9px;
+    gap: 12px 36px;
+    min-height: var(--header-h);
   }
 
-  /* -- logo slot ------------------------------------------------------------ */
+  /* -- wordmark / logo slot --------------------------------------------------- */
   .brand {
     display: flex;
     align-items: center;
-    flex: 0 0 auto;
-    height: var(--logo-h);
-    text-decoration: none;
+    flex: none;
+    height: 24px;
     color: inherit;
+    text-decoration: none;
   }
   .brand :global(img),
   .brand :global(svg) {
@@ -169,154 +161,83 @@ const quote = localisePath(quoteHref, lang);
     height: 100%;
     width: auto;
   }
-  /* Text wordmark placeholder — remove when the logo artwork arrives. */
-  .brand-mark {
+  .mark {
     font-family: var(--font-stack-display);
-    font-weight: 700;
-    font-size: 1.3rem;
-    letter-spacing: .1em;
+    font-weight: var(--weight-mark);
+    font-size: 1.125rem;
+    letter-spacing: var(--tracking-mark);
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .brand-mark i {
+  .mark i {
     font-style: normal;
     color: var(--color-cyan);
   }
 
-  /* -- nav ------------------------------------------------------------------ */
-  .mast-nav {
+  /* -- nav --------------------------------------------------------------------- */
+  .nav {
     display: flex;
-    align-items: center;
-    gap: clamp(14px, 1.9vw, 26px);
+    flex-wrap: wrap;
+    gap: 4px 30px;
     margin-left: auto;
     font-family: var(--font-stack-display);
-    font-weight: 500;
+    font-weight: var(--weight-display);
     font-size: var(--fs-small);
   }
-  .mast-nav a {
-    position: relative;
-    color: var(--on-dark-2);
-    text-decoration: none;
-    padding-block: 6px;
-    white-space: nowrap;
-    transition: color .16s;
-  }
-  /* Underline grows from the left on hover; the current page holds it in
-     cyan. Not colour alone — the current page is also full white. */
-  .mast-nav a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background: var(--on-dark-3);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .35s var(--ease-out-expo);
-  }
-  .mast-nav a:hover {
-    color: var(--text-inverse);
-  }
-  .mast-nav a:hover::after {
-    transform: none;
-  }
-  .mast-nav a[aria-current='page'] {
-    color: var(--text-inverse);
-  }
-  .mast-nav a[aria-current='page']::after {
-    background: var(--color-cyan);
-    transform: none;
-  }
-
-  /* -- language ------------------------------------------------------------- */
-  .lang {
-    font-family: var(--font-stack-display);
-    font-weight: 500;
-    font-size: var(--fs-small);
-    color: var(--on-dark-2);
+  .nav a {
+    padding-block: 0 4px;
+    border-bottom: 1px solid transparent;
+    color: var(--on-dark-4);
     text-decoration: none;
     white-space: nowrap;
-    padding: 6px 0 6px clamp(14px, 1.9vw, 26px);
-    border-left: 1px solid var(--rule-dark);
-    transition: color .16s;
+    transition: color var(--dur-fast), border-color var(--dur-fast);
   }
-  .lang:hover {
-    color: var(--text-inverse);
+  .nav a:hover { color: var(--on-dark-1); }
+  /* The current page: white, with a 1px rule — not colour alone. */
+  .nav a[aria-current='page'] {
+    color: var(--on-dark-1);
+    border-bottom-color: currentColor;
   }
 
-  /* -- quote button (class name kept from the pill it replaced) ------------- */
-  .pill {
+  /* -- quote button ---------------------------------------------------------- */
+  .quote {
     display: inline-flex;
     align-items: center;
-    gap: .55em;
-    flex: 0 0 auto;
+    flex: none;
     min-height: 44px;
-    padding: 10px 18px;
-    border: 1px solid var(--on-dark-line);
+    padding: 11px 18px;
     border-radius: var(--radius);
-    font-family: var(--font-stack-display);
-    font-weight: 600;
-    font-size: var(--fs-small);
-    color: var(--text-inverse);
-    text-decoration: none;
-    transition: background .15s, color .15s, border-color .15s;
-  }
-  .pill:hover,
-  .pill[aria-current='page'] {
-    background: var(--color-cyan);
-    border-color: var(--color-cyan);
+    background: var(--color-white);
     color: var(--color-navy);
+    font-family: var(--font-stack-display);
+    font-weight: var(--weight-ui);
+    font-size: var(--fs-small);
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background var(--dur-fast);
   }
-  .pill .sm {
-    display: none;
-  }
+  .quote:hover,
+  .quote[aria-current='page'] { background: var(--surface-pale-hover); }
+  .quote .sm { display: none; }
 
-  /* -- hamburger ------------------------------------------------------------ */
-  .burger {
+  /* -- menu button ----------------------------------------------------------- */
+  .menu {
     display: none;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    /* 44px target — the phone is the primary visitor (§13). */
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    background: none;
+    flex: none;
+    min-height: 44px;
+    padding: 10px 14px;
     border: 1px solid var(--on-dark-line);
     border-radius: var(--radius);
-    color: var(--text-inverse);
+    background: none;
+    color: var(--on-dark-1);
+    font: var(--weight-ui) var(--fs-small) / 1.2 var(--font-stack-display);
     cursor: pointer;
-    transition: border-color .16s, background .16s;
+    transition: border-color var(--dur-fast), background var(--dur-fast);
   }
-  .burger:hover {
-    border-color: var(--text-inverse);
-  }
-  .bars {
-    position: relative;
-    display: block;
-    width: 20px;
-    height: 14px;
-  }
-  .bars i {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: currentColor;
-    transition: transform .26s ease, opacity .16s ease, top .26s ease;
-  }
-  .bars i:nth-child(1) { top: 0; }
-  .bars i:nth-child(2) { top: 6px; }
-  .bars i:nth-child(3) { top: 12px; }
-  .burger[aria-expanded='true'] {
-    background: var(--on-dark-tint);
-  }
-  .burger[aria-expanded='true'] .bars i:nth-child(1) { top: 6px; transform: rotate(45deg); }
-  .burger[aria-expanded='true'] .bars i:nth-child(2) { opacity: 0; }
-  .burger[aria-expanded='true'] .bars i:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+  .menu:hover { border-color: var(--on-dark-1); }
+  .menu[aria-expanded='true'] { background: var(--on-dark-tint); }
 
-  /* -- drawer --------------------------------------------------------------- */
+  /* -- drawer ------------------------------------------------------------------ */
   .drawer {
     display: none;
     background: var(--color-navy-2);
@@ -331,80 +252,64 @@ const quote = localisePath(quoteHref, lang);
     from { opacity: 0; transform: translateY(-8px); }
     to { opacity: 1; transform: none; }
   }
-  .drawer a {
+  .drawer nav {
+    display: flex;
+    flex-direction: column;
+    padding-block: 20px 24px;
+  }
+  .drawer a:not(.btn) {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     min-height: 56px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--rule-dark);
-    color: var(--text-inverse);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--on-dark-rule);
+    color: var(--on-dark-1);
     text-decoration: none;
     font-family: var(--font-stack-display);
-    font-weight: 500;
-    font-size: var(--fs-lead);
-  }
-  /* A drawn chevron, not a text arrow. */
-  .drawer a::after {
-    content: '';
-    width: 8px;
-    height: 8px;
-    margin-right: 4px;
-    border-top: 1.6px solid var(--color-cyan);
-    border-right: 1.6px solid var(--color-cyan);
-    transform: rotate(45deg);
+    font-weight: var(--weight-display);
+    font-size: var(--fs-group);
   }
   .drawer a[aria-current='page'] {
-    color: var(--color-cyan-light);
+    text-decoration: underline;
+    text-underline-offset: .3em;
   }
-  .drawer .cta {
-    justify-content: center;
-    gap: .5em;
-    margin: 18px 0 22px;
-    padding: 14px;
-    border-bottom: 0;
-    border-radius: var(--radius);
-    background: var(--color-cyan);
+  .drawer__quote {
+    /* White fill on the navy drawer, like the bar's own quote button. */
+    background: var(--color-white);
     color: var(--color-navy);
-    font-weight: 600;
-    font-size: var(--fs-body);
+    margin-bottom: 12px;
   }
-  .drawer .cta::after {
-    border-color: var(--color-navy);
-  }
-
-  /* -- breakpoints (mockup order: 960, then 700) ---------------------------- */
-  @media (max-width: 60rem) {
-    .mast-top { gap: 12px; }
-    .mast-nav { display: none; }
-    .lang { margin-left: auto; padding-left: 0; border-left: 0; }
-    .pill { padding: 10px 14px; }
-    .pill .lg { display: none; }
-    .pill .sm { display: inline; }
-    .burger { display: inline-flex; }
+  .drawer__quote:hover {
+    background: var(--surface-pale-hover);
+    color: var(--color-navy);
   }
 
-  @media (max-width: 43.75rem) {
-    .brand { height: var(--logo-h-sm); }
-    .brand-mark { font-size: 1.15rem; letter-spacing: .08em; }
+  /* -- breakpoints ------------------------------------------------------------ */
+  @media (max-width: 56.25rem) {
+    .nav { display: none; }
+    .quote { margin-left: auto; }
+    .menu { display: inline-flex; align-items: center; }
+    .bar { gap: 12px; }
   }
-
-  /* Phones: the bar holds logo, pill and burger only; the language link
-     moves into the drawer, which always carries it. */
+  /* Phones: the short label keeps wordmark, Quote and Menu on one line. */
   @media (max-width: 35rem) {
-    .lang { display: none; }
-    .pill { margin-left: auto; }
+    .quote { padding-inline: 14px; }
+    .quote .lg { display: none; }
+    .quote .sm { display: inline; }
   }
-
-  /* Very narrow (a 320px phone, or a large browser text size): the bar holds
-     the wordmark and the menu only; the drawer carries the quote button. */
+  /* A 320px phone: tighter spacing so all three still fit. */
   @media (max-width: 22rem) {
-    .pill { display: none; }
-    .burger { margin-left: auto; }
+    .bar { gap: 8px; }
+    .quote, .menu { padding-inline: 10px; }
   }
-
-  @media (min-width: 60.0625rem) {
-    /* The drawer is a mobile affordance. If the window widens while it is
+  /* Very narrow (a 320px phone at a large text size): wordmark and Menu
+     only; the drawer leads with the quote button. */
+  @media (max-width: 18.75rem) {
+    .quote { display: none; }
+    .menu { margin-left: auto; }
+  }
+  @media (min-width: 56.3125rem) {
+    /* The drawer is a phone affordance. If the window widens while it is
        open, hide it rather than leave it stuck under a full nav. */
     .drawer.is-open { display: none; }
   }

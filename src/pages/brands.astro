@@ -1,26 +1,48 @@
 ---
-import BrandDirectory from '~/components/BrandDirectory.astro';
-import PageHead from '~/components/PageHead.astro';
+import ClosingCTA from '~/components/ClosingCTA.astro';
+import PageHero from '~/components/PageHero.astro';
+import Statement from '~/components/Statement.astro';
+import TypeWall from '~/components/TypeWall.astro';
+import { quoteHref } from '~/data/navigation';
 import { pageImage } from '~/data/standIns';
-import { getLangFromUrl, useTranslations } from '~/i18n/ui';
+import { getLangFromUrl, localisePath, useTranslations } from '~/i18n/ui';
 import Base from '~/layouts/Base.astro';
 
 /**
- * /brands — page head, then one filterable brand directory (CLAUDE.md §3, §9;
- * approved mockup #v-brands). The trademark note was removed at the client's
- * request, Nov 2026.
- * §13 — the wording stays "Brands we source"; nothing implies authorisation.
+ * /brands — design v3 (reference/design-v3/brands.html, CLAUDE.md §9, §17):
+ * page hero → statement → the type wall (filter tabs, search, three
+ * discipline groups) → "Not on the list?" closing call to action.
+ *
+ * §9 / §13 — the h1 is "Brands we source" (the mockup's "Brands" loses to
+ * the fixed wording). Nothing here implies authorisation.
  */
 
-const t = useTranslations(getLangFromUrl(Astro.url));
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <Base title={t('meta.brands.title')} description={t('meta.brands.description')}>
-  <PageHead
-    title={t('brands.title')}
-    lead={t('brands.lede')}
-    image={pageImage('brands')}
-  >
-    <BrandDirectory />
-  </PageHead>
+  <PageHero title={t('brands.heading')} lead={t('brands.hero.lead')} image={pageImage('brands')} />
+
+  <Statement text={t('brands.statement')} />
+
+  <section aria-label={t('brands.heading')}>
+    <div class="wrap wall">
+      <TypeWall />
+    </div>
+  </section>
+
+  <ClosingCTA
+    id="closing-title"
+    title={t('brands.none.title')}
+    body={t('brands.none.body')}
+    cta={t('brands.none.link')}
+    href={localisePath(quoteHref, lang)}
+  />
 </Base>
+
+<style>
+  .wall {
+    padding-bottom: clamp(80px, 9vw, 120px);
+  }
+</style>

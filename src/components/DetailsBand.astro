@@ -1,0 +1,100 @@
+---
+import { company, mailHref, telHref } from '~/data/company';
+import { getLangFromUrl, languages, useTranslations } from '~/i18n/ui';
+
+/**
+ * Company details on /about (design v3): a navy band, four cells on
+ * hairlines — registered name, office, 办公地址, contact. Every fact comes
+ * from src/data/company.ts; nothing here is typed in (§1, §12). The business
+ * licence number has not been supplied and is shown nowhere.
+ */
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+// Text in the other script gets its own lang, so it is read and shaped right.
+const latinLang = lang === 'en' ? undefined : 'en';
+const hanziLang = lang === 'zh' ? undefined : languages.zh.htmlLang;
+---
+
+<section class="details navy" aria-labelledby={id}>
+  <div class="wrap details__in">
+    <div class="details__head">
+      <h2 id={id}>{t('about.details.heading')}</h2>
+      <p class="details__note">{t('about.details.note')}</p>
+    </div>
+    <dl class="details__grid">
+      <div class="details__cell ruled">
+        <dt class="label">{t('about.details.name')}</dt>
+        <dd lang={latinLang}>{company.registeredName}</dd>
+      </div>
+      <div class="details__cell ruled">
+        <dt class="label">{t('about.details.office')}</dt>
+        <dd lang={latinLang}>{company.address.latin}</dd>
+      </div>
+      <div class="details__cell ruled">
+        <dt class="label" lang={hanziLang}>{t('about.details.officeZh')}</dt>
+        <dd lang={hanziLang}>{company.address.hanzi}</dd>
+      </div>
+      <div class="details__cell ruled">
+        <dt class="label">{t('about.details.contact')}</dt>
+        <dd>
+          <a href={mailHref}>{company.email}</a><br />
+          {/* Chinese brackets carry their own spacing; Latin ones need a space. */}
+          <a href={telHref}>{company.phoneDisplay}</a>{lang === 'zh' ? '' : ' '}{t('about.details.phoneNote')}
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .details__in {
+    padding-block: clamp(88px, 9vw, 136px);
+  }
+  .details__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px 48px;
+    margin-bottom: 56px;
+  }
+  .details__note {
+    max-width: 380px;
+    font-size: var(--fs-body-sm);
+    color: var(--on-dark-4);
+  }
+  .details__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 40px 24px;
+    margin: 0;
+  }
+  .details__cell {
+    min-width: 0;
+    padding-top: 18px;
+  }
+  .details__cell dt {
+    margin-bottom: 10px;
+    font-size: var(--fs-caption);
+  }
+  .details__cell dd {
+    margin: 0;
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    color: var(--on-dark-1);
+  }
+  .details__cell a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .details__cell a:hover {
+    text-decoration: underline;
+    text-underline-offset: .3em;
+  }
+</style>

@@ -9,7 +9,7 @@
 export const quote = {
   'meta.quote.title': 'Request a quote — Treteone',
   'meta.quote.description':
-    'Send a part number, a photo or a whole list. No account needed — only a contact is required.',
+    'Send a part number, a photo or a whole list. No account needed: only a contact is required.',
 
   // ---- quote form (/quote, §8) --------------------------------------------
   // The only conversion point on the site. Every string here is load-bearing.
@@ -36,7 +36,7 @@ export const quote = {
   'quote.files.selected': (n: number) => (n === 1 ? '1 file attached' : `${n} files attached`),
   'quote.notes.label': 'Anything else we should know',
   'quote.name.label': 'Name and company',
-  'quote.contact.label': 'Email or WhatsApp — required',
+  'quote.contact.label': 'Email or WhatsApp (required)',
   'quote.submit': 'Send request',
   'quote.hint':
     'Only the contact field is required. A blurred nameplate photograph and a way to reach you is enough to start.',
@@ -67,7 +67,7 @@ export const quote = {
   'quote.success.reference': 'Your reference',
   'quote.error.title': 'That did not send.',
   'quote.error.body': (email: string) =>
-    `Something went wrong at our end. Please email ${email} directly — your enquiry matters more than this form.`,
+    `Something went wrong at our end. Please email ${email} directly. Your enquiry matters more than this form.`,
   'quote.error.contactRequired': 'Please add an email address or WhatsApp number so we can reply.',
   'quote.error.contactInvalid':
     'That does not look like an email address or a phone number. Please check it so we can reply.',

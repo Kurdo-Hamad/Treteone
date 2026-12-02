@@ -5,16 +5,20 @@ import { industries } from '~/data/industries';
 import { getLangFromUrl, pick, useTranslations } from '~/i18n/ui';
 
 /**
- * §7.5 "Treteone at a glance" — four figures on the pale band.
+ * "Treteone at a glance" (§7.4, design v3 home.html). Four figures, each on
+ * a 1px navy rule: the figure in large display type, its meaning under it.
+ * The columns are 1fr 1fr 1.4fr 1.4fr, so the two words get the wider
+ * cells; below 900px it is two columns.
  *
- * Real values only (§13). The two numbers are counted from src/data at build
- * time, so they cannot disagree with /products and /industries; the other two
- * are the registered city and the no-account rule (§8). No reply time, no
- * client count, nothing that has not been supplied.
+ * Only real values are shown (§13). The two numbers are counted from
+ * src/data at build time, so they can never disagree with /products and
+ * /industries. The other two are the registered city and the no-account
+ * rule (§8).
  *
- * The real number is in the HTML. Once, when the band scrolls into view, the
- * two numbers count up to it; assistive tech reads a static copy and never
- * hears the count. Nothing counts under reduced motion or with JS off.
+ * The real number is in the HTML. The first time a figure scrolls into
+ * view, the two numbers count up to it (src/scripts/count-up.ts).
+ * Assistive tech reads a static copy and never hears the count. Nothing
+ * counts under reduced motion or with JS off.
  */
 
 const lang = getLangFromUrl(Astro.url);
@@ -34,13 +38,13 @@ const figures: readonly Figure[] = [
 ];
 ---
 
-<section class="pale" aria-labelledby="glance-title">
+<section aria-labelledby="glance-title">
   <div class="wrap sec">
-    <h2 id="glance-title">{t('home.glance.heading')}</h2>
+    <h2 id="glance-title" class="glance__h2">{t('home.glance.heading')}</h2>
     <dl class="glance">
       {
         figures.map((figure) => (
-          <div class="glance__item rv">
+          <div class="glance__item">
             <dt class="glance__label">{figure.label}</dt>
             <dd class="glance__value">
               {figure.count === undefined ? (
@@ -60,109 +64,53 @@ const figures: readonly Figure[] = [
 </section>
 
 <script>
-  /* Count-up for the at-a-glance figures (§7.5). Only for a figure that is
-     below the fold when the page loads: anything already on screen keeps its
-     real value and never moves. */
-  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-count]'));
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (items.length > 0 && !reduce && 'IntersectionObserver' in window) {
-    const fold = window.innerHeight || document.documentElement.clientHeight;
-    const run = (el: HTMLElement): void => {
-      const target = Number(el.dataset['count']);
-      const start = performance.now();
-      const duration = 700;
-      const frame = (now: number): void => {
-        const p = Math.min(1, (now - start) / duration);
-        // ease-out, so the last steps settle rather than snap
-        el.textContent = String(Math.round(target * (1 - (1 - p) ** 3)));
-        if (p < 1) requestAnimationFrame(frame);
-      };
-      requestAnimationFrame(frame);
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          observer.unobserve(entry.target);
-          run(entry.target as HTMLElement);
-        }
-      },
-      { threshold: 0.6 },
-    );
-
-    for (const el of items) {
-      if (el.getBoundingClientRect().top < fold) continue;
-      if (!Number.isFinite(Number(el.dataset['count']))) continue;
-      // Off-screen (and, via .rv, not yet shown): start from zero so the
-      // count is seen from its beginning. The static copy beside it carries
-      // the real value for assistive tech throughout.
-      el.textContent = '0';
-      observer.observe(el);
-    }
-  }
+  import '~/scripts/count-up';
 </script>
 
 <style>
-  /* Four facts in one ruled strip: a hairline above and below, hairlines
-     between the cells, the figure first and its meaning under it. No accent
-     stubs — the figures carry the band. */
+  .glance__h2 {
+    margin-bottom: 56px;
+  }
   .glance {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin: clamp(28px, 3.4vw, 44px) 0 0;
-    border-block: 1px solid var(--placeholder-dash);
+    grid-template-columns: 1fr 1fr 1.4fr 1.4fr;
+    gap: 48px 24px;
+    margin: 0;
   }
-  /* Value above label visually; label first in the DOM so each pair reads
-     as term then figure. */
+  /* The label comes first in the DOM, so each pair reads as term then
+     figure. Visually the figure sits on top. */
   .glance__item {
-    min-width: 0;
-    overflow-wrap: anywhere;
     display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: 12px;
-    padding: clamp(22px, 2.6vw, 32px) clamp(18px, 2.4vw, 32px);
-  }
-  .glance__item + .glance__item {
-    border-left: 1px solid var(--placeholder-dash);
-  }
-  .glance__item:first-child {
-    padding-left: 0;
+    flex-direction: column;
+    min-width: 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-navy);
   }
   .glance__value {
-    margin: 0;
+    order: -1;
+    margin: 0 0 18px;
     font-family: var(--font-stack-display);
-    font-weight: var(--weight-heading);
-    font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem);
+    font-weight: var(--weight-display);
+    font-size: var(--fs-figure);
     line-height: 1;
-    letter-spacing: var(--tracking-tight);
+    letter-spacing: var(--tracking-display);
     color: var(--color-navy);
-    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
   }
   :global(html[lang^='zh']) .glance__value {
     letter-spacing: 0;
+    line-height: 1.2;
   }
   .glance__label {
-    max-width: 28ch;
+    max-width: 240px;
     font-size: var(--fs-small);
     line-height: 1.55;
-    color: var(--text-quiet);
+    color: var(--fg-body);
   }
 
-  @media (max-width: 60rem) {
+  @media (max-width: 56.25rem) {
     .glance {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    /* Same weight as the "+" rule above, so this one wins on phones. */
-    .glance__item + .glance__item:nth-child(odd),
-    .glance__item:first-child {
-      padding-left: 0;
-      border-left: 0;
-    }
-    .glance__item:nth-child(n + 3) {
-      border-top: 1px solid var(--placeholder-dash);
+      grid-template-columns: 1fr 1fr;
     }
   }
 </style>

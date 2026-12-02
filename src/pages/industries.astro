@@ -1,43 +1,95 @@
 ---
-import IndexRows from '~/components/IndexRows.astro';
-import PageHead from '~/components/PageHead.astro';
-import { pageImage } from '~/data/standIns';
+import ClosingCTA from '~/components/ClosingCTA.astro';
+import EditorialRow from '~/components/EditorialRow.astro';
+import PageHero from '~/components/PageHero.astro';
+import SectionHead from '~/components/SectionHead.astro';
+import Statement from '~/components/Statement.astro';
 import { industries } from '~/data/industries';
 import { quoteHref } from '~/data/navigation';
+import { pageImage, SHOW_STAND_INS } from '~/data/standIns';
 import { getLangFromUrl, localisePath, pick, useTranslations } from '~/i18n/ui';
 import Base from '~/layouts/Base.astro';
 
 /**
- * /industries — page head and the 9 sectors as index rows, each spec line
- * naming the duty data that decides the answer (CLAUDE.md §3; mockup
- * #v-industries).
+ * /industries — design v3 (reference/design-v3/industries.html, CLAUDE.md
+ * §17): page hero → statement → "Sector by sector", nine editorial rows →
+ * closing call to action.
  *
- * Rendered for both languages: src/pages/zh/industries.astro renders this
- * file, and every string resolves from the route's language.
+ * Each row's two facts are the halves of the sector's spec line in
+ * src/data/industries.ts, split at " — ": what is usually asked for, and
+ * the operating data that decides the answer. Each row links to the quote
+ * form with the sector filled in. Rendered for both languages:
+ * src/pages/zh/industries.astro renders this file.
  */
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const quote = localisePath(quoteHref, lang);
 
-const rows = industries.map((industry) => ({
-  id: industry.slug,
-  name: pick(industry.name, lang),
-  spec: pick(industry.spec, lang),
-}));
+const listSep = lang === 'zh' ? '、' : ', ';
+/** "Area classification, sour service" — a sentence, so it opens with a capital. */
+const sentence = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
+
+const rows = industries.map((industry) => {
+  const [asked = '', data = ''] = pick(industry.spec, lang).split(' — ');
+  return {
+    slug: industry.slug,
+    name: pick(industry.name, lang),
+    image: SHOW_STAND_INS ? industry.image : undefined,
+    facts: [
+      { label: t('industries.fact.asked'), value: sentence(asked.split(' · ').join(listSep)) },
+      { label: t('industries.fact.data'), value: sentence(data) },
+    ] as const,
+  };
+});
 ---
 
 <Base title={t('meta.industries.title')} description={t('meta.industries.description')}>
-  <PageHead
-    title={t('industries.page.title')}
-    lead={t('industries.page.lead')}
+  <PageHero
+    title={t('industries.hero.title')}
+    lead={t('industries.hero.lead')}
     image={pageImage('industries')}
-  >
-    <IndexRows
-      rows={rows}
-      href={localisePath(quoteHref, lang)}
-      param="industry"
-      action={t('industries.rows.enquire')}
-      label={t('industries.listLabel')}
-    />
-  </PageHead>
+  />
+
+  <Statement text={t('industries.statement')} />
+
+  <section aria-labelledby="sectors-title">
+    <div class="wrap sectors__in">
+      <SectionHead id="sectors-title" title={t('industries.sectors.heading')} space="sm" />
+      <ul class="sectors">
+        {
+          rows.map((row) => (
+            <EditorialRow
+              id={row.slug}
+              href={`${quote}?industry=${row.slug}`}
+              name={row.name}
+              subject={row.name}
+              image={row.image}
+              facts={row.facts}
+            />
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <ClosingCTA
+    id="closing-title"
+    title={t('industries.closing.title')}
+    body={t('industries.closing.body')}
+    cta={t('cta.quote')}
+    href={quote}
+  />
 </Base>
+
+<style>
+  .sectors__in {
+    padding-bottom: var(--sec-y-sm);
+  }
+  .sectors {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+  }
+</style>

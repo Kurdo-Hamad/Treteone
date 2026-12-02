@@ -9,8 +9,7 @@ import imgCompleteSystem from '~/assets/scope/complete-system.jpg';
 
 /**
  * The 5 component-to-system stages (CLAUDE.md §3), shown on /products by the
- * navy ScopeSteps band (wording from the approved mockup, verbatim). The older
- * ScopeScroller component reads the same array and the `image` field. The order is the argument the section makes — a single bearing at one
+ * navy PhotoScopeBand (design v3). The order is the argument the section makes — a single bearing at one
  * end, a complete system at the other, one team across all five — so it is the
  * array order and nothing else.
  *
@@ -31,8 +30,8 @@ export const scopeStages: readonly ScopeStage[] = [
     slug: 'component',
     name: { en: 'Component', zh: '零件' },
     description: {
-      en: 'A bearing, a seal, a sensor — identified from a photograph or a worn original.',
-      zh: '一只轴承、一套密封、一个传感器——凭照片或磨损的旧件即可确认。',
+      en: 'A bearing, a seal, a sensor, identified from a photograph or a worn original.',
+      zh: '一只轴承、一套密封、一个传感器，凭照片或磨损的旧件即可确认。',
     },
     image: imgComponent,
   },

@@ -1,0 +1,64 @@
+---
+/**
+ * The five-step process on /sourcing (design v3): five columns, a 1px navy
+ * rule on top of each, the "Step n" label, the name at 26px and a short
+ * body. "Step n" stays — here the order is the point (§16).
+ */
+
+interface Step {
+  label: string;
+  title: string;
+  body: string;
+}
+
+interface Props {
+  steps: readonly Step[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="stepcols">
+  {
+    steps.map((step) => (
+      <li class="stepcol ruled">
+        <p class="stepcol__label">{step.label}</p>
+        <h3 class="stepcol__title">{step.title}</h3>
+        <p class="stepcol__body">{step.body}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .stepcols {
+    --rule-current: var(--color-navy);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 48px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stepcol {
+    min-width: 0;
+    padding-top: 20px;
+  }
+  .stepcol__label {
+    margin-bottom: 40px;
+    font-family: var(--font-stack-display);
+    font-size: var(--fs-small);
+    color: var(--fg-link);
+  }
+  .stepcol__title {
+    margin-bottom: 10px;
+    font-size: var(--fs-step);
+    letter-spacing: -.02em;
+    line-height: 1.6;
+  }
+  .stepcol__body {
+    font-size: var(--fs-small);
+    line-height: 1.6;
+    color: var(--fg-body);
+  }
+</style>

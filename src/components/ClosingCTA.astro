@@ -1,0 +1,48 @@
+---
+import Icon from '~/components/Icon.astro';
+
+/**
+ * The closing call to action on /products, /industries, /brands and /about
+ * (design v3): an h2, one sentence and a button. No rule above, no pale band
+ * — space separates it from the section before.
+ */
+
+interface Props {
+  title: string;
+  body: string;
+  cta: string;
+  href: string;
+  id: string;
+}
+
+const { title, body, cta, href, id } = Astro.props;
+---
+
+<section class="closing" aria-labelledby={id}>
+  <div class="wrap closing__in">
+    <div class="closing__copy">
+      <h2 id={id}>{title}</h2>
+      <p class="lead closing__body">{body}</p>
+    </div>
+    <a class="btn" href={href}>{cta} <Icon name="arrow-right" /></a>
+  </div>
+</section>
+
+<style>
+  .closing__in {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px 64px;
+    padding-block: var(--sec-y-sm);
+  }
+  .closing__copy {
+    flex: 1 1 560px;
+    max-width: 760px;
+  }
+  .closing__body {
+    margin-top: 20px;
+    max-width: 560px;
+  }
+</style>

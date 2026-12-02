@@ -1,64 +1,52 @@
 ---
 import Icon from '~/components/Icon.astro';
-import PageHead from '~/components/PageHead.astro';
-import { homeHref, primaryNav, quoteHref } from '~/data/navigation';
+import PageHero from '~/components/PageHero.astro';
+import { homeHref, quoteHref } from '~/data/navigation';
 import { getLangFromUrl, localisePath, useTranslations } from '~/i18n/ui';
 import Base from '~/layouts/Base.astro';
 
 /**
  * Not-found page. Cloudflare Pages serves the nearest 404.html for any path
- * with no file (/zh/404.html for paths under /zh/). Without one, Pages treats
- * the site as a single-page app and answers every bad address with the
- * homepage and a 200 — a soft 404 for search engines, and a confusing dead end
- * for a buyer with a mistyped link.
+ * with no file (/zh/404.html for paths under /zh/). Without one, Pages
+ * treats the site as a single-page app and answers every bad address with
+ * the homepage and a 200. That is a soft 404 for search engines and a
+ * confusing dead end for a buyer with a mistyped link.
  *
- * Same navy band as every detail route, then the site's pages as a short list,
- * so a lost visitor is one click from somewhere useful. noindex, and left out
- * of the sitemap (astro.config.mjs).
+ * Design v3 (CLAUDE.md §17): one navy band with the plain page hero, one
+ * line, the quote button and a link home. The masthead above carries the
+ * rest of the site. noindex, and left out of the sitemap (astro.config.mjs).
  */
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const links = primaryNav.filter((item) => item.href !== homeHref);
 ---
 
 <Base title={t('notFound.meta.title')} description={t('notFound.meta.description')} noindex>
-  <PageHead title={t('notFound.title')} lead={t('notFound.lead')}>
-    <div class="nf">
-      <p class="nf__actions">
-        <a class="btn btn-solid" href={localisePath(quoteHref, lang)}>
+  <section class="navy nf">
+    <div class="wrap nf__in">
+      <PageHero plain title={t('notFound.title')} lead={t('notFound.lead')} />
+      <p class="actions nf__actions settle-in">
+        <a class="btn" href={localisePath(quoteHref, lang)}>
           {t('cta.quote')} <Icon name="arrow-right" />
         </a>
-        <a class="btn btn-out" href={localisePath(homeHref, lang)}>{t('notFound.home')}</a>
+        <a class="tlink" href={localisePath(homeHref, lang)}>
+          {t('notFound.home')} <Icon name="arrow-right" />
+        </a>
       </p>
-      <ul class="nf__links">
-        {
-          links.map((item) => (
-            <li>
-              <a class="rm" href={localisePath(item.href, lang)}>
-                {t(item.key)} <Icon name="arrow-right" />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
     </div>
-  </PageHead>
+  </section>
 </Base>
 
 <style>
-  .nf__actions {
+  .nf__in {
+    min-height: var(--hero-h);
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: var(--sec-y);
+    padding-bottom: var(--sec-y);
   }
-  .nf__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px 32px;
-    margin: 36px 0 0;
-    padding: 24px 0 0;
-    list-style: none;
-    border-top: 1px solid var(--line);
+  .nf__actions {
+    margin-top: 44px;
   }
 </style>

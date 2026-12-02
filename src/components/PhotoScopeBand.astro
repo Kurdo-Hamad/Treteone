@@ -1,0 +1,124 @@
+---
+import { Picture } from 'astro:assets';
+import type { PageImage } from '~/data/standIns';
+
+/**
+ * The scope band on /products (design v3): a full-bleed photograph under a
+ * bottom-up navy scrim (.94 → .72 → .5), the h2 top-left, and five columns
+ * on .4 white rules at the foot — component to complete system. The order
+ * is the point, so it is an ordered list.
+ */
+
+interface Step {
+  name: string;
+  body: string;
+}
+
+interface Props {
+  title: string;
+  id: string;
+  steps: readonly Step[];
+  image?: PageImage | undefined;
+}
+
+const { title, id, steps, image } = Astro.props;
+---
+
+<section class="scope navy" aria-labelledby={id}>
+  {
+    image && (
+      <div class="scope__media" aria-hidden="true">
+        <Picture
+          src={image.image}
+          alt=""
+          formats={['avif', 'webp']}
+          widths={[640, 960, 1280, 1920].filter((w) => w <= image.image.width)}
+          sizes="100vw"
+          loading="lazy"
+          decoding="async"
+          class="scope__img"
+        />
+      </div>
+    )
+  }
+  <div class="wrap scope__in">
+    <h2 id={id}>{title}</h2>
+    <ol class="scope__steps">
+      {
+        steps.map((step) => (
+          <li class="scope__step ruled">
+            <p class="scope__name">{step.name}</p>
+            <p class="scope__body">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .scope {
+    --rule-current: var(--on-dark-line);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+  .scope__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .scope__media :global(picture) {
+    display: block;
+    height: 100%;
+  }
+  .scope__media :global(.scope__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .scope__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      0deg,
+      rgb(var(--navy-rgb) / .94) 0%,
+      rgb(var(--navy-rgb) / .72) 45%,
+      rgb(var(--navy-rgb) / .5) 100%
+    );
+  }
+
+  .scope__in {
+    position: relative;
+    z-index: 1;
+    padding-top: var(--sec-y);
+    padding-bottom: clamp(64px, 6vw, 96px);
+  }
+  .scope h2 { max-width: 11em; }
+
+  .scope__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 36px 24px;
+    margin: clamp(120px, 16vw, 260px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .scope__step {
+    padding-top: 18px;
+  }
+  .scope__name {
+    margin-bottom: 8px;
+    font-family: var(--font-stack-display);
+    font-size: var(--fs-tile);
+    letter-spacing: var(--tracking-tile);
+    color: var(--on-dark-1);
+  }
+  .scope__body {
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--on-dark-3);
+  }
+</style>

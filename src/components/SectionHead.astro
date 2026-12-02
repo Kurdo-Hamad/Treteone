@@ -1,0 +1,88 @@
+---
+/**
+ * A section's heading row (design v3): the h2 on the left; on the right, an
+ * optional short note (max ~380px) or whatever the `aside` slot holds (a
+ * text link, the marquee's pause button), aligned to the baseline.
+ *
+ *   id     the h2's id, for the section's aria-labelledby
+ *   lead   a paragraph under the h2 on the left (the brand marquee)
+ *   ruled  a hairline above, with 28px to the heading (/products)
+ *   space  gap to the content below: 'sm' 40px · 'md' 48px · 'lg' 56px
+ *   noteSize  'md' a 380px note at 16px (/products); 'sm' a 320px note at
+ *          15px, so it fits beside a long heading (home enquiry cards)
+ */
+
+interface Props {
+  title: string;
+  id: string;
+  note?: string;
+  lead?: string;
+  ruled?: boolean;
+  space?: 'sm' | 'md' | 'lg';
+  long?: boolean;
+  noteSize?: 'sm' | 'md';
+}
+
+const { title, id, note, lead, ruled = false, space = 'lg', long = false, noteSize = 'md' } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+
+<div class:list={['shead', `shead--${space}`, { 'shead--ruled': ruled }]}>
+  {
+    lead ? (
+      <div class="shead__main">
+        <h2 id={id} class:list={{ 'h2-long': long }}>{title}</h2>
+        <p class="lead shead__lead">{lead}</p>
+      </div>
+    ) : (
+      <h2 id={id} class:list={{ 'h2-long': long }}>{title}</h2>
+    )
+  }
+  {note && <p class:list={['shead__note', { 'shead__note--sm': noteSize === 'sm' }]}>{note}</p>}
+  {
+    hasAside && (
+      <div class="shead__aside">
+        <slot name="aside" />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .shead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px 48px;
+  }
+  .shead--sm { margin-bottom: 40px; }
+  .shead--md { margin-bottom: 48px; }
+  .shead--lg { margin-bottom: 56px; }
+  .shead--ruled {
+    padding-top: 28px;
+    border-top: 1px solid var(--rule-current);
+  }
+  .shead__main {
+    max-width: 640px;
+  }
+  .shead__lead {
+    margin-top: 20px;
+    font-size: var(--fs-body);
+  }
+  .shead__note {
+    max-width: 380px;
+    font-size: var(--fs-body-sm);
+    line-height: 1.6;
+    color: var(--fg-muted);
+  }
+  .shead__note--sm {
+    max-width: 320px;
+    font-size: var(--fs-small);
+  }
+  .shead__aside {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+</style>

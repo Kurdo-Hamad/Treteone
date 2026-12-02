@@ -1,0 +1,64 @@
+---
+/**
+ * Hairline rows (design v3, /about "How we work"): the title in columns
+ * 1–6, the body in 7–12. Stacks below 860px.
+ */
+
+interface Row {
+  title: string;
+  body: string;
+}
+
+interface Props {
+  title: string;
+  id: string;
+  rows: readonly Row[];
+}
+
+const { title, id, rows } = Astro.props;
+---
+
+<section class="rowlist" aria-labelledby={id}>
+  <div class="wrap rowlist__in">
+    <h2 id={id}>{title}</h2>
+    <ul class="rowlist__rows">
+      {
+        rows.map((row) => (
+          <li class="rowlist__row grid12 ruled">
+            <h3 class="c-1-6 rowlist__title">{row.title}</h3>
+            <p class="c-7-end rowlist__body">{row.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .rowlist__in {
+    padding-bottom: var(--sec-y);
+  }
+  .rowlist h2 {
+    margin-bottom: 48px;
+  }
+  .rowlist__rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .rowlist__row {
+    row-gap: 12px;
+    padding-block: 36px;
+  }
+  .rowlist__title {
+    font-size: var(--fs-row);
+    line-height: 1.12;
+    letter-spacing: var(--tracking-row);
+  }
+  .rowlist__body {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+    color: var(--fg-body);
+  }
+</style>

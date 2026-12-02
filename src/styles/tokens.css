@@ -3,30 +3,31 @@
    CLAUDE.md §3: tokens.css defines custom properties on :root; arbitrary hex
    values in components are prohibited.
 
+   Design v3 (approved 2 Dec 2026, reference/design-v3/, CLAUDE.md §17).
+   Benchmark: regular-weight display type, big lead text, full-bleed
+   photography, hairline rules, very few elements per screen.
+
    Three layers:
-     1. BRAND     colour (§4) and the type stacks. The visual design was
-                  unlocked by the client on 17 Nov 2026 (CLAUDE.md §16); the
-                  names stay so every component keeps reading them.
-     2. SYSTEM    space, motion, layout — not in the locked document, carried
-                  over from passes 1–5.
+     1. BRAND     colour (§4) and the type stacks.
+     2. SYSTEM    layout, type scale, space, motion.
      3. CONTEXT   the few roles that flip between a light and a navy ground.
-                  A navy section sets .dark-surface once and every child reads
-                  the dark values.
+                  A navy section sets .navy once and every child reads the
+                  dark values.
    ========================================================================= */
 
 :root {
   /* --------------------------------------------------------------------
-     1a. LOCKED — brand core (§4)
+     1a. Brand core (§4)
      -------------------------------------------------------------------- */
   --color-navy:       #051b38;
   --color-ink:        #0a0816;
-  --color-cyan:       #06b6d4;
+  --color-cyan:       #06b6d4;   /* v3: the wordmark dot only (plus focus) */
   --color-cyan-light: #67e8f9;
   --color-muted-blue: #88acda;
   --color-light:      #e3e7e8;
   --color-white:      #ffffff;
 
-  /* 1b. LOCKED — semantic (§4) */
+  /* 1b. Semantic (§4) */
   --surface-page:        #ffffff;
   --surface-primary:     #051b38;
   --surface-tinted:      #E5E7EB;
@@ -51,12 +52,13 @@
   --feedback-disabled-text:    #88acda;
   --feedback-disabled-surface: #e3e7e8;
 
-  /* 1c. LOCKED — shadows, navy-tinted only, used sparingly (§4) */
+  /* 1c. Shadows, navy-tinted only (§4). v3 uses none on content; kept for
+     the drawer and any overlay. */
   --shadow-raised:   0 2px 8px rgba(5,27,56,.08);
   --shadow-floating: 0 8px 16px rgba(5,27,56,.12);
   --shadow-modal:    0 20px 60px rgba(5,27,56,.18);
 
-  /* 1d. LOCKED — focus (§4, dark value amended: #0369a1 on navy is ~1.9:1) */
+  /* 1d. Focus (§4, dark value amended: #0369a1 on navy is ~1.9:1) */
   --focus-light: #0369a1;
   --focus-dark:  #67e8f9;
   --focus-width: 2px;
@@ -72,140 +74,164 @@
   --tracking-body: 0em;
   --tracking-mono: 0.02em;
 
-  /* --------------------------------------------------------------------
-     1f. APPROVED MOCKUP — reference/mockup.html (approved 2026-10).
-     Values the mockup introduces that the locked document has no token for.
-     Every colour in the mockup resolves to one of these or to §4 above.
-     -------------------------------------------------------------------- */
-  --color-navy-2:     #0a2a4e;   /* drawer, hero placeholder ground */
+  /* 1f. Grounds and lines (approved mockups). */
+  --color-navy-2:     #0a2a4e;   /* drawer */
   --color-navy-deep:  #041324;   /* footer — one step below navy */
-  --scrim-rgb:        4 16 31;   /* hero scrim, used as rgb(var(--scrim-rgb) / a) */
+  /* Navy as channels, for scrims: rgb(var(--navy-rgb) / a). */
+  --navy-rgb:         5 27 56;
+  --scrim-rgb:        var(--navy-rgb);
 
-  --surface-pale:       #F2F4F6; /* .pale band, placeholder ground */
-  --surface-pale-hover: #EAEEF2; /* brand tile hover */
+  --surface-pale:       #F2F4F6; /* pale band, photo ground */
+  --surface-pale-hover: #EAEEF2;
   --line:               #E2E6EA; /* hairline rules on light grounds */
-  --line-dark:          rgba(255, 255, 255, .2);
-  --placeholder-dash:   #C3CBD4; /* dashed frame inside image/logo placeholders */
+  --placeholder-dash:   #C3CBD4; /* dashed frame inside image placeholders */
 
   /* Body and quiet text on white and on --surface-pale. Measured:
      #4B5563 is 7.6:1 on white, 6.9:1 on pale. #5C6572 is 5.9:1 / 5.4:1.
-     The mockup's first draft used #6B7280 for quiet text: 4.33:1 on pale, a
-     fail. Do not go back to it. */
+     #6B7280 is 4.33:1 on pale — a fail; never quiet text. */
   --text-body-2: #4B5563;
   --text-quiet:  #5C6572;
-
-  /* Type scale — one role per step, each a clear jump from the last
-     (Impeccable / better-typography review, Nov 2026: ~30 near-duplicate
-     sizes collapsed into these). Nothing below 12px. */
-  --fs-label:   .75rem;      /* 12px  data labels (uppercase, tracked) */
-  --fs-caption: .8125rem;    /* 13px  meta, tab labels */
-  --fs-small:   .875rem;     /* 14px  secondary text */
-  --fs-body:    1rem;        /* 16px  body */
-  --fs-lead:    1.125rem;    /* 18px  lead paragraphs, small headings */
-  --fs-h3:      1.3125rem;   /* 21px  item headings: rows, definitions, cards */
-  --fs-sec-h2:  clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
-  --fs-page-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
-  --fs-display: clamp(2.5rem, 1.7rem + 3.4vw, 4.25rem);
-  --fs-hero-title: clamp(2.4rem, 1.5rem + 3.8vw, 4.75rem);
-  --tracking-label: .08em;
-  --tracking-tight: -.03em;  /* display sizes */
-  --tracking-head: -.02em;   /* h2, h3 */
-  --weight-heading: 600;
-
-  /* Logo slot (Header): a fixed height, so artwork dropped in never moves
-     the bar. Width is free. */
-  --logo-h: 34px;
-  --logo-h-sm: 28px;
+  /* Decorative only (the commas between brand names, aria-hidden). Not a
+     text colour: 1.9:1 on white. */
+  --text-faint:  #b8c2cc;
 
   /* --------------------------------------------------------------------
-     2. SYSTEM — space, motion, layout.
-     Text on navy: .50 white measures 5.1:1 on #051b38 — the §11 floor. Do
-     not add a quieter text tier. Every white-on-navy value in a component
-     must be one of these; no rgba() literals in components.
+     2. SYSTEM
      -------------------------------------------------------------------- */
+
+  /* Text on navy. One ladder; every white-on-navy value in a component is
+     one of these. All are above the §11 floor (.50 = 5.1:1 on navy). */
   --on-dark-1: var(--color-white);
-  --on-dark-2: rgba(255, 255, 255, .80);
-  --on-dark-3: rgba(255, 255, 255, .64);
-  --on-dark-4: rgba(255, 255, 255, .50);
-  /* Non-text marks on navy: control outlines (3:1+) and a faint tint. */
-  --on-dark-line: rgba(255, 255, 255, .36);
+  --on-dark-2: rgba(255, 255, 255, .88);  /* hero line, leads */
+  --on-dark-3: rgba(255, 255, 255, .78);  /* body on navy */
+  --on-dark-4: rgba(255, 255, 255, .72);  /* nav, quiet copy */
+  --on-dark-5: rgba(255, 255, 255, .60);  /* labels */
+  /* Lines and marks on navy. */
+  --on-dark-line: rgba(255, 255, 255, .40);       /* outlines, scope rules */
+  --on-dark-rule: rgba(255, 255, 255, .22);       /* hairlines */
+  --on-dark-rule-faint: rgba(255, 255, 255, .16); /* hero bar edge, footer */
   --on-dark-tint: rgba(255, 255, 255, .08);
 
-  --rule-light: rgba(5, 27, 56, .12);
-  --rule-dark:  rgba(255, 255, 255, .16);
+  /* Layout. The container is 1312px including its side padding. */
+  --wrap-max: 1312px;
+  --gutter: clamp(20px, 4.5vw, 64px);
+  /* The gutter honours the notch on landscape phones. */
+  --wrap-pad: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --wrap-pad-r: max(var(--gutter), env(safe-area-inset-right, 0px));
+  --wrap-pad-sm: 20px;
+  --grid-gap: 24px;
 
   /* Breakpoints, written in rem in media queries (custom properties can't
-     be used there). rem, not px, so a visitor who sets a larger browser text
+     be used there). rem, not px, so a visitor with a larger browser text
      size gets the narrower layout instead of clipped controls (WCAG 1.4.4):
        35rem    (560px)  phone -> large phone
-       43.75rem (700px)  phone layout of the hero and logo slot
-       60rem    (960px)  hamburger -> full nav; most grids collapse here */
-  --wrap-max: 1180px;
-  /* Gutter honours the notch on landscape phones. */
-  --wrap-pad: max(20px, env(safe-area-inset-left, 0px));
-  --wrap-pad-r: max(20px, env(safe-area-inset-right, 0px));
-  --wrap-pad-sm: 20px;
-  /* The masthead's tallest state: 44px controls + 15px padding top and
-     bottom. Used for scroll-padding, so anchors and focused fields never land
-     under it. */
+       53.75rem (860px)  editorial rows and 3/9 splits stack
+       56.25rem (900px)  nav folds into Menu; 12-column grids go full width */
+
+  /* The masthead is 76px. Used for scroll padding, so anchors and focused
+     fields never land under it. */
   --header-h: 76px;
   --radius: 2px;
-  --radius-pill: 999px;
-  --section-y: clamp(44px, 5.5vw, 76px);
-  --section-y-tight: clamp(32px, 4vw, 52px);
 
-  --dur-fast: .2s;
-  --dur: .3s;
-  --dur-slow: .6s;
-  --dur-cross: 1.5s;
-  --ease: ease;
-  /* Motion curves. ease-out-expo for things arriving (fast start, long soft
+  /* Section rhythm. Generous by design: few elements per screen. */
+  --sec-y: clamp(96px, 10vw, 152px);
+  --sec-y-md: clamp(96px, 10vw, 144px);
+  --sec-y-sm: clamp(80px, 9vw, 136px);
+
+  /* Heroes */
+  --hero-h: clamp(520px, 52vw, 700px);
+  --home-hero-h: clamp(560px, 56vw, 780px);
+  --hero-pad-b: clamp(48px, 6vw, 88px);
+
+  /* Type scale — General Sans 400 for every display role (v3: bold display
+     type is gone; 500 is for buttons and UI, 600 only for the wordmark).
+     In rem so browser text size scales it. Nothing under 13px. */
+  --weight-display: 400;
+  --weight-ui: 500;
+  --weight-mark: 600;
+
+  --fs-page-hero: clamp(3.5rem, 8vw, 7.25rem);     /* 56–116 */
+  --fs-slide:     clamp(3rem, 7vw, 6.5rem);        /* 48–104 */
+  --fs-intro:     clamp(2.875rem, 5vw, 4.5rem);    /* 46–72 */
+  --fs-h2:        clamp(2.375rem, 4.4vw, 4rem);    /* 38–64 */
+  --fs-h2-long:   clamp(2.125rem, 3.3vw, 3rem);    /* 34–48 */
+  --fs-h2-band:   clamp(2.25rem, 3.8vw, 3.375rem); /* 36–54 */
+  --fs-statement: clamp(1.625rem, 3vw, 2.625rem);  /* 26–42 */
+  --fs-wall:      clamp(1.75rem, 3.1vw, 2.75rem);  /* 28–44 */
+  --fs-marquee:   clamp(2.125rem, 4.2vw, 3.75rem); /* 34–60 */
+  --fs-figure:    clamp(2rem, 4.2vw, 3.875rem);    /* 32–62 */
+  --fs-row:       clamp(1.625rem, 2.6vw, 2.25rem); /* 26–36 */
+  --fs-card:      clamp(1.4375rem, 2vw, 1.75rem);  /* 23–28 */
+  --fs-item:      clamp(1.5rem, 2.2vw, 1.875rem);  /* 24–30 */
+  --fs-intro-lead: clamp(1.3125rem, 1.8vw, 1.5625rem); /* 21–25 */
+  --fs-hero-lead: clamp(1.1875rem, 1.7vw, 1.4375rem);  /* 19–23 */
+  --fs-hero-line: clamp(1.125rem, 1.6vw, 1.375rem);    /* 18–22, home slides */
+  --fs-band-lead: clamp(1.1875rem, 1.6vw, 1.375rem);   /* 19–22 */
+  --fs-list-lg:   clamp(1.25rem, 1.9vw, 1.625rem);     /* 20–26 */
+  --fs-step:      1.625rem;  /* 26 */
+  --fs-tile:      1.4375rem; /* 23 */
+  --fs-group:     1.25rem;   /* 20 */
+  --fs-lead:      1.125rem;  /* 18 */
+  --fs-body:      1.0625rem; /* 17 */
+  --fs-body-sm:   1rem;      /* 16 — tiles, rows, buttons */
+  --fs-small:     .9375rem;  /* 15 */
+  --fs-caption:   .875rem;   /* 14 */
+  --fs-label:     .8125rem;  /* 13 — the floor */
+
+  --lh-display: 1;
+  --tracking-display: -.045em;
+  --tracking-h2: -.04em;
+  --tracking-row: -.025em;
+  --tracking-statement: -.022em;
+  --tracking-tile: -.015em;
+  --tracking-mark: .12em;
+
+  /* Motion. ease-out-expo for things arriving (fast start, long soft
      settle); ease-in-out for things moving between two resting states. */
+  --dur-fast: .2s;
+  --dur-slow: .6s;
+  --ease: ease;
   --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
-  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-photo: cubic-bezier(.2, .7, .2, 1);
 
-  /* One source for the hero cadence: the progress bar and the timer both
-     read it, so they cannot drift apart. */
-  --hero-interval: 6s;
-  --hero-zoom-dur: 8s;
+  /* Hero cadence: one source for the progress line and the timer. */
+  --hero-dwell: 5s;
+  --hero-fade: .9s;
+  --hero-zoom-dur: 9s;
+  --marquee-dur: 60s;
 
   /* --------------------------------------------------------------------
-     3. CONTEXT — light-ground values. .dark-surface flips them.
-     Cyan #06b6d4 is 2.4:1 on white, so it is never text on a light ground;
-     light grounds take the link-light and focus-light values instead.
+     3. CONTEXT — light-ground values. .navy flips them.
+     Cyan #06b6d4 is 2.4:1 on white, so it is never text on a light ground.
      -------------------------------------------------------------------- */
-  --fg-strong: var(--text-primary);
   --fg-heading: var(--color-navy);
+  --fg-text:   var(--text-body);
   --fg-body:   var(--text-body-2);
   /* text-quiet, not text-secondary: #6B7280 fails AA on --surface-pale. */
   --fg-muted:  var(--text-quiet);
-  --fg-label: var(--text-muted);
+  --fg-label: var(--text-quiet);
   --fg-link:   var(--text-link-light);
-  --fg-accent: var(--text-link-light);
-  --rule-current: var(--rule-light);
+  --fg-action: var(--color-navy);
+  --rule-current: var(--line);
   /* Form-control borders need 3:1 against their ground (WCAG 1.4.11). A
      hairline rule is 1.25:1, so controls take this (4.8:1 on white). */
   --border-control: var(--text-secondary);
   --focus: var(--focus-light);
 }
 
-/* A navy section sets its roles once; every child inherits.
-   .navy is the mockup's name for the same thing; both are kept so existing
-   components and new ones read the same values. The masthead, drawer and
-   hero set these roles on themselves (see Header.astro and the hero). */
-.dark-surface,
+/* A navy section sets its roles once; every child inherits. */
 .navy {
-  --fg-strong: var(--on-dark-1);
   --fg-heading: var(--on-dark-1);
-  --fg-label: var(--color-cyan-light);
-  --fg-body:   var(--on-dark-2);
-  --fg-muted:  var(--on-dark-3);
-  --fg-link:   var(--text-link-dark);
-  --fg-accent: var(--color-cyan-light);
-  --rule-current: var(--rule-dark);
-  --border-control: var(--on-dark-4);
+  --fg-text:   var(--on-dark-1);
+  --fg-label: var(--on-dark-5);
+  --fg-body:   var(--on-dark-3);
+  --fg-muted:  var(--on-dark-4);
+  --fg-link:   var(--on-dark-1);
+  --fg-action: var(--on-dark-1);
+  --rule-current: var(--on-dark-rule);
+  --border-control: var(--on-dark-line);
   --focus: var(--focus-dark);
 
   background: var(--surface-primary);
-  color: var(--on-dark-2);
+  color: var(--on-dark-3);
 }

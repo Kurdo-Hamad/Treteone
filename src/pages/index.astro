@@ -1,81 +1,243 @@
 ---
 import BrandMarquee from '~/components/BrandMarquee.astro';
 import CapabilityGrid from '~/components/CapabilityGrid.astro';
-import EnquiryCards from '~/components/EnquiryCards.astro';
-import HardToFind from '~/components/HardToFind.astro';
+import Icon from '~/components/Icon.astro';
+import NavyListBand from '~/components/NavyListBand.astro';
+import PhotoTile from '~/components/PhotoTile.astro';
 import PositionSplit from '~/components/PositionSplit.astro';
 import RollingHero from '~/components/RollingHero.astro';
+import SectionHead from '~/components/SectionHead.astro';
 import StatGlance from '~/components/StatGlance.astro';
-import { productsHref, quoteHref } from '~/data/navigation';
-import { getLangFromUrl, localisePath, useTranslations } from '~/i18n/ui';
+import { company } from '~/data/company';
+import { aboutHref, productsHref, quoteHref, sourcingHref } from '~/data/navigation';
+import { standIn } from '~/data/standIns';
+import { getLangFromUrl, languages, localisePath, useTranslations } from '~/i18n/ui';
 import Base from '~/layouts/Base.astro';
 
 /**
- * The homepage is a gateway (CLAUDE.md §3, §7). Blocks in the order of the
- * approved mockup's #v-home, each a different composition; detail lives on
- * the six routes. src/pages/zh/index.astro is this file, unchanged — the
- * language comes from the route.
+ * The homepage is a gateway (CLAUDE.md §3, §7); the detail lives on the six
+ * routes. Design v3 (reference/design-v3/home.html, §17), in order:
+ * rolling hero → intro → "Three ways an enquiry arrives" (pale) → at a
+ * glance → positioning split (navy) → capabilities → hard-to-find (navy) →
+ * brand marquee → "About our work" (pale).
+ *
+ * src/pages/zh/index.astro renders this file unchanged; the language comes
+ * from the route.
  */
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const quote = localisePath(quoteHref, lang);
+
+// "We find the part. / Then we supply it." The line break falls at the
+// sentence boundary, so the copy stays one string in src/i18n.
+const h1Lines = t('home.intro.h1').split(/(?<=[.。])\s+/);
+
+// Illustrative enquiries, not case studies; no client is named (§7, §13).
+const enquiries = [
+  { key: 'module', href: sourcingHref },
+  { key: 'pump', href: productsHref },
+  { key: 'boq', href: quoteHref },
+] as const;
+
+// Text in the other script gets its own lang, so it is read and shaped right.
+const latinLang = lang === 'en' ? undefined : 'en';
+const hanziLang = lang === 'zh' ? undefined : languages.zh.htmlLang;
 ---
 
 <Base>
   <RollingHero />
 
-  <section class="wrap sec-tight" aria-labelledby="intro-title">
-    <div class="intro">
-      <h1 class="display intro__h1" id="intro-title">{t('home.intro.h1')}</h1>
-      <div>
-        <p class="lead">{t('home.intro.lead1')}</p>
-        <p class="lead intro__p">{t('home.intro.lead2')}</p>
-        <div class="intro__actions">
-          <a class="btn btn-solid" href={localisePath(quoteHref, lang)}>{t('home.intro.ctaQuote')}</a>
-          <a class="btn btn-out" href={localisePath(productsHref, lang)}>{t('home.intro.ctaProducts')}</a>
+  <section aria-labelledby="intro-title">
+    <div class="wrap grid12 intro">
+      <h1 class="intro__h1" id="intro-title">
+        {h1Lines.map((line, i) => (i === 0 ? line : <><br />{line}</>))}
+      </h1>
+      <div class="intro__copy">
+        <p class="intro__lead">{t('home.intro.lead1')}</p>
+        <p class="intro__body">{t('home.intro.lead2')}</p>
+        <div class="actions">
+          <a class="btn" href={quote}>{t('home.intro.ctaQuote')} <Icon name="arrow-right" /></a>
+          <a class="tlink" href={localisePath(productsHref, lang)}>
+            {t('home.intro.ctaProducts')} <Icon name="arrow-right" />
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <EnquiryCards set="enquiries" />
+  <section class="pale" aria-labelledby="enquiries-title">
+    <div class="wrap sec-md">
+      <SectionHead id="enquiries-title" title={t('home.enquiries.heading')} note={t('home.enquiries.note')} noteSize="sm" />
+      <div class="enquiries">
+        {
+          enquiries.map(({ key, href }) => (
+            <PhotoTile
+              size="card"
+              title={t(`home.enquiries.${key}.heading`)}
+              line={t(`home.enquiries.${key}.body`)}
+              subject={t(`home.enquiries.${key}.subject`)}
+              image={standIn(`home.enquiries.${key}.subject`)}
+            >
+              <a class="tlink" href={localisePath(href, lang)}>
+                {t(`home.enquiries.${key}.more`)} <Icon name="arrow-right" />
+              </a>
+            </PhotoTile>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <StatGlance />
   <PositionSplit />
   <CapabilityGrid />
-  <HardToFind />
+
+  <NavyListBand
+    id="htf-title"
+    size="band"
+    title={t('home.htf.heading')}
+    lead={t('home.htf.lead')}
+    cta={t('home.htf.cta')}
+    href={localisePath(sourcingHref, lang)}
+    listTitle={t('home.htf.listLabel')}
+    items={[t('home.htf.send1'), t('home.htf.send2'), t('home.htf.send3'), t('home.htf.send4')]}
+  />
+
   <BrandMarquee />
-  <EnquiryCards set="work" />
+
+  <section class="pale" aria-labelledby="work-title">
+    <div class="wrap sec-md">
+      <h2 id="work-title" class="work__h2">{t('home.work.heading')}</h2>
+      <div class="work">
+        <PhotoTile
+          size="feature"
+          title={t('home.work.quote.heading')}
+          line={t('home.work.quote.body')}
+          subject={t('home.work.quote.subject')}
+          image={standIn('home.work.quote.subject')}
+          href={localisePath(sourcingHref, lang)}
+        />
+        {/* No office photograph until Treteone supplies its own: a stock photo
+            there would fail the "are these people real?" check (§1). The
+            frame shows the registered company record instead. */}
+        <PhotoTile
+          size="feature"
+          title={t('home.work.who.heading')}
+          line={t('home.work.who.body')}
+          subject={t('home.work.who.subject')}
+          href={localisePath(aboutHref, lang)}
+        >
+          <div class="record navy" slot="media">
+            <p class="record__mark" lang="en" aria-hidden="true">{company.tradingName}<i>.</i></p>
+            <div>
+              <p class="record__name" lang={latinLang}>{company.registeredName}</p>
+              <p class="record__line" lang={latinLang}>{company.address.latin}</p>
+              <p class="record__line" lang={hanziLang}>{company.address.hanzi}</p>
+            </div>
+          </div>
+        </PhotoTile>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  /* Intro — the mockup's .hero-copy: display h1 left, lead and actions right;
-     one column below 960px. */
+  /* -- intro: h1 in columns 1–6, copy from column 8 ------------------------ */
   .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(24px, 4vw, 56px);
-    align-items: start;
-    padding-top: clamp(28px, 3.5vw, 44px);
+    row-gap: 40px;
+    padding-top: clamp(96px, 10vw, 160px);
+    padding-bottom: var(--sec-y);
   }
   .intro__h1 {
-    max-width: 16ch;
+    grid-column: 1 / span 6;
+    font-size: var(--fs-intro);
+    line-height: 1;
+    color: var(--color-navy);
   }
   :global(html[lang^='zh']) .intro__h1 {
-    line-height: 1.25;
+    line-height: 1.2;
   }
-  .intro__p {
-    margin-top: 16px;
+  .intro__copy {
+    grid-column: 8 / -1;
+    padding-top: 8px;
   }
-  .intro__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 26px;
+  .intro__lead {
+    margin-bottom: 24px;
+    font-family: var(--font-stack-display);
+    font-size: var(--fs-intro-lead);
+    line-height: 1.38;
+    letter-spacing: -.01em;
+    color: var(--color-navy);
+  }
+  .intro__body {
+    margin-bottom: 40px;
+    line-height: 1.65;
+    color: var(--fg-body);
+  }
+  :global(html[lang^='zh']) :is(.intro__lead, .intro__body) {
+    letter-spacing: 0;
+    line-height: 1.85;
+  }
+  @media (max-width: 56.25rem) {
+    .intro__h1,
+    .intro__copy {
+      grid-column: 1 / -1;
+    }
   }
 
-  @media (max-width: 60rem) {
-    .intro {
-      grid-template-columns: 1fr;
-    }
+  /* -- "Three ways an enquiry arrives" ------------------------------------- */
+  .enquiries {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 56px 32px;
+  }
+
+  /* -- "About our work" ----------------------------------------------------- */
+  .work__h2 {
+    margin-bottom: 56px;
+  }
+  .work {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 48px 32px;
+  }
+  /* The company record stands in the photograph's 16:10 frame. If the text
+     needs more room (a phone, a large text size), the frame grows. */
+  .record {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    aspect-ratio: 16 / 10;
+    padding: clamp(28px, 3.4vw, 48px);
+  }
+  .record__mark {
+    font-family: var(--font-stack-display);
+    font-weight: var(--weight-mark);
+    font-size: var(--fs-lead);
+    letter-spacing: var(--tracking-mark);
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--on-dark-1);
+  }
+  .record__mark i {
+    font-style: normal;
+    color: var(--color-cyan);
+  }
+  .record__name {
+    margin-bottom: 10px;
+    font-family: var(--font-stack-display);
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    line-height: 1.3;
+    color: var(--on-dark-1);
+  }
+  .record__line {
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--on-dark-3);
+  }
+  .record__line + .record__line {
+    margin-top: 6px;
   }
 </style>

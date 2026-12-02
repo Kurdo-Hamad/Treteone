@@ -1,0 +1,234 @@
+---
+import Icon from '~/components/Icon.astro';
+import { brandTile } from '~/data/brand-logos';
+import { brandDirectory, brandGroups } from '~/data/brands';
+import { getLangFromUrl, useTranslations } from '~/i18n/ui';
+
+/**
+ * /brands — the brand directory as a type wall (design v3, CLAUDE.md §9,
+ * §17). A filter row (discipline tabs and a search field with only a bottom
+ * border), then one group per discipline: label and count in columns 1–3,
+ * the names in 4–12 as running display type with light-grey commas.
+ *
+ *  - Every name is in the HTML. src/scripts/brand-filter.ts only sets
+ *    `hidden`: on names that do not match, and on groups left empty. With
+ *    JavaScript off the full list is on the page and the controls stay
+ *    disabled, so nothing pretends to work.
+ *  - Each group is a list, so assistive tech hears the names, not the
+ *    commas (aria-hidden). The script marks the last visible name so no
+ *    comma trails it.
+ *  - A visually hidden polite live region announces "Showing n of 32".
+ *  - A logo file in public/logos/ (resolved at build time by
+ *    src/data/brand-logos.ts, which refuses a raster in an SVG wrapper)
+ *    replaces the name, with the name as its alt text.
+ *
+ * ⚠ §13 — "Brands we source". Nothing here may imply authorisation,
+ * distributorship or agency.
+ */
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const total = brandDirectory.length;
+const byName = (a: string, b: string): number => a.localeCompare(b, 'en', { sensitivity: 'base' });
+
+const groups = brandGroups.map((group) => {
+  const names = brandDirectory
+    .filter((brand) => brand.group === group)
+    .map((brand) => brand.name)
+    .sort(byName);
+  return {
+    id: group,
+    title: t(`brands.group.${group}`),
+    count: t('brands.group.count')(names.length),
+    countTemplate: t('brands.group.count')('{n}'),
+    tiles: names.map(brandTile),
+  };
+});
+
+const tabs = [
+  { filter: 'all', label: t('brands.group.all') },
+  ...groups.map((group) => ({ filter: group.id, label: group.title })),
+];
+
+// The script fills {shown}; the total is fixed at build.
+const msgShowing = t('brands.showing')('{shown}', total);
+const msgAll = t('brands.showingAll')(total);
+---
+
+<div class="tw" data-brand-filter data-msg-all={msgAll} data-msg-showing={msgShowing}>
+  <div class="tw__filter">
+    <div class="tw__tabs" role="group" aria-label={t('brands.filter.label')}>
+      {
+        tabs.map((tab) => (
+          <button
+            class="tw__tab"
+            type="button"
+            aria-pressed={tab.filter === 'all' ? 'true' : 'false'}
+            aria-controls="brand-wall"
+            disabled
+            data-brand-chip={tab.filter}
+          >
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+    <label class="tw__search">
+      <span class="sr-only">{t('brands.search.label')}</span>
+      <Icon name="search" />
+      <input
+        type="search"
+        placeholder={t('brands.search.label')}
+        autocomplete="off"
+        spellcheck="false"
+        aria-controls="brand-wall"
+        disabled
+        data-brand-search
+      />
+    </label>
+  </div>
+
+  <p class="sr-only" aria-live="polite" data-brand-count>{msgAll}</p>
+
+  <div class="tw__groups" id="brand-wall">
+    {
+      groups.map((group) => (
+        <section class="tw__group grid12 ruled" aria-labelledby={`bg-${group.id}`} data-brand-group={group.id}>
+          <div class="c-1-3 tw__head">
+            <h2 class="tw__title" id={`bg-${group.id}`}>{group.title}</h2>
+            <p class="label tw__count" data-brand-gcount={group.countTemplate}>{group.count}</p>
+          </div>
+          {/* role="list": Safari drops list semantics from a list with list-style: none. */}
+          <ul class="c-4-rest tw__names" role="list" aria-labelledby={`bg-${group.id}`}>
+            {/* A space between the items (whitespace is allowed between list
+                items) is where a line may break between two names. */}
+            {group.tiles.map((tile, i) => (
+              <>
+                <li class:list={['tw__name', { 'is-last': i === group.tiles.length - 1 }]} data-g={group.id} data-n={tile.name.toLowerCase()}>
+                  {tile.logo ? <img class="tw__logo" src={tile.logo} alt={tile.name} loading="lazy" decoding="async" /> : tile.name}
+                  <span class="tw__comma" aria-hidden="true">,</span>
+                </li>{' '}
+              </>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <p class="tw__none lead" hidden data-brand-none>{t('brands.noMatch')}</p>
+</div>
+
+<script>
+  import '~/scripts/brand-filter';
+</script>
+
+<style>
+  /* -- filter row: text tabs and a bottom-bordered search field ------------- */
+  .tw__filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 40px;
+    margin-bottom: 40px;
+  }
+  .tw__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 32px;
+  }
+  .tw__tab {
+    min-height: 44px;
+    padding: 10px 0 6px;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: none;
+    font: var(--weight-display) var(--fs-body-sm) / 1.4 var(--font-stack-display);
+    color: var(--fg-muted);
+    cursor: pointer;
+    transition: color var(--dur-fast), border-color var(--dur-fast);
+  }
+  .tw__tab:hover:not(:disabled) { color: var(--fg-heading); }
+  .tw__tab[aria-pressed='true'] {
+    color: var(--fg-heading);
+    border-bottom-color: currentColor;
+  }
+  .tw__tab:disabled { cursor: default; }
+
+  .tw__search {
+    position: relative;
+    flex: 0 1 320px;
+    min-width: min(240px, 100%);
+    color: var(--fg-muted);
+  }
+  .tw__search :global(.ico) {
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 18px;
+    height: 18px;
+  }
+  .tw__search input {
+    width: 100%;
+    height: 46px;
+    padding: 0 0 0 30px;
+    border: 0;
+    border-bottom: 1px solid var(--border-control);
+    border-radius: 0;
+    background: transparent;
+    font: 400 var(--fs-body-sm) var(--font-stack-body);
+    color: var(--text-primary);
+  }
+  .tw__search input::placeholder { color: var(--fg-muted); opacity: 1; }
+  .tw__search input:focus-visible {
+    outline: none;
+    border-bottom: 2px solid var(--focus);
+  }
+
+  /* -- groups --------------------------------------------------------------- */
+  .tw__groups { border-bottom: 1px solid var(--line); }
+  .tw__group {
+    row-gap: 20px;
+    padding: 32px 0 56px;
+  }
+  .tw__head { min-width: 200px; }
+  .tw__title {
+    font-size: var(--fs-group);
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  .tw__count {
+    margin-top: 4px;
+    font-size: var(--fs-caption);
+  }
+
+  .tw__names {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-stack-display);
+    font-size: var(--fs-wall);
+    line-height: 1.28;
+    letter-spacing: var(--tracking-row);
+    color: var(--fg-heading);
+  }
+  /* Each name is one unit on the line, and only wraps inside itself when it
+     is wider than the whole line (a long name at 200% text on a phone). */
+  .tw__name {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .tw__comma { color: var(--text-faint); }
+  .tw__name.is-last .tw__comma { display: none; }
+  .tw__logo {
+    display: inline-block;
+    height: .8em;
+    width: auto;
+    vertical-align: baseline;
+  }
+
+  .tw__none { padding-block: 32px 56px; }
+</style>

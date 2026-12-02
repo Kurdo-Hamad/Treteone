@@ -57,7 +57,7 @@ export const quote: QuoteStrings = {
   'quote.success.reference': '您的查询编号',
   'quote.error.title': '提交失败。',
   'quote.error.body': (email: string) =>
-    `我们这边出现了问题。请直接发送邮件至 ${email}——您的询价比这个表单重要。`,
+    `我们这边出现了问题。请直接发送邮件至 ${email}。您的询价比这个表单重要。`,
   'quote.error.contactRequired': '请填写邮箱或WhatsApp号码，以便我们回复。',
   'quote.error.contactInvalid': '这看起来不像邮箱地址或电话号码，请检查后再提交，以便我们回复。',
   'quote.prefill.category': '类别：',

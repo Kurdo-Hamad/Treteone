@@ -13,9 +13,10 @@ import { getLangFromUrl, pick, useTranslations } from '~/i18n/ui';
 
 /**
  * /quote — CLAUDE.md §8, the only conversion point on the site. It must work.
- * The logic is unchanged from pass 5; this pass restyles it to the approved
- * mockup (#v-quote): one navy band, the page head and three facts on the left,
- * the form on the right.
+ * The logic is unchanged from pass 5. Design v3 (CLAUDE.md §17) restyles
+ * it: one navy band, the page head and three facts in columns 1–5, the form
+ * from column 7. Hairline rules, 2px controls, no cyan except the focus
+ * state.
  *
  *  - **No account, ever.** One contact field, and nothing else required.
  *    A buyer with only a blurry nameplate photo can still send it.
@@ -29,7 +30,7 @@ import { getLangFromUrl, pick, useTranslations } from '~/i18n/ui';
  *  - **Validation is strict about attachments and permissive about everything
  *    else.** A rejected enquiry is worse than an untidy one.
  *
- * The page passes its PageHead (kicker, h1, lead) into the `head` slot, so the
+ * The page passes its plain PageHero (h1, lead) into the `head` slot, so the
  * route still opens with the shared page head. Limits come from
  * src/data/quote.ts through data attributes, so src/scripts/quote-form.ts
  * holds neither numbers nor copy.
@@ -226,7 +227,7 @@ const prefill = JSON.stringify({
       </div>
 
       <div class="quote__actions">
-        <button class="btn btn-solid quote__submit" type="submit" data-quote-submit>
+        <button class="btn quote__submit" type="submit" data-quote-submit>
           {t('quote.submit')}
         </button>
         <p class="quote__hint" id="quote-hint">{t('quote.hint')}</p>
@@ -246,65 +247,73 @@ const prefill = JSON.stringify({
 </script>
 
 <style>
-  /* Copy left, form right; one column below 960px, where the facts move
-     under the form so the first field is near the top of a phone screen. */
+  /* Copy in columns 1–5, the form from column 7. One column below 900px,
+     where the facts move under the form so the first field is near the top
+     of a phone screen. */
   .quote__split {
     display: grid;
-    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-    gap: clamp(26px, 4vw, 60px);
-    align-items: center;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: 48px;
+    align-items: start;
+  }
+  .quote__intro {
+    grid-column: 1 / span 5;
+  }
+  .quote__form {
+    grid-column: 7 / -1;
   }
   /* The result box is written in later; it must not replay the settle-in. */
   .quote__form > [data-quote-result] {
     animation: none;
   }
 
-  /* -- the three facts (mockup .checklist) ------------------------------- */
+  /* -- the three facts, on hairlines ------------------------------------- */
   .quote__facts {
     list-style: none;
-    margin: 26px 0 0;
+    margin: 48px 0 0;
     padding: 0;
-    border-top: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--rule-current);
   }
   .quote__facts li {
     display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 14px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line-dark);
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule-current);
     font-size: var(--fs-small);
+    line-height: 1.6;
     color: var(--on-dark-2);
   }
   .quote__key {
-    --fg-label: var(--color-cyan-light);
-    padding-top: 3px;
+    padding-top: 1px;
   }
   .quote__direct {
     color: var(--on-dark-1);
     text-decoration: underline;
-    text-decoration-color: var(--on-dark-4);
+    text-decoration-color: var(--on-dark-line);
+    text-decoration-thickness: 1px;
     text-underline-offset: 4px;
     /* A phone number or address broken across lines is easy to misread. */
     white-space: nowrap;
-    transition: color var(--dur-fast), text-decoration-color var(--dur-fast);
+    transition: text-decoration-color var(--dur-fast);
   }
   .quote__facts .mono {
     white-space: nowrap;
   }
   .quote__direct:hover {
-    color: var(--color-cyan-light);
     text-decoration-color: currentColor;
   }
 
   /* -- form (mockup .form / .field / .pair) ------------------------------ */
   .quote__form {
     display: grid;
-    gap: 16px;
+    gap: 20px;
   }
   .pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 20px 24px;
   }
 
   /* Sentence-case labels at a readable size — a form is read, not scanned
@@ -313,17 +322,17 @@ const prefill = JSON.stringify({
     display: block;
     margin-bottom: 8px;
     font-family: var(--font-stack-display);
-    font-weight: 500;
-    font-size: var(--fs-small);
+    font-weight: var(--weight-ui);
+    font-size: var(--fs-caption);
     color: var(--on-dark-2);
   }
 
   .field :is(input, select, textarea) {
     width: 100%;
-    min-height: 46px;
+    min-height: 48px;
     padding: 12px 14px;
-    /* A control's boundary needs 3:1 (WCAG 1.4.11). The mockup's .22 white
-       is about 1.9:1 on navy; --rule-control on navy is the .50 tier. */
+    /* A control's boundary needs 3:1 (WCAG 1.4.11). A .22 hairline is
+       about 1.9:1 on navy; --border-control on navy is the .40 tier. */
     border: 1px solid var(--border-control);
     border-radius: var(--radius);
     background: var(--on-dark-tint);
@@ -343,7 +352,9 @@ const prefill = JSON.stringify({
     border-color: var(--on-dark-2);
   }
   /* Focus: the border lights, a cyan-light rule draws along the foot of
-     the control and the ground lifts a touch; the label follows. */
+     the control and the ground lifts a touch. Cyan here is the focus
+     indicator (§4, §11), the one place v3 allows it besides the wordmark.
+     The label turns full white. */
   .field :is(input, select, textarea):focus {
     border-color: var(--color-cyan-light);
     background: color-mix(in srgb, var(--color-white) 10%, transparent);
@@ -353,7 +364,7 @@ const prefill = JSON.stringify({
     transition: color var(--dur-fast);
   }
   .field:focus-within label {
-    color: var(--color-cyan-light);
+    color: var(--on-dark-1);
   }
   .field option {
     background: var(--color-navy);
@@ -380,7 +391,7 @@ const prefill = JSON.stringify({
     background: transparent;
     color: var(--on-dark-1);
     font-family: var(--font-stack-display);
-    font-weight: 600;
+    font-weight: var(--weight-ui);
     font-size: var(--fs-caption);
     cursor: pointer;
     transition: border-color var(--dur-fast);
@@ -427,8 +438,11 @@ const prefill = JSON.stringify({
     opacity: .6;
     cursor: progress;
   }
+  .quote__actions {
+    margin-top: 8px;
+  }
   .quote__hint {
-    margin-top: 14px;
+    margin-top: 16px;
     font-size: var(--fs-caption);
     line-height: 1.6;
     color: var(--on-dark-3);
@@ -440,7 +454,7 @@ const prefill = JSON.stringify({
   }
   .quote__result {
     padding: 18px 20px;
-    border: 1px solid var(--line-dark);
+    border: 1px solid var(--on-dark-line);
     border-radius: var(--radius);
     background: var(--on-dark-tint);
   }
@@ -453,9 +467,13 @@ const prefill = JSON.stringify({
     border-color: var(--feedback-error);
   }
 
-  @media (max-width: 60rem) {
+  @media (max-width: 56.25rem) {
     .quote__split {
       grid-template-columns: minmax(0, 1fr);
+      row-gap: 40px;
+    }
+    .quote__form {
+      grid-column: 1 / -1;
     }
     /* Page head, then the form, then the three facts. */
     .quote__intro {
@@ -495,7 +513,7 @@ const prefill = JSON.stringify({
     margin-bottom: 6px;
     font-family: var(--font-stack-display);
     font-size: var(--fs-lead);
-    font-weight: 600;
+    font-weight: var(--weight-ui);
     color: var(--fg-heading);
   }
   .quote-result__body {
@@ -519,6 +537,6 @@ const prefill = JSON.stringify({
     font-weight: 400;
     font-size: var(--fs-lead);
     letter-spacing: var(--tracking-mono);
-    color: var(--color-cyan-light);
+    color: var(--on-dark-1);
   }
 </style>

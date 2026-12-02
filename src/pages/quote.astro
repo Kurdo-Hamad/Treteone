@@ -1,12 +1,12 @@
 ---
-import PageHead from '~/components/PageHead.astro';
+import PageHero from '~/components/PageHero.astro';
 import QuoteForm from '~/components/QuoteForm.astro';
 import { getLangFromUrl, useTranslations } from '~/i18n/ui';
 import Base from '~/layouts/Base.astro';
 
 /**
- * /quote — the form, on its own page (CLAUDE.md §3, §8; approved mockup
- * #v-quote). The shared page head sits in the navy band beside the form.
+ * /quote: the form, on its own page (CLAUDE.md §3, §8, design v3 §17). The
+ * plain page hero (h1, lead) sits in the navy band beside the form.
  */
 
 const t = useTranslations(getLangFromUrl(Astro.url));
@@ -14,6 +14,6 @@ const t = useTranslations(getLangFromUrl(Astro.url));
 
 <Base title={t('meta.quote.title')} description={t('meta.quote.description')}>
   <QuoteForm>
-    <PageHead slot="head" plain title={t('quote.heading')} lead={t('quote.lede')} />
+    <PageHero slot="head" plain title={t('quote.heading')} lead={t('quote.lede')} />
   </QuoteForm>
 </Base>

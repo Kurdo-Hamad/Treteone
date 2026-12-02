@@ -6,92 +6,100 @@ import { aboutHref } from '~/data/navigation';
 import { getLangFromUrl, localisePath, useTranslations } from '~/i18n/ui';
 
 /**
- * §7.3 Positioning split — a large photograph, the argument alongside.
- * Stacks below 960px. The cyan offset block that sat behind the photograph
- * went in the Nov 2026 refinement (a template move); the photograph keeps
- * its slow scroll drift.
+ * Positioning split (§7.5, design v3 home.html). The photograph fills the
+ * left half edge to edge and the argument sits on navy in the right half.
+ * The two wrap onto separate rows when there is no room for both, with the
+ * photograph on top. The photograph drifts a little as the page scrolls
+ * (CSS only; it stays still where that is unsupported or under reduced
+ * motion).
+ *
+ * The heading's two sentences go on two lines: "We hold no stock. / That is
+ * the point." The break is made here at the sentence boundary, so the copy
+ * stays one string in src/i18n.
  */
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const headingLines = t('home.position.heading').split(/(?<=[.。])\s+/);
 ---
 
-<section aria-labelledby="position-title">
-  <div class="wrap sec">
-    <div class="split">
-      <div class="split__media">
-        <div class="split__front">
-          <ImagePlaceholder
-            subject={t('home.position.subject')}
-            variant="wide"
-            image={standIn('home.position.subject')}
-          />
-        </div>
-      </div>
-      <div>
-        <h2 id="position-title">{t('home.position.heading')}</h2>
-        <p class="lead split__p1">{t('home.position.lead1')}</p>
-        <p class="lead split__p2">{t('home.position.lead2')}</p>
-        <p class="split__more">
-          <a class="rm" href={localisePath(aboutHref, lang)}>
-            {t('home.position.more')} <Icon name="arrow-right" />
-          </a>
-        </p>
-      </div>
-    </div>
+<section class="split navy" aria-labelledby="position-title">
+  <div class="split__media">
+    <ImagePlaceholder
+      subject={t('home.position.subject')}
+      variant="split"
+      image={standIn('home.position.subject')}
+    />
+  </div>
+  <div class="split__copy">
+    <h2 id="position-title">
+      {headingLines.map((line, i) => (i === 0 ? line : <><br />{line}</>))}
+    </h2>
+    <p class="split__lead">{t('home.position.lead1')}</p>
+    <p class="split__body">{t('home.position.lead2')}</p>
+    <a class="tlink" href={localisePath(aboutHref, lang)}>
+      {t('home.position.more')} <Icon name="arrow-right" />
+    </a>
   </div>
 </section>
 
 <style>
   .split {
-    display: grid;
-    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-    gap: clamp(26px, 4vw, 60px);
-    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
   }
-
   .split__media {
     position: relative;
+    flex: 1 1 560px;
+    min-height: 560px;
     overflow: clip;
   }
-  .split__front :global(.ph) {
-    aspect-ratio: 5 / 4;
+  .split__copy {
+    flex: 1 1 520px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(64px, 8vw, 128px) max(var(--gutter), clamp(20px, 5vw, 96px));
+  }
+  .split__copy h2 {
+    margin-bottom: 32px;
+  }
+  .split__lead {
+    max-width: 560px;
+    margin-bottom: 20px;
+    font-family: var(--font-stack-display);
+    font-size: var(--fs-band-lead);
+    line-height: 1.45;
+    color: var(--on-dark-2);
+  }
+  .split__body {
+    max-width: 540px;
+    margin-bottom: 40px;
+    font-size: var(--fs-body);
+    line-height: 1.65;
+    color: var(--on-dark-4);
+  }
+  :global(html[lang^='zh']) :is(.split__lead, .split__body) {
+    line-height: 1.85;
   }
 
-  /* Depth: as the section crosses the screen the photograph drifts inside
-     its frame, a little slower than the page. Scroll-driven, no script;
-     without support (or with reduced motion) it stays still. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .split__front :global(.ph__img) {
+      .split__media :global(picture) {
         animation: split-drift linear both;
       }
-      /* Timeline in its own, more specific rule: the minifier otherwise
-         folds it into the animation shorthand, which browsers reject. */
-      .split__media .split__front :global(.ph__img) {
+      /* The timeline goes in its own, more specific rule. Otherwise the
+         minifier folds it into the animation shorthand, which browsers
+         reject. */
+      .split .split__media :global(picture) {
         animation-timeline: view();
-        animation-range: cover;
+        animation-range: cover 0% cover 100%;
       }
       @keyframes split-drift {
-        from { transform: translateY(-4%) scale(1.1); }
-        to { transform: translateY(4%) scale(1.1); }
+        from { transform: translateY(-4%) scale(1.08); }
+        to { transform: translateY(4%) scale(1.08); }
       }
-    }
-  }
-
-  .split__p1 {
-    margin-top: 18px;
-  }
-  .split__p2 {
-    margin-top: 14px;
-  }
-  .split__more {
-    margin-top: 22px;
-  }
-
-  @media (max-width: 60rem) {
-    .split {
-      grid-template-columns: 1fr;
     }
   }
 </style>

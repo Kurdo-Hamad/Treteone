@@ -22,6 +22,8 @@ export const common = {
   'nav.about': 'About',
   'nav.openMenu': 'Open menu',
   'nav.closeMenu': 'Close menu',
+  /** Visible label of the Menu button below 900px (design v3). */
+  'nav.menu': 'Menu',
   'nav.skip': 'Skip to main content',
   'nav.home': 'Treteone — home',
   'nav.homeShort': 'Home',
@@ -38,7 +40,7 @@ export const common = {
   'notFound.meta.title': 'Page not found — Treteone',
   'notFound.meta.description': 'The page you asked for is not on treteone.com.',
   'notFound.title': 'This page is not here.',
-  'notFound.lead': 'The address may be mistyped, or the page may have moved. Start from one of the pages below — or send the part number and we will take it from there.',
+  'notFound.lead': 'The address may be mistyped, or the page may have moved. Start from the homepage, or send the part number and we will take it from there.',
   'notFound.home': 'Back to the homepage',
 
   // ---- image placeholder (ImagePlaceholder.astro) -------------------------
