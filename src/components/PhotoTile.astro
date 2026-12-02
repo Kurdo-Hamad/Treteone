@@ -67,6 +67,11 @@ const hasMedia = Astro.slots.has('media');
     text-wrap: pretty;
     color: var(--fg-heading);
   }
+  /* Card and feature titles are longer sentences in a wider column, where
+     balance reads better than pretty. */
+  .ptile:is(.ptile--card, .ptile--feature) .ptile__title {
+    text-wrap: balance;
+  }
   .ptile--card .ptile__title {
     margin: 24px 0 12px;
     font-size: var(--fs-card);

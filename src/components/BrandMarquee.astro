@@ -1,85 +1,84 @@
 ---
 import Icon from '~/components/Icon.astro';
+import SectionHead from '~/components/SectionHead.astro';
 import { brandTile } from '~/data/brand-logos';
 import { brands } from '~/data/brands';
 import { brandsHref } from '~/data/navigation';
 import { getLangFromUrl, localisePath, useTranslations } from '~/i18n/ui';
 
 /**
- * §7.8 Brand marquee — presentation only. The list comes from
- * src/data/brands.ts and the logo files are resolved at build time by
- * src/data/brand-logos.ts (§9): a logo shows the moment
- * public/logos/<slug>.svg exists; until then the row carries the name, set in
- * the display face — a running line of type, not a row of empty boxes.
+ * Homepage brand marquee (§7.8, §9, design v3 home.html). This is
+ * presentation only. The list comes from src/data/brands.ts, and logo files
+ * are resolved at build time by src/data/brand-logos.ts. A logo shows as
+ * soon as public/logos/<slug>.svg exists; until then the row carries the
+ * name in the display face.
  *
- * ⚠ §9, §13 — the wording is "Brands we source". Nothing here may imply
+ * ⚠ §9, §13: the wording is "Brands we source". Nothing here may imply
  * authorisation, distributorship or agency.
  *
- * Two rows in opposite directions; each row is its names twice over so the
- * loop has no seam. A visible pause/play button stops both rows for anyone,
- * on touch or keyboard too (WCAG 2.2.2); hovering also pauses. The moving
- * rows are aria-hidden; assistive tech gets the plain list. Under reduced
- * motion the rows stop, the duplicate goes, and the names wrap.
+ * Two rows of large type move in opposite directions. The first half of the
+ * list goes in one row and the second half in the other, so automation sits
+ * above mechanical. Each row holds its names twice, so the loop has no seam.
+ * The rows stop on hover or keyboard focus, and the visible pause/play
+ * button stops them for touch and keyboard users too (WCAG 2.2.2). The
+ * moving rows are aria-hidden; assistive tech gets the plain sorted list.
+ * Under reduced motion the rows stop, the duplicates go and the names wrap.
  */
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// brands.ts is a plain list of names today; it may become records with a
-// `name`. Read either, so this component does not care which.
-type BrandEntry = string | { readonly name: string };
-const nameOf = (entry: BrandEntry): string => (typeof entry === 'string' ? entry : entry.name);
-const names: readonly string[] = (brands as readonly BrandEntry[]).map(nameOf);
-
-// Alternate the list between the rows, so each row mixes disciplines.
-const rows: readonly (readonly string[])[] = [
-  names.filter((_, i) => i % 2 === 0),
-  names.filter((_, i) => i % 2 === 1),
-];
+const names: readonly string[] = brands;
+const half = Math.ceil(names.length / 2);
+const rows: readonly (readonly string[])[] = [names.slice(0, half), names.slice(half)];
+const sorted = [...names].sort((a, b) => a.localeCompare(b, 'en'));
 ---
 
-<section aria-labelledby="brands-title" data-marquee>
-  <div class="wrap sec">
-    <h2 id="brands-title">{t('home.brands.heading')}</h2>
-    <p class="small marquee__note">{t('home.brands.note')}</p>
-
-    <ul class="sr-only" aria-label={t('home.brands.listLabel')}>
-      {names.map((name) => <li>{name}</li>)}
-    </ul>
+<section class="mq-sec" aria-labelledby="brands-title" data-marquee>
+  <div class="wrap mq-sec__head">
+    <SectionHead id="brands-title" title={t('home.brands.heading')} lead={t('home.brands.note')} space="md">
+      <Fragment slot="aside">
+        <a class="tlink" href={localisePath(brandsHref, lang)}>
+          {t('home.brands.all')} <Icon name="arrow-right" />
+        </a>
+        <button
+          class="round mq-sec__pp"
+          type="button"
+          data-marquee-pp
+          data-label-pause={t('home.brands.pause')}
+          data-label-play={t('home.brands.play')}
+          aria-label={t('home.brands.pause')}
+        >
+          <Icon name="pause" class="mq-sec__icon mq-sec__icon--pause" />
+          <Icon name="play" class="mq-sec__icon mq-sec__icon--play" />
+        </button>
+      </Fragment>
+    </SectionHead>
   </div>
 
-  {
-    rows.map((row, r) => (
-      <div class:list={['marquee', { 'marquee--rev': r === 1 }]} aria-hidden="true">
-        <div class="marquee__track">
-          {[0, 1].map((copy) =>
-            row.map((name) => {
-              const tile = brandTile(name);
-              return (
-                <span class:list={['mname', { 'mname--clone': copy === 1 }]}>
-                  {tile.logo ? <img src={tile.logo} alt="" loading="lazy" decoding="async" /> : name}
-                </span>
-              );
-            }),
-          )}
-        </div>
-      </div>
-    ))
-  }
+  <ul class="sr-only" aria-label={t('home.brands.listLabel')}>
+    {sorted.map((name) => <li>{name}</li>)}
+  </ul>
 
-  <div class="wrap marquee__foot">
-    <button
-      class="marquee__pp"
-      type="button"
-      data-marquee-pp
-      data-label-pause={t('home.brands.pause')}
-      data-label-play={t('home.brands.play')}
-      aria-label={t('home.brands.pause')}
-    >
-      <Icon name="pause" class="marquee__icon marquee__icon--pause" />
-      <Icon name="play" class="marquee__icon marquee__icon--play" />
-    </button>
-    <a class="btn btn-out" href={localisePath(brandsHref, lang)}>{t('home.brands.more')}</a>
+  <div class="mq-rows">
+    {
+      rows.map((row, r) => (
+        <div class="mq-row" aria-hidden="true">
+          <div class:list={['mq-track', { 'mq-track--rev': r === 1 }]}>
+            {[0, 1].map((copy) =>
+              row.map((name) => {
+                const tile = brandTile(name);
+                return (
+                  <span class:list={['mq-name', { 'mq-name--clone': copy === 1 }]}>
+                    {tile.logo ? <img src={tile.logo} alt="" loading="lazy" decoding="async" /> : name}
+                  </span>
+                );
+              }),
+            )}
+          </div>
+        </div>
+      ))
+    }
   </div>
 </section>
 
@@ -88,148 +87,87 @@ const rows: readonly (readonly string[])[] = [
 </script>
 
 <style>
-  .marquee__note {
-    margin-top: 12px;
-    max-width: 62ch;
-  }
-  /* The rows run full-bleed; the heading above and the controls below keep
-     to the page gutter. */
-  section > .wrap.sec {
-    padding-bottom: clamp(24px, 3vw, 36px);
-  }
-
-  .marquee {
-    position: relative;
-    overflow: hidden;
-    padding-block: clamp(10px, 1.4vw, 16px);
+  .mq-sec {
     border-top: 1px solid var(--line);
   }
-  .marquee--rev {
-    border-bottom: 1px solid var(--line);
-  }
-  /* Edge fades: the page ground over the ends of the row, so names arrive
-     and leave rather than being cut at the window edge. */
-  .marquee::before,
-  .marquee::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    z-index: 2;
-    width: clamp(36px, 8vw, 120px);
-    pointer-events: none;
-  }
-  .marquee::before {
-    left: 0;
-    background: linear-gradient(to right, var(--surface-page), transparent);
-  }
-  .marquee::after {
-    right: 0;
-    background: linear-gradient(to left, var(--surface-page), transparent);
+  .mq-sec__head {
+    padding-top: var(--sec-y-md);
   }
 
-  .marquee__track {
+  .mq-rows {
+    display: grid;
+    gap: 8px;
+    padding-bottom: var(--sec-y-md);
+  }
+  /* The ends fade, so names arrive and leave instead of being cut at the
+     window edge. */
+  .mq-row {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, var(--color-ink) 8%, var(--color-ink) 92%, transparent);
+  }
+  .mq-track {
     display: flex;
-    align-items: center;
     width: max-content;
-    animation: marquee 60s linear infinite;
+    animation: mq var(--marquee-dur) linear infinite;
   }
-  .marquee--rev .marquee__track {
+  .mq-track--rev {
     animation-direction: reverse;
-    animation-duration: 72s;
   }
-  .marquee:hover .marquee__track,
-  [data-marquee].is-paused .marquee__track {
+  .mq-sec:is(:hover, :focus-within) .mq-track,
+  .mq-sec.is-paused .mq-track {
     animation-play-state: paused;
   }
-  @keyframes marquee {
-    from { transform: translateX(0); }
+  @keyframes mq {
     to { transform: translateX(-50%); }
   }
 
-  /* A name in the display face, with a small square between names. */
-  .mname {
-    display: inline-flex;
-    align-items: center;
+  .mq-name {
     flex: none;
+    padding-right: clamp(40px, 4vw, 72px);
     font-family: var(--font-stack-display);
-    font-weight: 500;
-    font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
-    line-height: 1.2;
-    letter-spacing: -.02em;
+    font-weight: var(--weight-display);
+    font-size: var(--fs-marquee);
+    line-height: 1.3;
+    letter-spacing: -.035em;
     white-space: nowrap;
     color: var(--color-navy);
   }
-  .mname::after {
-    content: '';
-    width: 6px;
-    height: 6px;
-    margin-inline: clamp(20px, 2.6vw, 36px);
-    background: var(--color-cyan);
-  }
-  .marquee--rev .mname {
-    color: var(--text-quiet);
-  }
-  .mname img {
-    height: 1em;
+  .mq-name img {
+    height: .8em;
     width: auto;
     filter: grayscale(1);
   }
 
-  .marquee__foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-    padding-top: clamp(22px, 2.6vw, 30px);
-    padding-bottom: var(--section-y);
-  }
-  .marquee__pp {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--border-control);
-    border-radius: var(--radius-pill);
-    background: none;
-    color: var(--color-navy);
-    cursor: pointer;
-    transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
-  }
-  .marquee__pp:hover {
-    background: var(--color-navy);
-    border-color: var(--color-navy);
-    color: var(--text-inverse);
-  }
-  .marquee__pp :global(.marquee__icon) {
-    width: 14px;
-    height: 14px;
-  }
-  .marquee__pp :global(.marquee__icon--play),
-  [data-marquee].is-paused .marquee__pp :global(.marquee__icon--pause) {
+  .mq-sec__pp :global(.mq-sec__icon--play),
+  .mq-sec.is-paused .mq-sec__pp :global(.mq-sec__icon--pause) {
     display: none;
   }
-  [data-marquee].is-paused .marquee__pp :global(.marquee__icon--play) {
+  .mq-sec.is-paused .mq-sec__pp :global(.mq-sec__icon--play) {
     display: block;
   }
 
-  /* §9, §11 — under reduced motion the rows stop and wrap; the pause button
+  /* §9, §11: under reduced motion the rows stop and wrap. The pause button
      has nothing to do, so it goes. */
   @media (prefers-reduced-motion: reduce) {
-    .marquee::before,
-    .marquee::after,
-    .marquee__pp {
+    .mq-sec__pp,
+    .mq-name--clone {
       display: none;
     }
-    .marquee__track {
+    .mq-row {
+      mask-image: none;
+    }
+    .mq-track {
       width: auto;
       flex-wrap: wrap;
-      padding-inline: var(--wrap-pad);
+      padding-inline: var(--wrap-pad) var(--wrap-pad-r);
+      max-width: var(--wrap-max);
+      margin-inline: auto;
       animation: none;
     }
-    .mname--clone {
-      display: none;
+    .mq-name {
+      padding-right: clamp(24px, 3vw, 48px);
+      font-size: var(--fs-wall);
+      white-space: normal;
     }
   }
 </style>

@@ -7,7 +7,7 @@
  *   - the items of the site's lists and grids (REVEAL_GROUPS), which arrive
  *     in sequence: items that scroll into view together are staggered by
  *     their order, 70 ms apart.
- * The hero, the page-head bands and anything marked .settle-in are excluded:
+ * The hero, the page heroes and anything marked .settle-in are excluded:
  * they are on screen when the page opens and settle in by CSS instead, never
  * starting invisible (§7).
  *
@@ -33,39 +33,49 @@
 const SINGLES = [
   'main section h2',
   'main section .lead',
-  '.split__media',
-  // the remaining blocks, so nothing on a page sits still
+  // design v3 blocks (CLAUDE.md §17), so nothing on a page sits still
+  '.statement__text',
+  '.statement__actions',
+  '.shead__note',
+  '.shead__aside',
   '.intro__h1',
-  '.intro__actions',
-  '.cards__note',
-  '.split__more',
-  '.split__cta',
-  '.caps__all',
-  '.htf__cta',
-  '.scope-band__cta',
-  '.marquee__note',
-  '.marquee',
-  '.marquee__foot',
-  '.bfilter',
-  '.bcount',
-  // footer
+  '.intro__copy',
+  '.split__media',
+  '.split__lead',
+  '.split__body',
+  '.split__copy > .tlink',
+  '.caps__lead',
+  '.caps__intro > .tlink',
+  '.nlb__copy > .btn',
+  '.nlb__title',
+  '.closing__copy',
+  '.closing__in > .btn',
+  '.details__note',
+  '.tw__filter',
+  '.mq-rows',
+  // footer (the legal row is never hidden: at the very foot of the page the
+  // observer may not fire, §16)
   '.fbrand',
 ];
 
 const REVEAL_GROUPS = [
-  '.rows > li',
-  '.defs > .def',
-  '.steps > .step',
-  '.htf__list > li',
-  '.checklist > li',
-  '.glance > .glance__item',
-  '.caps > .cap',
-  '.cards > .card',
-  '.bgrid > li',
+  '.cats__grid > .ptile',
+  '.enquiries > .ptile',
+  '.work > .ptile',
+  '.erow',
+  '.scope__step',
+  '.check__item',
+  '.nlb__item',
+  '.stepcol',
+  '.tw__group',
+  '.rowlist__row',
+  '.details__cell',
+  '.glance__item',
+  '.cap',
   '.fdetails > .fd',
 ];
 
-const EXCLUDE = '.hero, .phead, .settle-in, [hidden]';
+const EXCLUDE = '.hero, .phero, .phero-plain, .settle-in, [hidden]';
 const STEP_MS = 70;
 const MAX_STEPS = 6;
 

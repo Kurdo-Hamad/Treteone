@@ -101,11 +101,15 @@ const msgAll = t('brands.showingAll')(total);
           </div>
           {/* role="list": Safari drops list semantics from a list with list-style: none. */}
           <ul class="c-4-rest tw__names" role="list" aria-labelledby={`bg-${group.id}`}>
+            {/* A space between the items (whitespace is allowed between list
+                items) is where a line may break between two names. */}
             {group.tiles.map((tile, i) => (
-              <li class:list={['tw__name', { 'is-last': i === group.tiles.length - 1 }]} data-g={group.id} data-n={tile.name.toLowerCase()}>
-                {tile.logo ? <img class="tw__logo" src={tile.logo} alt={tile.name} loading="lazy" decoding="async" /> : tile.name}
-                <span class="tw__comma" aria-hidden="true">,</span>
-              </li>
+              <>
+                <li class:list={['tw__name', { 'is-last': i === group.tiles.length - 1 }]} data-g={group.id} data-n={tile.name.toLowerCase()}>
+                  {tile.logo ? <img class="tw__logo" src={tile.logo} alt={tile.name} loading="lazy" decoding="async" /> : tile.name}
+                  <span class="tw__comma" aria-hidden="true">,</span>
+                </li>{' '}
+              </>
             ))}
           </ul>
         </section>
@@ -210,12 +214,13 @@ const msgAll = t('brands.showingAll')(total);
     letter-spacing: var(--tracking-row);
     color: var(--fg-heading);
   }
+  /* Each name is one unit on the line, and only wraps inside itself when it
+     is wider than the whole line (a long name at 200% text on a phone). */
   .tw__name {
-    display: inline;
-    white-space: nowrap;
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
-  /* A word space after each comma, so the line can break between names. */
-  .tw__name::after { content: ' '; white-space: normal; }
   .tw__comma { color: var(--text-faint); }
   .tw__name.is-last .tw__comma { display: none; }
   .tw__logo {

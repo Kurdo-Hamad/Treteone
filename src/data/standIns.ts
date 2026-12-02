@@ -8,12 +8,7 @@ import heroPlant from '~/assets/hero/hero-04.jpg';
 import heroMachine from '~/assets/hero/hero-05.jpg';
 import automation from '~/assets/products/automation-control.jpg';
 import consumables from '~/assets/products/industrial-consumables.jpg';
-import fluid from '~/assets/products/hydraulic-pneumatic.jpg';
-import instruments from '~/assets/products/instrumentation-measurement.jpg';
-import mro from '~/assets/products/mechanical-mro.jpg';
-import motors from '~/assets/products/motors-drives-transmission.jpg';
 import pumps from '~/assets/products/pumps.jpg';
-import valves from '~/assets/products/valves-flow-control.jpg';
 import transport from '~/assets/sourcing/plate.jpg';
 import completeSystem from '~/assets/scope/complete-system.jpg';
 import mining from '~/assets/industries/mining.jpg';
@@ -29,7 +24,7 @@ import mining from '~/assets/industries/mining.jpg';
  *
  * The images are files in this repo, processed by astro:assets and served
  * from the site's own domain. Nothing is fetched from unsplash.com at run
- * time — that host is not guaranteed to load in mainland China (§10).
+ * time; that host is not guaranteed to load in mainland China (§10).
  *
  * Keyed by the slot's subject key, so each photograph is chosen for the slot
  * it fills. Rendered with alt="" because a stand-in does not show what the
@@ -55,15 +50,6 @@ const standIns: Partial<Record<UIKey, ImageMetadata>> = {
   // racks of stock beside "We hold no stock. That is the point." contradict
   // the copy.
   'home.position.subject': pumps,
-  // capability grid
-  'home.caps.automation.subject': automation,
-  'home.caps.instruments.subject': instruments,
-  'home.caps.valves.subject': valves,
-  'home.caps.pumps.subject': pumps,
-  'home.caps.motors.subject': motors,
-  'home.caps.fluid.subject': fluid,
-  'home.caps.mro.subject': mro,
-  'home.caps.consumables.subject': consumables,
   // "About our work"
   'home.work.quote.subject': transport,
 };

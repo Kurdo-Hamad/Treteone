@@ -7,35 +7,38 @@ import { heroSlides } from '~/data/heroSlides';
 import { getLangFromUrl, localisePath, useTranslations } from '~/i18n/ui';
 
 /**
- * Homepage rolling hero — CLAUDE.md §6, approved mockup (#v-home .hero-media).
+ * Homepage rolling hero (CLAUDE.md §6, design v3 home.html).
  *
- * Full-bleed, flush under the masthead: no .wrap on the section itself, only
- * on the overlay and the bar, so the media runs edge to edge while the copy
- * lines up with the page gutter.
+ * Full-bleed, flush under the masthead. The section itself has no .wrap: the
+ * photographs run edge to edge, and only the copy and the bar keep to the
+ * page gutter.
  *
- * Four tab panels. Each panel holds its own photograph slot AND its own
- * title, line and actions, so every panel is complete in the HTML —
- * nothing is written in by script, and with JS off the first panel simply
- * stays up. The script (src/scripts/rolling-hero.ts) only moves the
- * selection.
+ * There are four tab panels. Each one holds its own photograph and its own
+ * title, line and actions, so every panel is complete in the HTML. Nothing
+ * is written in by script; with JS off the first panel stays up. The script
+ * (src/scripts/rolling-hero.ts) only moves the selection. The hooks it reads
+ * are the data-hero* attributes and the .hero__seg class, and the class
+ * names it sets are is-on, is-enter, is-run, is-halted, is-paused and
+ * is-live. Keep all of them.
  *
- * Bar below the image: pause/play plus a real tablist (role="tab",
- * aria-selected, roving tabindex, arrow keys). Below 700px the four segments
- * share the width with their labels visually hidden, so a phone visitor can
- * see there are four slides and tap any of them.
+ * Below the image there is a bar with a round pause/play button and a real
+ * tablist (role="tab", aria-selected, roving tabindex, arrow keys). Each tab
+ * is a 2px track with a white fill that runs the dwell, above its label.
+ * Below 900px the labels are visually hidden but stay as the tabs'
+ * accessible names, and each tab keeps a 44px target.
  *
- * The panels share one grid cell, so the stage grows with its copy: at a
+ * The panels share one grid cell, so the stage grows with its copy. At a
  * large browser text size nothing is clipped (WCAG 1.4.4).
  *
  * Under prefers-reduced-motion it rests on panel one with the play icon
- * showing; nothing moves until the visitor presses play.
+ * showing. Nothing moves until the visitor presses play.
  */
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<section class="hero dark-surface" data-hero>
+<section class="hero navy" aria-label={t('home.hero.tablist')} data-hero>
   <div class="hero__stage">
     {
       heroSlides.map((slide, i) => (
@@ -56,11 +59,11 @@ const t = useTranslations(lang);
             <div class="wrap">
               <p class="hero__title">{t(slide.title)}</p>
               <p class="hero__line">{t(slide.line)}</p>
-              <p class="hero__actions">
+              <p class="actions hero__actions">
                 <a class="btn" href={localisePath(quoteHref, lang)}>
                   {t('home.intro.ctaQuote')} <Icon name="arrow-right" />
                 </a>
-                <a class="hero__more" href={localisePath(slide.href, lang)}>
+                <a class="tlink" href={localisePath(slide.href, lang)}>
                   {t(slide.link)} <Icon name="arrow-right" />
                 </a>
               </p>
@@ -72,41 +75,39 @@ const t = useTranslations(lang);
     <span class="hero__scrim" aria-hidden="true"></span>
   </div>
 
-  <div class="wrap hero__bar">
-    <button
-      class="hero__pp"
-      type="button"
-      aria-label={t('home.hero.pause')}
-      data-hero-pp
-      data-label-pause={t('home.hero.pause')}
-      data-label-play={t('home.hero.play')}
-    >
-      <svg class="hero__icon hero__icon--pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-        <path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor"></path>
-      </svg>
-      <svg class="hero__icon hero__icon--play" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-        <path d="M3 1.25v9.5L10.5 6z" fill="currentColor"></path>
-      </svg>
-    </button>
+  <div class="hero__bar">
+    <div class="wrap hero__bar-in">
+      <button
+        class="round hero__pp"
+        type="button"
+        aria-label={t('home.hero.pause')}
+        data-hero-pp
+        data-label-pause={t('home.hero.pause')}
+        data-label-play={t('home.hero.play')}
+      >
+        <Icon name="pause" class="hero__icon hero__icon--pause" />
+        <Icon name="play" class="hero__icon hero__icon--play" />
+      </button>
 
-    <div class="hero__tabs" role="tablist" aria-label={t('home.hero.tablist')}>
-      {
-        heroSlides.map((slide, i) => (
-          <button
-            class="hero__tab"
-            type="button"
-            role="tab"
-            id={`hero-tab-${slide.id}`}
-            aria-controls={`hero-panel-${slide.id}`}
-            aria-selected={i === 0 ? 'true' : 'false'}
-            tabindex={i === 0 ? 0 : -1}
-            data-hero-tab
-          >
-            <i class="hero__seg" aria-hidden="true"></i>
-            <span class="hero__label">{t(slide.title)}</span>
-          </button>
-        ))
-      }
+      <div class="hero__tabs" role="tablist" aria-label={t('home.hero.tablist')}>
+        {
+          heroSlides.map((slide, i) => (
+            <button
+              class="hero__tab"
+              type="button"
+              role="tab"
+              id={`hero-tab-${slide.id}`}
+              aria-controls={`hero-panel-${slide.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-hero-tab
+            >
+              <i class="hero__seg" aria-hidden="true"></i>
+              <span class="hero__label">{t(slide.title)}</span>
+            </button>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
@@ -116,12 +117,9 @@ const t = useTranslations(lang);
 </script>
 
 <style>
-  /* The hero is a navy ground (.dark-surface sets the roles, so focus rings
-     are cyan-light and .btn takes its cyan form). The dwell time lives here
-     once; the progress segment animates on it and the script reads it. */
+  /* The script reads --hero-dwell from this element's computed style, and
+     the progress fill runs on it. Both values live in tokens.css. */
   .hero {
-    --hero-dwell: 5s;
-
     position: relative;
     overflow: clip;
     background: var(--color-navy);
@@ -129,34 +127,31 @@ const t = useTranslations(lang);
   }
 
   /* -- stage ---------------------------------------------------------------- */
-  /* All four panels sit in one grid cell, so the stage is as tall as the
-     tallest panel's copy — or the minimum below, whichever is more. */
   .hero__stage {
     position: relative;
     isolation: isolate;
     display: grid;
-    /* minmax(0, 1fr): a long word in a large title must wrap, never widen
-       the stage past the screen. */
+    /* minmax(0, 1fr): a long word in a large title has to wrap. It must
+       never widen the stage past the screen. */
     grid-template-columns: minmax(0, 1fr);
-    min-height: clamp(480px, 66vh, 700px);
+    min-height: var(--home-hero-h);
   }
 
   /* Panels never create a stacking context of their own (no opacity, no
-     z-index on .hero__panel), so the one scrim can sit above every photograph
-     and below every overlay. The photograph and the copy fade separately:
-     the image crossfades slowly, the copy steps out and back in quickly, so
-     two lines of text are never legible on top of each other. */
+     z-index on .hero__panel), so the one scrim can sit above every
+     photograph and below every overlay. The image crossfades slowly. The
+     copy steps out and back in quickly, so two lines of text are never
+     legible on top of each other. */
   .hero__panel {
     grid-area: 1 / 1;
     min-width: 0;
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: end;
     visibility: hidden;
-    /* An outgoing panel stays visible while its image fades, but never
-       catches a click meant for the panel coming in. */
     pointer-events: none;
-    transition: visibility 0s linear .8s;
+    transition: visibility 0s linear var(--hero-fade);
   }
   .hero__panel.is-on {
     visibility: visible;
@@ -166,30 +161,31 @@ const t = useTranslations(lang);
   .hero__panel :global(.ph) {
     z-index: 0;
     opacity: 0;
-    transition: opacity .8s var(--ease);
+    transition: opacity var(--hero-fade) var(--ease);
   }
   .hero__panel.is-on :global(.ph) {
     opacity: 1;
   }
+  .hero__panel :global(.ph__img) {
+    object-position: center 55%;
+  }
 
-  /* Navy scrim (§6). A soft left-to-right shade over the photograph, plus a
-     deeper pool in the lower left where the copy sits, so the copy keeps its
-     contrast on any photograph while the rest of the image stays clear. */
+  /* Navy scrim (§6): a left-to-right shade plus a pool along the foot where
+     the copy sits. It is never a blue tint over the whole photograph. */
   .hero__scrim {
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
     background:
-      radial-gradient(110% 95% at 0% 100%, rgb(var(--scrim-rgb) / .88) 0%, rgb(var(--scrim-rgb) / .66) 40%, rgb(var(--scrim-rgb) / 0) 74%),
-      linear-gradient(80deg, rgb(var(--scrim-rgb) / .55) 0%, rgb(var(--scrim-rgb) / .3) 40%, rgb(var(--scrim-rgb) / .06) 75%, rgb(var(--scrim-rgb) / 0) 100%);
+      linear-gradient(0deg, rgb(var(--scrim-rgb) / .72) 0%, rgb(var(--scrim-rgb) / 0) 60%),
+      linear-gradient(90deg, rgb(var(--scrim-rgb) / .8) 0%, rgb(var(--scrim-rgb) / .42) 50%, rgb(var(--scrim-rgb) / .06) 100%);
   }
 
   .hero__overlay {
     position: relative;
     z-index: 2;
-    padding-block: clamp(96px, 14vh, 160px) clamp(28px, 4vw, 52px);
-    color: var(--text-inverse);
+    padding-block: 120px var(--hero-pad-b);
     opacity: 0;
     transition: opacity .25s var(--ease);
   }
@@ -198,188 +194,133 @@ const t = useTranslations(lang);
     transition: opacity .35s var(--ease) .3s;
   }
 
-  /* Slow zoom on the photograph of the active slide: it starts a touch
-     close and settles over the slide's dwell, so the image is always
-     moving while it is on screen. Image only — never the copy (§7). */
+  /* Slow zoom on the active photograph: 1.06 to 1 over nine seconds. This
+     moves the image only, never the copy (§7). It uses `scale`, so it never
+     collides with a transform. */
   .hero__panel.is-on :global(.ph__img) {
-    animation: hero-zoom calc(var(--hero-dwell) + 1.5s) var(--ease-out-expo) both;
+    animation: hero-zoom var(--hero-zoom-dur) ease-out both;
+  }
+  .hero.is-halted .hero__panel.is-on :global(.ph__img) {
+    animation-play-state: paused;
   }
   @keyframes hero-zoom {
-    from { transform: scale(1.09); }
-    to { transform: scale(1); }
+    from { scale: 1.06; }
+    to { scale: 1; }
   }
 
-  /* When the slide changes (rolling-hero.ts adds .is-enter), the copy
-     arrives line by line. The first slide never gets .is-enter. */
+  /* When the slide changes, rolling-hero.ts adds .is-enter and the copy
+     arrives line by line. The first slide never gets .is-enter; it settles
+     in instead (never from invisible, see .settle-in in global.css). */
   .hero__panel.is-enter :is(.hero__title, .hero__line, .hero__actions) {
     animation: hero-copy-in .8s var(--ease-out-expo) backwards;
   }
-  /* First paint: the first slide's copy settles in (never from invisible —
-     see .settle-in in global.css). Later slides use .is-enter instead. */
+  .hero__panel.is-enter .hero__title { animation-delay: .25s; }
+  .hero__panel.is-enter .hero__line { animation-delay: .35s; }
+  .hero__panel.is-enter .hero__actions { animation-delay: .45s; }
   .hero__panel.is-on:not(.is-enter) :is(.hero__title, .hero__line, .hero__actions) {
     animation: settle-in 1s var(--ease-out-expo) backwards;
   }
   .hero__panel.is-on:not(.is-enter) .hero__line { animation-delay: 80ms; }
   .hero__panel.is-on:not(.is-enter) .hero__actions { animation-delay: 160ms; }
-
-  .hero__panel.is-enter .hero__title { animation-delay: .25s; }
-  .hero__panel.is-enter .hero__line { animation-delay: .35s; }
-  .hero__panel.is-enter .hero__actions { animation-delay: .45s; }
   @keyframes hero-copy-in {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: none; }
   }
 
-  .hero__title,
-  .hero__line {
-    max-width: min(680px, 78%);
-  }
   .hero__title {
+    max-width: 900px;
     font-family: var(--font-stack-display);
-    font-weight: var(--weight-heading);
-    font-size: var(--fs-hero-title);
-    line-height: .98;
-    letter-spacing: var(--tracking-tight);
+    font-weight: var(--weight-display);
+    font-size: var(--fs-slide);
+    line-height: .95;
+    letter-spacing: var(--tracking-display);
     text-wrap: balance;
     overflow-wrap: break-word;
-    hyphens: auto;
   }
   :global(html[lang^='zh']) .hero__title {
     letter-spacing: 0;
     line-height: 1.2;
   }
   .hero__line {
-    margin-top: 18px;
-    font-size: var(--fs-lead);
-    line-height: 1.55;
-    /* Full white, not the .80 body tier: over a photograph the line must
-       hold 4.5:1 against the brightest part of the image behind it. */
+    max-width: 560px;
+    margin-top: 24px;
+    font-family: var(--font-stack-display);
+    font-size: var(--fs-hero-line);
+    line-height: 1.42;
+    /* Full white, not the reference's .88: on phones the .88 line measured
+       3.9:1 against the brightest 5% of the stand-in photographs (decision
+       of 2 Dec 2026, CLAUDE.md §17). Re-measure when real photographs
+       arrive. */
     color: var(--on-dark-1);
   }
   .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px 26px;
-    margin-top: 28px;
-  }
-  .hero__more {
-    display: inline-flex;
-    align-items: center;
-    gap: .5em;
-    min-height: 44px;
-    font-family: var(--font-stack-display);
-    font-weight: 600;
-    font-size: var(--fs-small);
-    color: var(--text-inverse);
-    text-decoration: underline;
-    text-decoration-color: var(--on-dark-line);
-    text-underline-offset: .35em;
-    transition: text-decoration-color var(--dur-fast), color var(--dur-fast);
-  }
-  .hero__more :global(.ico) {
-    transition: transform .25s var(--ease-out-expo);
-  }
-  .hero__more:hover {
-    color: var(--color-cyan-light);
-    text-decoration-color: currentColor;
-  }
-  .hero__more:hover :global(.ico) {
-    transform: translateX(3px);
+    margin-top: 36px;
   }
 
   /* -- bar: pause/play + tablist ------------------------------------------- */
   .hero__bar {
+    border-top: 1px solid var(--on-dark-rule-faint);
+  }
+  .hero__bar-in {
     display: flex;
-    align-items: flex-end;
-    gap: clamp(14px, 2vw, 26px);
-    padding-top: clamp(16px, 2vw, 22px);
-    padding-bottom: clamp(18px, 2.2vw, 26px);
+    align-items: center;
+    gap: 28px;
+    padding-top: 18px;
+    padding-bottom: 20px;
   }
-
   .hero__pp {
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border: 1px solid var(--on-dark-line);
-    border-radius: var(--radius-pill);
-    background: none;
-    color: var(--text-inverse);
-    cursor: pointer;
-    transition:
-      background var(--dur-fast),
-      color var(--dur-fast),
-      border-color var(--dur-fast);
+    flex: none;
   }
-  .hero__pp:hover {
-    background: var(--text-inverse);
-    border-color: var(--text-inverse);
-    color: var(--color-navy);
-  }
-  .hero__icon {
-    width: 10px;
-    height: 10px;
-  }
-  .hero__icon--play,
-  .hero.is-paused .hero__icon--pause {
+  .hero__pp :global(.hero__icon--play),
+  .hero.is-paused .hero__pp :global(.hero__icon--pause) {
     display: none;
   }
-  .hero.is-paused .hero__icon--play {
+  .hero.is-paused .hero__pp :global(.hero__icon--play) {
     display: block;
   }
 
   .hero__tabs {
-    flex: 1 1 auto;
+    flex: 1;
+    min-width: 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: clamp(10px, 1.6vw, 22px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
   }
   .hero__tab {
     position: relative;
-    /* Shrink to the label, so the progress line above it is exactly as long
-       as the phrase (client request, Nov 2026). */
-    justify-self: start;
-    max-width: 100%;
+    min-width: 0;
     padding: 0;
     border: 0;
     background: none;
     text-align: left;
     cursor: pointer;
     font-family: var(--font-stack-display);
-    font-weight: 500;
-    font-size: var(--fs-caption);
-    line-height: 1.3;
-    color: var(--on-dark-3);
+    font-weight: var(--weight-display);
+    font-size: var(--fs-small);
+    line-height: 1.6;
+    color: var(--on-dark-5);
     transition: color var(--dur-fast);
   }
   .hero__tab:hover,
   .hero__tab[aria-selected='true'] {
-    color: var(--text-inverse);
+    color: var(--on-dark-1);
   }
 
-  /* The progress segment: as long as its label, 3px heavy. The fill runs
-     only once the script is live (.is-run), so with JS off nothing pretends
-     to advance. */
+  /* The track and its fill. The fill runs only once the script is live
+     (.is-run), so with JS off nothing pretends to advance. */
   .hero__seg {
     position: relative;
     display: block;
-    width: 100%;
-    height: 3px;
+    height: 2px;
     margin-bottom: 12px;
     overflow: hidden;
-    background: var(--rule-dark);
-  }
-  .hero__tab[aria-selected='true'] .hero__seg {
-    background: var(--on-dark-line);
+    background: var(--on-dark-rule);
   }
   .hero__seg::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--color-cyan);
+    background: var(--on-dark-1);
     transform: scaleX(0);
     transform-origin: left;
   }
@@ -389,8 +330,8 @@ const t = useTranslations(lang);
   .hero.is-halted .hero__seg.is-run::after {
     animation-play-state: paused;
   }
-  /* Resting state (reduced motion, or paused before it ever ran): the
-     selected segment is marked full rather than left empty. */
+  /* At rest (reduced motion, or paused before it ever ran) the selected
+     track shows full rather than empty. */
   .hero.is-paused .hero__tab[aria-selected='true'] .hero__seg:not(.is-run)::after {
     transform: none;
   }
@@ -399,55 +340,20 @@ const t = useTranslations(lang);
   }
 
   /* -- breakpoints ---------------------------------------------------------- */
-  @media (max-width: 60rem) {
-    .hero__stage {
-      min-height: clamp(440px, 64vh, 620px);
-    }
-    .hero__title,
-    .hero__line {
-      max-width: none;
-    }
+  /* Below 900px the labels hide, as in the reference, but they stay the
+     tabs' accessible names, and each tab stays a 44px target around its
+     line (§13). */
+  @media (max-width: 56.25rem) {
     .hero__tabs {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px 18px;
-    }
-  }
-
-  /* Phone: four short segments side by side, labels hidden, compact bar. */
-  @media (max-width: 43.75rem) {
-    .hero__scrim {
-      background: linear-gradient(
-        to top,
-        rgb(var(--scrim-rgb) / .86) 0%,
-        rgb(var(--scrim-rgb) / .6) 45%,
-        rgb(var(--scrim-rgb) / .12) 100%
-      );
-    }
-    .hero__overlay {
-      padding-block: 120px 26px;
-    }
-    .hero__line {
-      font-size: var(--fs-body);
-    }
-    .hero__bar {
-      align-items: center;
-      gap: 14px;
-      padding-top: 14px;
-    }
-    .hero__pp {
-      width: 44px;
-      height: 44px;
-    }
-    .hero__tabs {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 10px;
     }
     .hero__tab {
-      justify-self: stretch;
       display: grid;
       align-items: center;
-      /* 44px tall target around a 3px line (§13). */
       min-height: 44px;
+    }
+    .hero__seg {
+      margin-bottom: 0;
     }
     .hero__label {
       position: absolute;
@@ -457,14 +363,17 @@ const t = useTranslations(lang);
       clip-path: inset(50%);
       white-space: nowrap;
     }
-    .hero__seg {
-      margin-bottom: 0;
-    }
   }
-
   @media (max-width: 35rem) {
-    .hero__stage {
-      min-height: max(480px, 125vw);
+    .hero__bar-in {
+      gap: 20px;
+    }
+    /* On a phone the copy runs the full width, across the clear right side
+       of the photograph, so the pool along the foot is deeper and taller. */
+    .hero__scrim {
+      background:
+        linear-gradient(0deg, rgb(var(--scrim-rgb) / .86) 0%, rgb(var(--scrim-rgb) / .6) 45%, rgb(var(--scrim-rgb) / 0) 80%),
+        linear-gradient(90deg, rgb(var(--scrim-rgb) / .6) 0%, rgb(var(--scrim-rgb) / .3) 100%);
     }
   }
 </style>

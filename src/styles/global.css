@@ -263,6 +263,7 @@
   /* -- section bands -------------------------------------------------------- */
   .sec { padding-block: var(--sec-y); }
   .sec-sm { padding-block: var(--sec-y-sm); }
+  .sec-md { padding-block: var(--sec-y-md); }
   .pale { background: var(--surface-pale); }
   /* .navy's colour roles live in tokens.css. */
 

@@ -8,6 +8,8 @@
  *   lead   a paragraph under the h2 on the left (the brand marquee)
  *   ruled  a hairline above, with 28px to the heading (/products)
  *   space  gap to the content below: 'sm' 40px · 'md' 48px · 'lg' 56px
+ *   noteSize  'md' a 380px note at 16px (/products); 'sm' a 320px note at
+ *          15px, so it fits beside a long heading (home enquiry cards)
  */
 
 interface Props {
@@ -18,9 +20,10 @@ interface Props {
   ruled?: boolean;
   space?: 'sm' | 'md' | 'lg';
   long?: boolean;
+  noteSize?: 'sm' | 'md';
 }
 
-const { title, id, note, lead, ruled = false, space = 'lg', long = false } = Astro.props;
+const { title, id, note, lead, ruled = false, space = 'lg', long = false, noteSize = 'md' } = Astro.props;
 const hasAside = Astro.slots.has('aside');
 ---
 
@@ -35,7 +38,7 @@ const hasAside = Astro.slots.has('aside');
       <h2 id={id} class:list={{ 'h2-long': long }}>{title}</h2>
     )
   }
-  {note && <p class="shead__note">{note}</p>}
+  {note && <p class:list={['shead__note', { 'shead__note--sm': noteSize === 'sm' }]}>{note}</p>}
   {
     hasAside && (
       <div class="shead__aside">
@@ -72,6 +75,10 @@ const hasAside = Astro.slots.has('aside');
     font-size: var(--fs-body-sm);
     line-height: 1.6;
     color: var(--fg-muted);
+  }
+  .shead__note--sm {
+    max-width: 320px;
+    font-size: var(--fs-small);
   }
   .shead__aside {
     display: flex;

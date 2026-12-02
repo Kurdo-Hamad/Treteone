@@ -158,14 +158,20 @@ const { title, lead, image, plain = false } = Astro.props;
     position: relative;
     z-index: 2;
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     padding-top: 64px;
     padding-bottom: var(--hero-pad-b);
   }
-  .phero h1 {
+  /* At 200% text on a phone one word of the title can be wider than the
+     screen ("Products" at 112px). It breaks instead of being clipped
+     (WCAG 1.4.4). At normal sizes nothing needs to break. */
+  .phero h1,
+  .phero-plain h1 {
     max-width: 14ch;
+    overflow-wrap: break-word;
   }
   .phero__lead {
     margin-top: 24px;
@@ -181,8 +187,5 @@ const { title, lead, image, plain = false } = Astro.props;
   /* -- plain: inside a navy section the page provides ------------------------- */
   .phero-plain {
     --fg-heading: var(--on-dark-1);
-  }
-  .phero-plain h1 {
-    max-width: 14ch;
   }
 </style>
