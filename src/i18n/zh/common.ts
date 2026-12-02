@@ -40,7 +40,7 @@ export const common: CommonStrings = {
   'notFound.meta.title': '页面未找到 — Treteone',
   'notFound.meta.description': '您访问的页面不在 treteone.com 上。',
   'notFound.title': '此页面不存在。',
-  'notFound.lead': '网址可能输入有误，或页面已被移动。请从下方页面重新开始——或直接发送部件号，由我们接手处理。',
+  'notFound.lead': '网址可能输入有误，或页面已被移动。请从首页重新开始，或直接发送部件号，由我们接手处理。',
   'notFound.home': '返回首页',
 
   // ---- image placeholder (ImagePlaceholder.astro) -------------------------
@@ -48,7 +48,7 @@ export const common: CommonStrings = {
   'placeholder.label': (subject: string) => `待补充照片：${subject}`,
 
   // ---- footer -------------------------------------------------------------
-  'footer.tagline': '工业供应与采购——立足广州，服务全球工厂。',
+  'footer.tagline': '工业供应与采购，立足广州，服务全球工厂。',
   'footer.email': '电子邮件',
   'footer.phone': '电话 · WhatsApp',
   'footer.office': '办公地址',

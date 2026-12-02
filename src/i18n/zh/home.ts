@@ -53,7 +53,7 @@ export const home: HomeStrings = {
   'home.enquiries.module.body':
     '型号查不到任何结果。模块上的版本代码以及它所在的机架，通常足以确定它被什么取代，以及替代品能否直接互换。',
   'home.enquiries.module.more': '我们如何追溯部件',
-  'home.enquiries.pump.subject': '拆开的泵端——叶轮与耐磨环',
+  'home.enquiries.pump.subject': '拆开的泵端，叶轮与耐磨环',
   'home.enquiries.pump.heading': '仍在服役的泵所需的易损件',
   'home.enquiries.pump.body':
     '叶轮、耐磨环、机械密封及配套垫片，同时按原厂套件和经核实的等效件报价，并列对比，说明各自的取舍。',

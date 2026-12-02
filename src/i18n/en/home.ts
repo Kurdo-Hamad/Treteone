@@ -58,7 +58,7 @@ export const home = {
   'home.enquiries.module.body':
     'The reference returns nothing. The build code on the module and the rack it sits in are usually enough to establish what replaced it, and whether the replacement is a drop-in.',
   'home.enquiries.module.more': 'How we trace a part',
-  'home.enquiries.pump.subject': 'Pump end stripped — impeller and wear rings',
+  'home.enquiries.pump.subject': 'Pump end stripped, with impeller and wear rings',
   'home.enquiries.pump.heading': 'Wear parts for a pump still in service',
   'home.enquiries.pump.body':
     'Impeller, wear rings, mechanical seal and the gaskets that go with them, quoted as an OEM set and as verified equivalents, side by side, with the trade-off stated.',
