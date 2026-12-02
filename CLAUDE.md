@@ -783,7 +783,7 @@ hadrian.co). No cards, no chips, no eyebrow labels, no shadows, no pills.
 `PageHero` (full-bleed photo band, or `plain` inside a navy section) ·
 `Statement` (one large sentence from column 4) · `SectionHead` (h2 with a
 note, lead or aside) · `PhotoTile` (photo, title, line; `tile` / `card` /
-`feature`; stretched link) · `EditorialRow` (photo, name, two facts) ·
+`feature`; stretched link) · `EditorialRow` (photo in 5 of 12 columns, name and two facts alongside) ·
 `PhotoScopeBand` (navy band over a photograph, five steps) · `NavyListBand`
 (copy and button left, large-type list on hairlines right) · `StepColumns` ·
 `TypeWall` (the /brands directory) · `RowList` · `DetailsBand` ·
@@ -800,7 +800,7 @@ Removed: `PageHead`, `EnquiryCards`, `HardToFind`, `ScopeSteps`, `IndexRows`,
 |---|---|
 | `/` | Rolling hero · intro ("We find the part. / Then we supply it.") · three enquiry cards (pale) · at a glance (four figures on navy rules; 12 and 9 count up) · positioning split (photo left, navy right) · capabilities (eight ruled items, each linking to `/products/#slug`) · hard-to-find navy band with "What to send" · brand marquee · "About our work" (pale; the second card's frame shows the registered record) |
 | `/products` | Page hero · statement · 12 category tiles (each to `/quote/?category=`) · photo scope band · closing CTA |
-| `/industries` | Page hero · statement · 9 editorial rows (facts split from the spec line at "—") · closing CTA |
+| `/industries` | Page hero · statement · 9 editorial rows (photo in columns 1–5, about 40% of the row; name, then the two facts split from the spec line at "—", in 6–12; photo full width above the text below 860px) · closing CTA |
 | `/sourcing` | Page hero (h1 "Hard-to-find parts"; the nav keeps "Sourcing") · statement · "What we check" · "Send whatever you have." navy list band · "After you send it", five step columns |
 | `/brands` | Page hero (h1 "Brands we source", §9) · statement · type wall: filter tabs, search, three discipline groups · "Not on the list?" CTA |
 | `/about` | Page hero · statement (the registered sentence) · "How we work", five rows · company details band (navy) · closing CTA |
@@ -865,6 +865,10 @@ wraps into a static list, and nothing reveals.
   makes the capabilities block a little taller than the reference.
 
 ### Deliberate differences from the reference
+- /industries rows: the sector photo is 5 of 12 columns (about 40% of the
+  row), not the reference's 3, still 3:2, with the name and both facts in
+  the remaining 7 (client request, Dec 2026). /products uses tiles, not
+  this row, so it is unchanged.
 - The phone header Quote button (above).
 - The full-white hero line and the deeper phone scrim (contrast, above).
 - /brands filter tabs are 44px targets; the reference's are smaller.
