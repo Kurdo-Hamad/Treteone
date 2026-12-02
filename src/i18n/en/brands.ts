@@ -15,12 +15,9 @@ export const brands = {
   // §13 — "Brands we source" is fixed wording. Never "authorised distributor",
   // "agent", "partner" or anything that implies them.
   //
-  // 'brands.heading' is the homepage marquee heading and the directory's
-  // accessible list name. The /brands h1 is the approved mockup's line.
+  // 'brands.heading' is the /brands h1 (design v3), the homepage marquee
+  // heading and the directory's accessible name.
   'brands.heading': 'Brands we source',
-  'brands.title': 'The manufacturers buyers ask for by name.',
-  'brands.lede':
-    'Filter by discipline or type a name. The list reflects what is requested most often, not the limit of what can be sourced — if yours is missing, send the enquiry anyway.',
 
   // Directory filter (approved mockup). The script fills {n}, {shown} and
   // {total}; it holds no copy of its own.

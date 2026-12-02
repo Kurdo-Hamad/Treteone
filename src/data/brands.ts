@@ -1,6 +1,6 @@
 /**
  * The brand list (CLAUDE.md §3, §9), driving the homepage marquee and the
- * /brands directory (BrandDirectory.astro, filterable by `group`).
+ * /brands directory (TypeWall.astro, filterable by `group`).
  *
  * ⚠ §11 — "Never claim authorised distributor, agent or partner status. Wording
  * stays 'Brands we source'." Nothing in this module or the component that reads
@@ -9,7 +9,7 @@
  *
  * ⚠ §10 — no logo files have been supplied, and it is still an open question
  * which of these may be shown as a logo at all. public/logos/ is empty, so every
- * tile currently renders as the dashed name fallback. That is the expected
+ * tile currently renders as its name in display type. That is the expected
  * state, not a bug.
  *
  * A logo appears the moment public/logos/<slug>.svg exists — src/data/brand-logos.ts reads
