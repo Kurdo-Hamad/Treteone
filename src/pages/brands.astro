@@ -19,7 +19,7 @@ const t = useTranslations(getLangFromUrl(Astro.url));
   <PageHead
     title={t('brands.title')}
     lead={t('brands.lede')}
-    image={pageImage('brands')}
+    image={pageImage('brands')?.image}
   >
     <BrandDirectory />
   </PageHead>

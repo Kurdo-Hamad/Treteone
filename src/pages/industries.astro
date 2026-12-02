@@ -30,7 +30,7 @@ const rows = industries.map((industry) => ({
   <PageHead
     title={t('industries.page.title')}
     lead={t('industries.page.lead')}
-    image={pageImage('industries')}
+    image={pageImage('industries')?.image}
   >
     <IndexRows
       rows={rows}

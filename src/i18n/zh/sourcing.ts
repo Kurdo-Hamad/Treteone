@@ -26,24 +26,30 @@ export const sourcing: SourcingStrings = {
     '机座号、额定参数、序列号和制造代码所包含的信息，比单一部件号多得多。一张清晰的铭牌照片，往往足以从零重建完整规格。',
   'sourcing.def.equivalents.title': '外形、安装与功能',
   'sourcing.def.equivalents.body':
-    '原件确实已无从获得时，问题就变成：哪款现行产品在安装方式、工况和材质上与之相符。这类产品按替代件报价并明确标注——绝不冒充原件。',
+    '原件确实已无从获得时，问题就变成：哪款现行产品在安装方式、工况和材质上与之相符。这类产品按替代件报价并明确标注，绝不冒充原件。',
   'sourcing.def.documentation.title': '技术文件',
   'sourcing.def.documentation.body':
     '制造商出具数据表、测试证书和材质证书的，我们随附提供。无法取得的，我们会在您下单之前说明，而不是之后。',
 
   // ---- navy "what to send" band -------------------------------------------
-  'sourcing.what.title': '手上有什么就发什么。一张照片也算。',
+  'sourcing.what.title': '手上有什么，就发什么。',
   'sourcing.what.lead':
-    '没有最低要求。有的询价只从一张模糊的铭牌照片开始，有的是一份四百行的物料清单，两者都由同一个团队处理。',
+    '没有最低要求。一张模糊的铭牌照片和一份四百行的物料清单，都由同一个团队处理。',
   'sourcing.what.cta': '开始询价',
   'sourcing.what.reference': '部件号或制造商型号，无论是否已被替代',
   'sourcing.what.nameplate': '设备型号、序列号和铭牌照片',
   'sourcing.what.drawing': '数据表、图纸、P&ID 节选或 PDF',
   'sourcing.what.boq': 'Excel 物料清单或多行询价清单',
-  'sourcing.what.description': '文字描述——如果手上确实只有这些',
+  'sourcing.what.description': '文字描述，如果手上只有这些',
 
   // ---- five-step process --------------------------------------------------
-  'process.title': '点击发送之后会发生什么。',
+  'process.title': '发送之后',
   'process.stepLabel': (n: string) => `步骤 ${n}`,
 
+  // ---- design v3 ------------------------------------------------------------
+  'sourcing.hero.title': '难寻部件',
+  'sourcing.hero.lead': '停产、淘汰、无标识。从您手上的任何信息开始追溯。',
+  'sourcing.statement':
+    '大多数询价到我们这里时，常规供应商已经回复无货。我们先确定这个物品究竟是什么，再找出谁仍在生产它，或能完成同样工作的产品。',
+  'sourcing.check.heading': '我们核查什么',
 };

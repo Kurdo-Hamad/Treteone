@@ -1,6 +1,5 @@
 /**
- * Masthead behaviour (approved mockup): the hamburger drawer below 960px,
- * and the slightly tighter bar once scrolled.
+ * Masthead behaviour (design v3): the Menu drawer below 900px.
  *
  * No inline handlers anywhere — the CSP is `default-src 'self'` (§10).
  * No copy in here either: every label the script needs is rendered into a
@@ -47,29 +46,9 @@ if (header && drawer && burger) {
 
   // Widening past the breakpoint drops the open state rather than leaving
   // aria-expanded="true" on a hidden button.
-  window.matchMedia('(min-width: 961px)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 56.3125rem)').addEventListener('change', (event) => {
     if (event.matches) setDrawer(false);
   });
-}
-
-/* -- the slightly tighter bar once scrolled ------------------------------ */
-if (header) {
-  let ticking = false;
-
-  const update = (): void => {
-    ticking = false;
-    header.classList.toggle('is-stuck', window.scrollY > 40);
-  };
-
-  const request = (): void => {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(update);
-  };
-
-  window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', request, { passive: true });
-  update();
 }
 
 /* This file is loaded as a module by its component and has no imports or

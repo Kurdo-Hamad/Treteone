@@ -1,0 +1,118 @@
+---
+import type { ImageMetadata } from 'astro';
+import ImagePlaceholder from '~/components/ImagePlaceholder.astro';
+
+/**
+ * A photograph, a title and a short line (design v3). No border, no card
+ * ground, no shadow.
+ *
+ *   size   'tile'    4:3, 23px title, one quiet line (the /products grid)
+ *          'card'    4:3, larger title and a body paragraph; the default
+ *                    slot holds a text link under it (home enquiry cards)
+ *          'feature' 16:10, the largest title (home "About our work")
+ *   href   makes the whole tile a link. The link is the title itself,
+ *          stretched over the tile, so its accessible name is the title
+ *          alone. Hover and keyboard focus scale the photograph to 1.05 and
+ *          underline the title.
+ *   media  slot: replaces the photograph (the navy "who you are dealing
+ *          with" card on the homepage). It must keep the frame's ratio.
+ */
+
+interface Props {
+  title: string;
+  line: string;
+  subject: string;
+  image?: ImageMetadata | undefined;
+  href?: string;
+  id?: string;
+  size?: 'tile' | 'card' | 'feature';
+}
+
+const { title, line, subject, image, href, id, size = 'tile' } = Astro.props;
+const hasLink = Astro.slots.has('default');
+const hasMedia = Astro.slots.has('media');
+---
+
+<article class:list={['ptile', `ptile--${size}`, { 'ph-host': href }]} id={id}>
+  {
+    hasMedia ? (
+      <slot name="media" />
+    ) : (
+      <ImagePlaceholder subject={subject} image={image} variant={size} />
+    )
+  }
+  <h3 class="ptile__title">
+    {href ? <a class="ptile__link" href={href}>{title}</a> : title}
+  </h3>
+  <p class="ptile__line">{line}</p>
+  {
+    hasLink && (
+      <div class="ptile__more">
+        <slot />
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .ptile {
+    position: relative;
+    min-width: 0;
+  }
+
+  .ptile__title {
+    margin: 20px 0 6px;
+    color: var(--fg-heading);
+  }
+  .ptile--card .ptile__title {
+    margin: 24px 0 12px;
+    font-size: var(--fs-card);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+  }
+  .ptile--feature .ptile__title {
+    margin: 24px 0 10px;
+    font-size: clamp(1.625rem, 2.4vw, 2.125rem);
+    line-height: 1.12;
+    letter-spacing: var(--tracking-row);
+  }
+
+  .ptile__line {
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: var(--fg-muted);
+  }
+  .ptile:is(.ptile--card, .ptile--feature) .ptile__line {
+    max-width: 520px;
+    font-size: var(--fs-body-sm);
+    line-height: 1.65;
+    color: var(--fg-body);
+  }
+  .ptile__more {
+    margin-top: 24px;
+  }
+
+  /* The stretched link: the title's link covers the whole tile. */
+  .ptile__link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ptile__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .ptile__link:focus-visible {
+    outline: none;
+  }
+  .ptile__link:focus-visible::after {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: 6px;
+  }
+  .ptile.ph-host:is(:hover, :focus-within) .ptile__link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+</style>

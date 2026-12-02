@@ -41,7 +41,7 @@ const definitions = [
   <PageHead
     title={t('about.page.title')}
     lead={t('about.page.lead')(company.registeredName)}
-    image={pageImage('about')}
+    image={pageImage('about')?.image}
   >
     <DefinitionGrid items={definitions} />
   </PageHead>

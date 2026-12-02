@@ -1,0 +1,188 @@
+---
+import { Picture } from 'astro:assets';
+import type { PageImage } from '~/data/standIns';
+
+/**
+ * The opening of every detail route (design v3, CLAUDE.md §17). Replaces
+ * PageHead.
+ *
+ *   photo (default)  a full-bleed photograph flush under the masthead, with
+ *                    two navy scrims (left-to-right .82 → .45 → .08, and the
+ *                    bottom 60% .7 → 0). h1 and lead sit bottom-left inside
+ *                    the container.
+ *   plain            the same h1 and lead with no band of their own — for
+ *                    /quote and the not-found page, which place it inside
+ *                    their own navy section.
+ *
+ * The h1 is the plain page name ("Products"). The photograph settles in on
+ * load and drifts a little as the page scrolls (CSS only; still where
+ * unsupported or under reduced motion). The copy settles in, never starts
+ * invisible (§7). `image` is a preview stand-in from src/data/standIns.ts,
+ * decorative (alt=""); without it the band is plain navy.
+ */
+
+interface Props {
+  title: string;
+  lead?: string;
+  image?: PageImage | undefined;
+  plain?: boolean;
+}
+
+const { title, lead, image, plain = false } = Astro.props;
+---
+
+{
+  plain ? (
+    <div class="phero-plain settle-in">
+      <h1>{title}</h1>
+      {lead && <p class="phero__lead">{lead}</p>}
+    </div>
+  ) : (
+    <header class="phero">
+      {image && (
+        <div class="phero__media" aria-hidden="true">
+          <Picture
+            src={image.image}
+            alt=""
+            formats={['avif', 'webp']}
+            widths={[640, 960, 1280, 1920].filter((w) => w <= image.image.width)}
+            sizes="100vw"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class:list={['phero__img', `focus-${image.focus}`]}
+          />
+        </div>
+      )}
+      <div class="wrap phero__in settle-in">
+        <h1>{title}</h1>
+        {lead && <p class="phero__lead">{lead}</p>}
+      </div>
+    </header>
+  )
+}
+
+<style>
+  .phero {
+    --focus: var(--focus-dark);
+    --fg-heading: var(--on-dark-1);
+
+    position: relative;
+    isolation: isolate;
+    /* clip, not hidden: hidden makes the band a scroll container, and the
+       photograph's scroll-driven drift would then track the band (which
+       never scrolls) instead of the page. */
+    overflow: clip;
+    min-height: var(--hero-h);
+    display: flex;
+    background: var(--color-navy);
+    color: var(--on-dark-1);
+  }
+
+  .phero__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: clip;
+  }
+  .phero__media :global(picture) {
+    display: block;
+    height: 100%;
+  }
+  .phero__media :global(.phero__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* The photograph settles as the page opens. Image only — the copy is
+       readable from the first frame (§7). */
+    animation: phero-settle 1.8s var(--ease-out-expo) both;
+  }
+  .phero__media :global(.focus-35) { object-position: center 35%; }
+  .phero__media :global(.focus-40) { object-position: center 40%; }
+  .phero__media :global(.focus-45) { object-position: center 45%; }
+  .phero__media :global(.focus-55) { object-position: center 55%; }
+  .phero__media :global(.focus-60) { object-position: center 60%; }
+  @keyframes phero-settle {
+    from { transform: scale(1.08); opacity: .7; }
+    to { transform: none; opacity: 1; }
+  }
+
+  /* Two scrims: navy from the copy side, and navy rising from the foot,
+     where the h1 sits. */
+  .phero__media::before,
+  .phero__media::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .phero__media::before {
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgb(var(--navy-rgb) / .82) 0%,
+      rgb(var(--navy-rgb) / .45) 48%,
+      rgb(var(--navy-rgb) / .08) 100%
+    );
+  }
+  .phero__media::after {
+    inset: auto 0 0 0;
+    height: 60%;
+    background: linear-gradient(0deg, rgb(var(--navy-rgb) / .7), rgb(var(--navy-rgb) / 0));
+  }
+
+  /* As the band scrolls away the photograph drifts a little slower than the
+     page. Scroll-driven, no script. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .phero__media :global(picture) {
+        animation: phero-drift linear both;
+      }
+      /* Timeline in its own, more specific rule: the minifier otherwise
+         folds it into the animation shorthand, which browsers reject. */
+      .phero .phero__media :global(picture) {
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+      @keyframes phero-drift {
+        from { transform: translateY(0) scale(1.06); }
+        to { transform: translateY(6%) scale(1.06); }
+      }
+    }
+  }
+
+  /* The copy: bottom-left, inside the container. The band grows with its
+     copy at large text sizes rather than clipping it. */
+  .phero__in {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 64px;
+    padding-bottom: var(--hero-pad-b);
+  }
+  .phero h1 {
+    max-width: 14ch;
+  }
+  .phero__lead {
+    margin-top: 24px;
+    max-width: 560px;
+    font-family: var(--font-stack-display);
+    font-weight: var(--weight-display);
+    font-size: var(--fs-hero-lead);
+    line-height: 1.4;
+    letter-spacing: -.005em;
+    color: var(--on-dark-2);
+  }
+
+  /* -- plain: inside a navy section the page provides ------------------------- */
+  .phero-plain {
+    --fg-heading: var(--on-dark-1);
+  }
+  .phero-plain h1 {
+    max-width: 14ch;
+  }
+</style>

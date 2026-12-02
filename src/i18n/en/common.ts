@@ -22,6 +22,8 @@ export const common = {
   'nav.about': 'About',
   'nav.openMenu': 'Open menu',
   'nav.closeMenu': 'Close menu',
+  /** Visible label of the Menu button below 900px (design v3). */
+  'nav.menu': 'Menu',
   'nav.skip': 'Skip to main content',
   'nav.home': 'Treteone — home',
   'nav.homeShort': 'Home',

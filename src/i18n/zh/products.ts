@@ -19,8 +19,20 @@ export const products: ProductsStrings = {
   'products.rows.enquire': '询价',
 
   // ---- navy scope band ----------------------------------------------------
-  'scope.band.title': '从单个零件到整条生产线。',
+  'scope.band.title': '从一个零件到一整套系统',
 
   // ---- list labels ---------------------------------------------------------
   'products.listLabel': '产品大类',
+
+  // ---- design v3 ------------------------------------------------------------
+  'products.hero.title': '产品',
+  'products.hero.lead': '十二个类别，从一个轴承到一整条生产线。',
+  'products.statement':
+    '我们不备库存。每一项都按您提供的规格报价：部件号、铭牌照片、数据表，或一整份清单。',
+  'products.statement.trace': '我们如何追溯部件',
+  'products.categories.heading': '产品类别',
+  'products.categories.note': '不确定您的物品属于哪一类？发来部件号，我们来归类。',
+  'products.closing.title': '发来一个部件号。',
+  'products.closing.body':
+    '也可以是铭牌照片、数据表或一整份清单。只需留下联系方式，提交后立即获得询价编号。',
 };

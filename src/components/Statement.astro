@@ -1,0 +1,53 @@
+---
+/**
+ * The large statement paragraph that follows every page hero (design v3,
+ * CLAUDE.md §17). Display face at statement size, navy, starting at column
+ * 4 of the 12-column grid (full width below 900px). Anything in the default
+ * slot becomes an actions row 44px below (a button, a text link).
+ */
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const hasActions = Astro.slots.has('default');
+---
+
+<section class="statement">
+  <div class="wrap grid12 statement__in">
+    <div class="c-4-end">
+      <p class="statement__text">{text}</p>
+      {
+        hasActions && (
+          <div class="actions statement__actions">
+            <slot />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .statement__in {
+    padding-top: clamp(80px, 10vw, 152px);
+    padding-bottom: clamp(72px, 8vw, 128px);
+  }
+  .statement__text {
+    font-family: var(--font-stack-display);
+    font-weight: var(--weight-display);
+    font-size: var(--fs-statement);
+    line-height: 1.22;
+    letter-spacing: var(--tracking-statement);
+    color: var(--fg-heading);
+    text-wrap: pretty;
+  }
+  :global(html[lang^='zh']) .statement__text {
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+  .statement__actions {
+    margin-top: 44px;
+  }
+</style>

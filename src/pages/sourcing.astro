@@ -45,7 +45,7 @@ const steps = processSteps.map((step, i) => ({
   <PageHead
     title={t('sourcing.page.title')}
     lead={t('sourcing.page.lead')}
-    image={pageImage('sourcing')}
+    image={pageImage('sourcing')?.image}
   >
     <DefinitionGrid items={definitions} />
   </PageHead>

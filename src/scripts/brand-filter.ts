@@ -1,23 +1,26 @@
 /**
- * /brands directory filter (approved mockup; CLAUDE.md §9).
+ * /brands type-wall filter (design v3; CLAUDE.md §9, §17).
  *
- * An enhancement, not the mechanism: BrandDirectory.astro renders every tile,
- * and this script only sets `hidden`. With it absent the full list is on the
- * page and the controls stay disabled, so nothing pretends to work.
+ * An enhancement, not the mechanism: TypeWall.astro renders every name, and
+ * this script only sets `hidden` — on names that do not match, and on groups
+ * left with no names. It updates each group's count, marks the last visible
+ * name in a group (so no comma trails it), and announces "Showing n of 32"
+ * in a polite live region. With it absent the full list is on the page and
+ * the controls stay disabled, so nothing pretends to work.
  *
- * Holds no copy: the count messages arrive as data attributes with a {shown}
- * placeholder, rendered from src/i18n. No inline handlers (§10).
+ * Holds no copy: the messages arrive as data attributes with {shown} and {n}
+ * placeholders, rendered from src/i18n. No inline handlers (§10).
  */
 
 const root = document.querySelector<HTMLElement>('[data-brand-filter]');
 
 if (root) {
   const search = root.querySelector<HTMLInputElement>('[data-brand-search]');
-  const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-brand-chip]'));
-  const grid = root.querySelector<HTMLElement>('[data-brand-grid]');
+  const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-brand-chip]'));
+  const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-brand-group]'));
   const count = root.querySelector<HTMLElement>('[data-brand-count]');
   const none = root.querySelector<HTMLElement>('[data-brand-none]');
-  const tiles = grid ? Array.from(grid.querySelectorAll<HTMLElement>('li[data-n]')) : [];
+  const names = Array.from(root.querySelectorAll<HTMLElement>('li[data-n]'));
 
   const msgAll = root.dataset['msgAll'] ?? '';
   const msgShowing = root.dataset['msgShowing'] ?? '';
@@ -29,10 +32,12 @@ if (root) {
       .replace(/[^\p{L}\p{N}]+/gu, ' ')
       .trim();
 
-  const keys = tiles.map((tile) => {
-    const name = tile.dataset['n'] ?? '';
-    return { name, loose: loose(name) };
-  });
+  const keys = new Map(
+    names.map((li) => {
+      const name = li.dataset['n'] ?? '';
+      return [li, { name, loose: loose(name) }] as const;
+    }),
+  );
 
   let group = 'all';
   let lastMessage = count?.textContent ?? '';
@@ -42,22 +47,34 @@ if (root) {
     const q = loose(raw);
     let shown = 0;
 
-    tiles.forEach((tile, i) => {
-      const key = keys[i];
-      const okGroup = group === 'all' || tile.dataset['g'] === group;
-      const okQuery =
-        raw === '' || (key !== undefined && (key.name.includes(raw) || (q !== '' && key.loose.includes(q))));
-      const on = okGroup && okQuery;
-      tile.hidden = !on;
-      if (on) shown += 1;
-    });
+    for (const section of groups) {
+      const items = Array.from(section.querySelectorAll<HTMLElement>('li[data-n]'));
+      const inGroup = group === 'all' || section.dataset['brandGroup'] === group;
+      const visible: HTMLElement[] = [];
 
-    // Never an empty grid: no match swaps the grid for the "not on the list"
-    // panel, which links to the enquiry form.
-    if (grid) grid.hidden = shown === 0;
+      for (const li of items) {
+        const key = keys.get(li);
+        const okQuery =
+          raw === '' || (key !== undefined && (key.name.includes(raw) || (q !== '' && key.loose.includes(q))));
+        const on = inGroup && okQuery;
+        li.hidden = !on;
+        li.classList.remove('is-last');
+        if (on) visible.push(li);
+      }
+
+      visible.at(-1)?.classList.add('is-last');
+      section.hidden = visible.length === 0;
+      shown += visible.length;
+
+      const gcount = section.querySelector<HTMLElement>('[data-brand-gcount]');
+      const template = gcount?.dataset['brandGcount'];
+      if (gcount && template) gcount.textContent = template.replace('{n}', String(visible.length));
+    }
+
+    // No match leaves a line saying so, never an empty page.
     if (none) none.hidden = shown > 0;
 
-    const message = shown === tiles.length ? msgAll : msgShowing.replace('{shown}', String(shown));
+    const message = shown === names.length ? msgAll : msgShowing.replace('{shown}', String(shown));
     // Only write on change, so the polite live region is not re-announced for
     // keystrokes that leave the result as it was.
     if (count && message !== lastMessage) {
@@ -66,23 +83,12 @@ if (root) {
     }
   };
 
-  // Choosing a discipline re-deals the grid: the visible tiles fade up in
-  // sequence (CSS on .bgrid.is-dealt). Not on every keystroke in the search
-  // box — that would restart the motion while someone is typing.
-  const deal = (): void => {
-    if (!grid) return;
-    grid.classList.remove('is-dealt');
-    void grid.offsetWidth; // restart the animation
-    grid.classList.add('is-dealt');
-  };
-
-  chips.forEach((chip) => {
-    chip.disabled = false;
-    chip.addEventListener('click', () => {
-      group = chip.dataset['brandChip'] ?? 'all';
-      chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
+  tabs.forEach((tab) => {
+    tab.disabled = false;
+    tab.addEventListener('click', () => {
+      group = tab.dataset['brandChip'] ?? 'all';
+      tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
       apply();
-      deal();
     });
   });
 

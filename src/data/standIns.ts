@@ -8,8 +8,6 @@ import heroPlant from '~/assets/hero/hero-04.jpg';
 import heroMachine from '~/assets/hero/hero-05.jpg';
 import automation from '~/assets/products/automation-control.jpg';
 import consumables from '~/assets/products/industrial-consumables.jpg';
-import plantInterior from '~/assets/products/electrical-power.jpg';
-import heavyPlant from '~/assets/products/process-equipment.jpg';
 import fluid from '~/assets/products/hydraulic-pneumatic.jpg';
 import instruments from '~/assets/products/instrumentation-measurement.jpg';
 import mro from '~/assets/products/mechanical-mro.jpg';
@@ -17,6 +15,8 @@ import motors from '~/assets/products/motors-drives-transmission.jpg';
 import pumps from '~/assets/products/pumps.jpg';
 import valves from '~/assets/products/valves-flow-control.jpg';
 import transport from '~/assets/sourcing/plate.jpg';
+import completeSystem from '~/assets/scope/complete-system.jpg';
+import mining from '~/assets/industries/mining.jpg';
 
 /**
  * PREVIEW ONLY — Unsplash stand-in photographs (src/assets/STAND-INS.md).
@@ -51,9 +51,10 @@ const standIns: Partial<Record<UIKey, ImageMetadata>> = {
   'home.enquiries.module.subject': automation,
   'home.enquiries.pump.subject': pumps,
   'home.enquiries.boq.subject': consumables,
-  // positioning split. Not the warehouse photograph: racks of stock beside
-  // "We hold no stock. That is the point." contradict the copy.
-  'home.position.subject': plantInterior,
+  // positioning split (design v3: the pump). Not the warehouse photograph:
+  // racks of stock beside "We hold no stock. That is the point." contradict
+  // the copy.
+  'home.position.subject': pumps,
   // capability grid
   'home.caps.automation.subject': automation,
   'home.caps.instruments.subject': instruments,
@@ -67,19 +68,30 @@ const standIns: Partial<Record<UIKey, ImageMetadata>> = {
   'home.work.quote.subject': transport,
 };
 
-/** Page-head bands on the detail routes (PageHead.astro). */
-export type PageImageKey = 'products' | 'industries' | 'sourcing' | 'brands' | 'about';
+/** Full-bleed photographs: the page heroes on the detail routes
+ *  (PageHero.astro) and the scope band on /products (PhotoScopeBand). */
+export type PageImageKey = 'products' | 'industries' | 'sourcing' | 'brands' | 'about' | 'scope';
 
-const pageImages: Record<PageImageKey, ImageMetadata> = {
-  products: heroMachine,
-  industries: heavyPlant,
-  sourcing: heroControlRoom,
-  brands: heroControls,
-  about: heroPlant,
+/** Where the photograph is anchored vertically, as a percentage. Rendered
+ *  as a class (`focus-60`), never an inline style (CSP, §10). */
+export type ImageFocus = '35' | '40' | '45' | '50' | '55' | '60';
+
+export interface PageImage {
+  readonly image: ImageMetadata;
+  readonly focus: ImageFocus;
+}
+
+const pageImages: Record<PageImageKey, PageImage> = {
+  products: { image: completeSystem, focus: '50' },
+  industries: { image: mining, focus: '60' },
+  sourcing: { image: heroControlRoom, focus: '40' },
+  brands: { image: heroControls, focus: '45' },
+  about: { image: heroPlant, focus: '35' },
+  scope: { image: heroMachine, focus: '50' },
 };
 
-/** The stand-in photograph for a page-head band, or undefined for plain navy. */
-export function pageImage(page: PageImageKey): ImageMetadata | undefined {
+/** The stand-in photograph for a full-bleed band, or undefined for plain navy. */
+export function pageImage(page: PageImageKey): PageImage | undefined {
   return SHOW_STAND_INS ? pageImages[page] : undefined;
 }
 

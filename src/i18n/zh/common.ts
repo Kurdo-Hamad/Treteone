@@ -23,6 +23,7 @@ export const common: CommonStrings = {
   'nav.about': '关于我们',
   'nav.openMenu': '打开菜单',
   'nav.closeMenu': '关闭菜单',
+  'nav.menu': '菜单',
   'nav.skip': '跳到主要内容',
   'nav.home': 'Treteone — 首页',
   'nav.homeShort': '首页',
