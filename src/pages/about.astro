@@ -1,48 +1,55 @@
 ---
-import DefinitionGrid from '~/components/DefinitionGrid.astro';
-import PageHead from '~/components/PageHead.astro';
-import { pageImage } from '~/data/standIns';
+import ClosingCTA from '~/components/ClosingCTA.astro';
+import DetailsBand from '~/components/DetailsBand.astro';
+import PageHero from '~/components/PageHero.astro';
+import RowList from '~/components/RowList.astro';
+import Statement from '~/components/Statement.astro';
 import { company } from '~/data/company';
-import { getLangFromUrl, useTranslations } from '~/i18n/ui';
+import { quoteHref } from '~/data/navigation';
+import { pageImage } from '~/data/standIns';
+import { getLangFromUrl, localisePath, useTranslations } from '~/i18n/ui';
 import Base from '~/layouts/Base.astro';
 
 /**
- * /about — page head and six definition blocks (CLAUDE.md §3).
+ * /about — design v3 (reference/design-v3/about.html, CLAUDE.md §17): page
+ * hero → statement (the registered sentence) → "How we work", five rows →
+ * the navy company-details band → closing call to action.
  *
- * The registered-details band that used to close this page repeated the
- * footer word for word, so it went (client request, Nov 2026): the footer of
- * every page carries the registered name, address and contacts. Every company
- * fact comes from src/data/company.ts. The business licence number has not been supplied and is shown
- * nowhere — no field, no placeholder (§12). The registered Chinese company
- * name is also pending, so the English registered name is shown on both
- * routes.
+ * The details band replaces the old sixth "A registered company" row. Every
+ * company fact comes from src/data/company.ts. The business licence number
+ * has not been supplied and is shown nowhere (§12); the registered Chinese
+ * company name is also pending, so the English registered name is shown on
+ * both routes.
  *
- * Rendered for both languages: src/pages/zh/about.astro renders this file,
- * and every string resolves from the route's language.
+ * Rendered for both languages: src/pages/zh/about.astro renders this file.
  */
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const definitions = [
+const rows = [
   { title: t('about.def.specification.title'), body: t('about.def.specification.body') },
   { title: t('about.def.brandNeutral.title'), body: t('about.def.brandNeutral.body') },
   { title: t('about.def.hardToFind.title'), body: t('about.def.hardToFind.body') },
   { title: t('about.def.oneChannel.title'), body: t('about.def.oneChannel.body') },
   { title: t('about.def.documentation.title'), body: t('about.def.documentation.body') },
-  {
-    title: t('about.def.registered.title'),
-    body: t('about.def.registered.body')(company.registeredName),
-  },
 ];
 ---
 
 <Base title={t('meta.about.title')} description={t('meta.about.description')}>
-  <PageHead
-    title={t('about.page.title')}
-    lead={t('about.page.lead')(company.registeredName)}
-    image={pageImage('about')?.image}
-  >
-    <DefinitionGrid items={definitions} />
-  </PageHead>
+  <PageHero title={t('about.hero.title')} lead={t('about.hero.lead')} image={pageImage('about')} />
+
+  <Statement text={t('about.statement')(company.registeredName)} />
+
+  <RowList id="work-title" title={t('about.work.heading')} rows={rows} />
+
+  <DetailsBand id="details-title" />
+
+  <ClosingCTA
+    id="closing-title"
+    title={t('about.closing.title')}
+    body={t('about.closing.body')}
+    cta={t('cta.quote')}
+    href={localisePath(quoteHref, lang)}
+  />
 </Base>

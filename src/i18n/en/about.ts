@@ -11,13 +11,7 @@ export const about = {
   'meta.about.description':
     'Treteone is an industrial supply and sourcing company in Guangzhou, China. How we work, what we supply and our company details.',
 
-  // ---- /about page head (approved mockup, #v-about) -----------------------
-  'about.page.title': 'An industrial supply company that reads specifications.',
-  /** name is company.registeredName — never typed here. */
-  'about.page.lead': (name: string) =>
-    `${name} is a registered trading company in Guangzhou, Guangdong Province, China.`,
-
-  // ---- the six definition blocks ------------------------------------------
+  // ---- "How we work": five rows (RowList) ------------------------------------------
   'about.def.specification.title': 'We work from the specification',
   'about.def.specification.body':
     'Part numbers, equipment models and datasheets, not product names typed into a search box.',
@@ -33,11 +27,6 @@ export const about = {
   'about.def.documentation.title': 'Documentation where it exists',
   'about.def.documentation.body':
     'Certificates and datasheets are supplied when the manufacturer issues them, and their absence is stated upfront.',
-  'about.def.registered.title': 'A registered company',
-  // The mockup adds "licence number" to this list. The licence number has not
-  // been supplied and is shown nowhere (CLAUDE.md §12), so it is not claimed.
-  'about.def.registered.body': (name: string) =>
-    `${name} — registered name and address published in the footer of every page.`,
 
   // ---- design v3 (reference/design-v3/about.html) -------------------------
   'about.hero.title': 'About',

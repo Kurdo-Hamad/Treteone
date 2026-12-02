@@ -44,7 +44,8 @@ const hanziLang = lang === 'zh' ? undefined : languages.zh.htmlLang;
         <dt class="label">{t('about.details.contact')}</dt>
         <dd>
           <a href={mailHref}>{company.email}</a><br />
-          <a href={telHref}>{company.phoneDisplay}</a> {t('about.details.phoneNote')}
+          {/* Chinese brackets carry their own spacing; Latin ones need a space. */}
+          <a href={telHref}>{company.phoneDisplay}</a>{lang === 'zh' ? '' : ' '}{t('about.details.phoneNote')}
         </dd>
       </div>
     </dl>
