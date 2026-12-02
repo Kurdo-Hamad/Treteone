@@ -143,7 +143,7 @@
     background: var(--color-cyan-light);
     color: var(--color-navy);
   }
-  :is(.navy, .dark-surface) {
+  .navy {
     caret-color: var(--color-cyan-light);
     accent-color: var(--color-cyan-light);
   }
@@ -249,9 +249,8 @@
   .c-4-end { grid-column: 4 / -1; }
   .c-6-end { grid-column: 6 / -1; }
   .c-7-end { grid-column: 7 / -1; }
-  .c-8-end { grid-column: 8 / -1; }
   @media (max-width: 56.25rem) {
-    :is(.c-1-4, .c-4-end, .c-6-end, .c-8-end) { grid-column: 1 / -1; }
+    :is(.c-1-4, .c-4-end, .c-6-end) { grid-column: 1 / -1; }
   }
   /* Label-column splits (3 / 9 and 6 / 6) hold to 860px: .c-1-3 with
      .c-4-rest, .c-1-6 with .c-7-end. */
@@ -262,7 +261,6 @@
 
   /* -- section bands -------------------------------------------------------- */
   .sec { padding-block: var(--sec-y); }
-  .sec-sm { padding-block: var(--sec-y-sm); }
   .sec-md { padding-block: var(--sec-y-md); }
   .pale { background: var(--surface-pale); }
   /* .navy's colour roles live in tokens.css. */
@@ -270,14 +268,6 @@
   /* -- type roles ------------------------------------------------------------ */
   .h2-long { font-size: var(--fs-h2-long); }
   .h2-band { font-size: var(--fs-h2-band); }
-  /* A lead set in the display face (intro, split, navy bands). */
-  .lead-display {
-    font-family: var(--font-stack-display);
-    font-weight: var(--weight-display);
-    font-size: var(--fs-band-lead);
-    line-height: 1.45;
-    color: var(--fg-heading);
-  }
   .lead {
     font-size: var(--fs-lead);
     line-height: 1.6;
@@ -342,11 +332,11 @@
   }
   .btn:hover { background: var(--color-navy-2); color: var(--text-inverse); }
   .btn:active { scale: .98; }
-  :is(.navy, .dark-surface) .btn {
+  .navy .btn {
     background: var(--color-white);
     color: var(--color-navy);
   }
-  :is(.navy, .dark-surface) .btn:hover {
+  .navy .btn:hover {
     background: var(--surface-pale-hover);
     color: var(--color-navy);
   }

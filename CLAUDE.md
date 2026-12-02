@@ -13,6 +13,10 @@ stay; what changed and why is in §16, which wins over older lines here.
 Where `reference/index.html` disagrees with this file, this file wins — the
 prototype's ink/amber palette is dead.
 
+**Design v3 (2 Dec 2026).** The client approved new reference pages in
+`reference/design-v3/`. On visuals, §17 wins over §5, §6 (styling only), §7,
+§15 and §16 wherever they disagree; every other rule here still holds.
+
 ---
 
 ## 1. What this is
@@ -241,6 +245,9 @@ to one of these or to the locked set above.
 
 ## 5. Typography — LOCKED
 
+> **Superseded on weights and sizes by §17** (display 400, UI 500, wordmark
+> 600; the v3 role scale). The stacks and self-hosting rules below still hold.
+
 | Role | Stack |
 |---|---|
 | Display / headings | `"General Sans", Arial, sans-serif` |
@@ -298,6 +305,9 @@ Chinese overrides: line-height 1.85, letter-spacing 0 on headings, no italics.
 ---
 
 ## 6. Hero
+
+> **Styling superseded by §17** (height, scrim, type, bar). The behaviour
+> below (tabs, dwell, keyboard, reduced motion) is unchanged.
 
 From the approved mockup. **Full-bleed**, flush under the masthead, no side
 margins, no gap above.
@@ -357,6 +367,9 @@ buttons on the image) is superseded by the mockup.
 ---
 
 ## 7. Homepage rhythm
+
+> **The block list and styling are superseded by §17.** The motion rules
+> (nothing starts invisible; reduced motion freezes everything) still hold.
 
 Every block a different composition — never heading → paragraph → four cards,
 repeated. From the mockup, in order:
@@ -570,6 +583,10 @@ If any answer is no, revise.
 
 ## 15. Approved mockup vs this file — conflicts on record
 
+> **Superseded by §17** on heading weight (now 400), type scale, buttons,
+> header, content width (now 1312px) and breakpoints (now 35 / 53.75 /
+> 56.25rem). Kept as history.
+
 `reference/mockup.html` was approved after this file was written. Where they
 disagree on presentation the mockup has been followed, and each case is listed
 here so nobody "fixes" it back by accident:
@@ -607,6 +624,11 @@ here so nobody "fixes" it back by accident:
 ---
 
 ## 16. Design refinement — 17 Nov 2026 (AI-slop review)
+
+> **Superseded on visuals by §17** where they disagree: the type scale, the
+> at-a-glance strip, the marquee styling, page-head bands (now `PageHero`)
+> and the brands index (now `TypeWall`). The removals listed here (eyebrows,
+> pills, decorative numbering, cyan stubs, arrow glyphs) still stand.
 
 The client unlocked the visual design. Three independent reviews ran on the
 live build: Impeccable's design critique (21/32, "Acceptable"), Impeccable's
@@ -704,3 +726,152 @@ hero** and add a quote button to it. What changed — do not put these back:
   ("overused font") and the marquee. Its "cramped padding" hits are false
   positives (padding sits on the inner `.wrap.sec`).
 
+---
+
+## 17. Design v3 (2 Dec 2026)
+
+**Authority for visuals:** the six reference pages in `reference/design-v3/`
+(`home`, `products`, `industries`, `sourcing`, `brands`, `about`) and their
+brief, `reference/design-v3/README.md`, approved by the client on 2 Dec 2026.
+Where they disagree with §5, §6 (styling only), §7, §15 or §16, they win and
+this section records the result. Everything else in this file still holds:
+the stack, static output, no `postcss.config.mjs`, `assetsInlineLimit: 0`, the
+CSP, i18n routing, the accessibility floor, mobile first, and the "never
+claim / never fake" rules. The reference HTML uses inline `style=""` for
+convenience only; production never does.
+
+**Principles.** Regular-weight display type, large lead text, full-bleed
+photography, hairline rules and very few elements per screen (benchmark:
+hadrian.co). No cards, no chips, no eyebrow labels, no shadows, no pills.
+
+### Type, colour and layout (tokens.css, global.css)
+- General Sans **400** for all display type (h1–h3, leads, list items, tab
+  labels), **500** for UI (buttons, labels, the header quote button), **600**
+  only for the wordmark. The 700 face is no longer loaded. Roboto 400 for
+  body. This replaces the §5 weights table and §15's "headings 600".
+- Role scale in rem: `--fs-page-hero` 56–116 · `--fs-slide` 48–104 ·
+  `--fs-intro` 46–72 · `--fs-h2` 38–64 · `--fs-h2-long` 34–48 ·
+  `--fs-h2-band` 36–54 · `--fs-statement` 26–42 · `--fs-marquee` 34–60 ·
+  `--fs-figure` 32–62 · `--fs-row`, `--fs-card`, `--fs-item`,
+  `--fs-intro-lead`, `--fs-hero-lead`, `--fs-hero-line`, `--fs-band-lead`,
+  `--fs-list-lg` · fixed `--fs-step` 26 · `--fs-tile` 23 · `--fs-lead` 18 ·
+  `--fs-body` 17 · `--fs-body-sm` 16 · `--fs-small` 15 · `--fs-caption` 14 ·
+  `--fs-label` 13. Nothing under 13px. Display tracking −.045em, h2 −.04em.
+  Chinese: tracking 0, line-height 1.2 on display type and 1.85 on leads.
+- **Cyan appears only on the wordmark dot and as the focus indicator** (the
+  quote form's focus rule included). Links and labels on white are navy or
+  `--text-link-light`; on navy, white. The on-dark ladder is `--on-dark-1…5`
+  (1 · .88 · .78 · .72 · .60), `--on-dark-line` .40 (outlines, control
+  borders), `--on-dark-rule` .22 (hairlines), `--on-dark-rule-faint` .16 and
+  `--on-dark-tint` .08. `.navy` flips the context roles (`--fg-*`,
+  `--rule-current`, `--border-control`, `--focus`) once per section.
+- Container `--wrap-max` 1312px including padding `clamp(20px, 4.5vw,
+  64px)` (safe-area aware). 12-column grid (`.grid12`), 24px gap, column
+  helpers `.c-1-3 .c-1-4 .c-1-6 .c-4-end .c-4-rest .c-6-end .c-7-end`.
+  Breakpoints in rem: 35rem (560), 53.75rem (860), 56.25rem (900). Section
+  spacing `--sec-y` 96–152, `--sec-y-md` 96–144, `--sec-y-sm` 80–136. This
+  replaces §15's 1180px content width and its 560/700/960 breakpoints.
+- Buttons: General Sans 500 16px, 16×24 padding, 2px radius, navy (white on
+  navy). Text links (`.tlink`) have a 1px underline 4px below and a drawn
+  arrow that nudges 4px on hover. Round 44px icon buttons for pause/play only.
+- `.ruled` puts a 1px top hairline on `::before`, drawn in as the item
+  reveals.
+
+### Components (src/components)
+`PageHero` (full-bleed photo band, or `plain` inside a navy section) ·
+`Statement` (one large sentence from column 4) · `SectionHead` (h2 with a
+note, lead or aside) · `PhotoTile` (photo, title, line; `tile` / `card` /
+`feature`; stretched link) · `EditorialRow` (photo, name, two facts) ·
+`PhotoScopeBand` (navy band over a photograph, five steps) · `NavyListBand`
+(copy and button left, large-type list on hairlines right) · `StepColumns` ·
+`TypeWall` (the /brands directory) · `RowList` · `DetailsBand` ·
+`ClosingCTA`. The homepage keeps `RollingHero`, `StatGlance`,
+`PositionSplit`, `CapabilityGrid` and `BrandMarquee`, restyled. Every
+photograph still renders through `ImagePlaceholder` (variants `tile`,
+`card`, `thumb`, `feature`, `split`, `hero`) with `alt=""` stand-ins, so
+`SHOW_STAND_INS = false` still restores the labelled placeholders (§12).
+Removed: `PageHead`, `EnquiryCards`, `HardToFind`, `ScopeSteps`, `IndexRows`,
+`ProcessSteps`, `BrandDirectory`, `DefinitionGrid`.
+
+### Pages
+| Route | Holds |
+|---|---|
+| `/` | Rolling hero · intro ("We find the part. / Then we supply it.") · three enquiry cards (pale) · at a glance (four figures on navy rules; 12 and 9 count up) · positioning split (photo left, navy right) · capabilities (eight ruled items, each linking to `/products/#slug`) · hard-to-find navy band with "What to send" · brand marquee · "About our work" (pale; the second card's frame shows the registered record) |
+| `/products` | Page hero · statement · 12 category tiles (each to `/quote/?category=`) · photo scope band · closing CTA |
+| `/industries` | Page hero · statement · 9 editorial rows (facts split from the spec line at "—") · closing CTA |
+| `/sourcing` | Page hero (h1 "Hard-to-find parts"; the nav keeps "Sourcing") · statement · "What we check" · "Send whatever you have." navy list band · "After you send it", five step columns |
+| `/brands` | Page hero (h1 "Brands we source", §9) · statement · type wall: filter tabs, search, three discipline groups · "Not on the list?" CTA |
+| `/about` | Page hero · statement (the registered sentence) · "How we work", five rows · company details band (navy) · closing CTA |
+| `/quote` | Navy band: plain page hero and three facts in columns 1–5, the form from column 7. No reference page; built in the v3 language |
+| 404 | Navy band: plain page hero, one line, the quote button and a link home |
+
+This supersedes the "Holds" column of §3 and the §7 block list.
+
+### Header and footer
+- Navy, sticky, 76px. Wordmark; nav in General Sans 400 15px (the current
+  page white with a 1px underline); the language link; a white "Request a
+  quote" button.
+- **Phones keep a short white "Quote" button in the header**, next to the
+  "Menu" text button (client decision, 2 Dec 2026; §13, phones are the main
+  visitors). The reference shows Menu only. The drawer opens with a full
+  "Request a quote" button, then the nav and the language link. Below
+  18.75rem the Quote button gives way, leaving the wordmark and Menu.
+- Footer: content unchanged from §16 (wordmark, registered name, tagline,
+  quote link, email, phone/WhatsApp, both addresses, © and Back to top),
+  restyled on the v3 grid. It keeps more than the reference shows.
+
+### Rolling hero (§6 behaviour unchanged)
+- Every `rolling-hero.ts` hook and class is kept (`data-hero*`, `.hero__seg`,
+  `is-on`, `is-enter`, `is-run`, `is-halted`, `is-paused`, `is-live`), as are
+  the tablist, roving tabindex, arrow keys, the 5s dwell, halting on focus,
+  off-screen and in a hidden tab, and resting on slide one under reduced
+  motion.
+- Height `--home-hero-h` clamp(560px, 56vw, 780px). Title `--fs-slide` at
+  line-height .95; the line in the display face; a white button and a white
+  text link per slide. Scrim: 90° navy .8 → .42 → .06, plus the bottom 60% at
+  .72. Crossfade .9s; zoom 1.06 → 1 over 9s.
+- Bar: a 44px round pause button and four tabs, each a 2px track (.22) with
+  a white fill above a 15px label (white when selected, .60 otherwise).
+  Below 900px the labels are visually hidden but stay the tabs' accessible
+  names, and each tab is a 44px target.
+- **Contrast decision (2 Dec 2026).** Built to the reference (.88 line), then
+  measured against the brightest 5% of each stand-in photo behind the copy.
+  At 390px the line fell to 3.9:1 (slide 1) and 4.2:1 (slide 2). So the line
+  is full white, and phones get a deeper scrim (bottom .86 → .6 → 0 at 80%,
+  plus 90° .6 → .3). Result: titles ≥ 4.96:1 and lines ≥ 7.8:1 at 1440px and
+  390px on all four slides. Re-measure when real photographs arrive (hide the
+  copy, screenshot each text line box, take the 95th-percentile luminance).
+
+### Motion (kept; §7 reworded)
+One entrance for the site (18px rise, ease-out-expo, 70ms stagger) from
+`reveal.ts`, whose selectors now name the v3 classes. `.settle-in` for copy
+on screen at load. `.ruled` hairlines draw in. Page-hero and split photos
+drift on scroll (CSS scroll-driven, `animation-timeline` in its own rule).
+Photo tiles scale to 1.05 on hover and keyboard focus. The marquee runs 60s in
+opposite directions and pauses on hover, on focus or with its button.
+Reduced motion stops all of it: the hero rests on slide one, the marquee
+wraps into a static list, and nothing reveals.
+
+### Copy
+- English copy follows the reference: dashes became commas or colons. The
+  Chinese strings were mirrored. Every new or changed Chinese string is
+  listed in the README for native review (§12).
+- Capability names come from `src/data/categories.ts` ("Instrumentation &
+  measurement"), not the reference's shortened names ("Instrumentation"),
+  because §16 makes the data file the one source of category names. This
+  makes the capabilities block a little taller than the reference.
+
+### Deliberate differences from the reference
+- The phone header Quote button (above).
+- The full-white hero line and the deeper phone scrim (contrast, above).
+- /brands filter tabs are 44px targets; the reference's are smaller.
+- Short tile titles use `text-wrap: pretty` to avoid orphans; card and
+  feature titles use `balance`.
+- Under reduced motion the marquee becomes a wrapped static list (§9); the
+  reference only stops it.
+- At 200% browser text, long words in page-hero titles, hero titles and brand
+  names wrap instead of overflowing (WCAG 1.4.4). Verified with a real
+  default font size of 32px (CDP `Page.setFontSizes`, which moves rem media
+  queries; setting the root font size does not). There is no sideways scroll
+  on any of the 16 pages at 390px and 1280px at 200% text, or at 320px at
+  normal size.

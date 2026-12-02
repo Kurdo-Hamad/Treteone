@@ -4,7 +4,8 @@
  * missing there fails `astro check`.
  *
  * Copy follows design v3 (reference/design-v3/home.html, 2 Dec 2026), which
- * replaced the mockup's dashes with commas and colons. Arrows (→) are drawn by the components, not stored here.
+ * replaced the mockup's dashes with commas and colons. Arrows are drawn by
+ * the components, not stored here.
  *
  * Deliberately NOT `as const`: values must widen to `string` so the Chinese
  * module can hold different text and still satisfy the same type.

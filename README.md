@@ -46,27 +46,118 @@ either silently breaks it — **`build.inlineStylesheets: 'never'`** and
 
 ---
 
+## Design v3 (2 Dec 2026)
+
+The site was rebuilt to the six approved reference pages in
+[`reference/design-v3/`](./reference/design-v3/), which override CLAUDE.md on
+visuals. CLAUDE.md §17 records the system and every decision; the short
+version:
+
+- General Sans 400 for display type, 500 for UI and 600 only for the wordmark.
+  A 1312px container on a 12-column grid with hairline rules. No cards, chips
+  or eyebrow labels. Cyan appears only on the wordmark dot and as the focus
+  indicator.
+- New components: `PageHero`, `Statement`, `SectionHead`, `PhotoTile`,
+  `EditorialRow`, `PhotoScopeBand`, `NavyListBand`, `StepColumns`, `TypeWall`,
+  `RowList`, `DetailsBand`, `ClosingCTA`.
+- Removed: `PageHead`, `EnquiryCards`, `HardToFind`, `ScopeSteps`,
+  `IndexRows`, `ProcessSteps`, `BrandDirectory`, `DefinitionGrid`.
+- The rolling hero keeps every behaviour of `rolling-hero.ts`. Its line is
+  full white rather than the reference's .88 (measured; see §17).
+
+### Chinese strings for native review
+
+Every Chinese string added or changed by design v3. All of it is first-pass
+copy (CLAUDE.md §12) and needs a native speaker before launch. Many changes
+only replace a `——` with a comma or colon, to match the English, which v3
+rewrote without dashes; a reviewer may prefer the dash back in Chinese
+typography.
+
+| Key | | Chinese |
+|---|---|---|
+| `about.def.specification.body` | changed | '依据部件号、设备型号和数据表，而不是输入搜索框的产品名称。' |
+| `about.hero.title` | new | '关于我们' |
+| `about.hero.lead` | new | '一家位于中国广州的工业供应与采购公司。' |
+| `about.statement` | new | (name: string) => `${name} 是一家在中国广东省广州市注册的贸易公司。我们为世界各地的工厂供应零部件和设备，依据部件号、图纸或照片开展工作。` |
+| `about.work.heading` | new | '我们的工作方式' |
+| `about.details.heading` | new | '公司信息' |
+| `about.details.note` | new | '每个页面底部都列有相同的信息。' |
+| `about.details.name` | new | '注册名称' |
+| `about.details.office` | new | '办公地址（英文）' |
+| `about.details.officeZh` | new | '办公地址' |
+| `about.details.contact` | new | '联系方式' |
+| `about.details.phoneNote` | new | '（电话及 WhatsApp）' |
+| `about.closing.title` | new | '发来一个部件号。' |
+| `about.closing.body` | new | '单个物品和整份物料清单，都由同一个团队处理。只需留下联系方式。' |
+| `brands.showing` | changed | (shown: number \| string, total: number) => `显示 ${shown} 个，共 ${total} 个` |
+| `brands.none.title` | changed | '不在列表中？' |
+| `brands.hero.lead` | new | '客户最常询价的制造商。' |
+| `brands.statement` | new | '此列表反映的是最常见的询价需求，而非我们可采购范围的上限。如果您需要的制造商不在其中，照样发来询价。' |
+| `brands.group.count` | new | (n: number \| string) => `${n} 家制造商` |
+| `brands.noMatch` | new | '没有匹配的制造商。这并不代表我们无法采购。' |
+| `nav.menu` | new | '菜单' |
+| `notFound.lead` | changed | '网址可能输入有误，或页面已被移动。请从首页重新开始，或直接发送部件号，由我们接手处理。' |
+| `footer.tagline` | changed | '工业供应与采购，立足广州，服务全球工厂。' |
+| `home.hero.spares.line` | changed | '维修团队每周都在消耗的易耗件，按您手头已有的型号报价。' |
+| `home.hero.automation.line` | changed | 'PLC 与驱动硬件、变送器与分析仪，依据您的回路图或故障模块本身确定规格。' |
+| `home.enquiries.pump.subject` | changed | '拆开的泵端，叶轮与耐磨环' |
+| `home.enquiries.pump.body` | changed | '叶轮、耐磨环、机械密封及配套垫片，同时按原厂套件和经核实的等效件报价，并列对比，说明各自的取舍。' |
+| `home.position.lead1` | changed | '分销商卖的是自己货架上的东西。采购公司则从工况出发，去找能满足它的供应方。当物料已经停产、制造商已被收购，或规格比包装盒上的品牌更重要时，这才是正确的做法。' |
+| `home.caps.mro.body` | changed | '轴承、密封件、垫片、紧固件、软管与过滤器，构成维修支出主体的那些物料。' |
+| `home.htf.lead` | changed | '来到我们这里的询价，大多已在别处碰过壁：型号查不到结果，制造商已不再列出该物料，或者铸件上的编号已被磨掉。在这里，这是常规的起点。' |
+| `home.brands.note` | changed | '以下是询价最多的制造商。如果没有您需要的品牌，请直接询问：这份名单反映的是需求，而不是我们采购能力的上限。' |
+| `home.brands.all` | new | '全部品牌' |
+| `industries.hero.title` | new | '行业' |
+| `industries.hero.lead` | new | '九个行业，各有各的工况。' |
+| `industries.statement` | new | '同一个部件，在矿浆中、在酸性工况下、在多尘的窑线上，表现各不相同。所以我们不只问部件号，还会询问决定选型的工况数据。' |
+| `industries.sectors.heading` | new | '分行业说明' |
+| `industries.fact.asked` | new | '常见询价' |
+| `industries.fact.data` | new | '我们需要的数据' |
+| `industries.closing.title` | new | '没有您的行业？' |
+| `industries.closing.body` | new | '工况数据比行业名称更重要。连同部件信息一起发来，后续交给我们。' |
+| `scope.band.title` | changed | '从一个零件到一整套系统' |
+| `products.hero.title` | new | '产品' |
+| `products.hero.lead` | new | '十二个类别，从一个轴承到一整条生产线。' |
+| `products.statement` | new | '我们不备库存。每一项都按您提供的规格报价：部件号、铭牌照片、数据表，或一整份清单。' |
+| `products.statement.trace` | new | '我们如何追溯部件' |
+| `products.categories.heading` | new | '产品类别' |
+| `products.categories.note` | new | '不确定您的物品属于哪一类？发来部件号，我们来归类。' |
+| `products.closing.title` | new | '发来一个部件号。' |
+| `products.closing.body` | new | '也可以是铭牌照片、数据表或一整份清单。只需留下联系方式，提交后立即获得询价编号。' |
+| `quote.error.body` | changed | (email: string) => `我们这边出现了问题。请直接发送邮件至 ${email}。您的询价比这个表单重要。` |
+| `sourcing.def.equivalents.body` | changed | '原件确实已无从获得时，问题就变成：哪款现行产品在安装方式、工况和材质上与之相符。这类产品按替代件报价并明确标注，绝不冒充原件。' |
+| `sourcing.what.title` | changed | '手上有什么，就发什么。' |
+| `sourcing.what.lead` | changed | '没有最低要求。一张模糊的铭牌照片和一份四百行的物料清单，都由同一个团队处理。' |
+| `sourcing.what.description` | changed | '文字描述，如果手上只有这些' |
+| `process.title` | changed | '发送之后' |
+| `sourcing.hero.title` | new | '难寻部件' |
+| `sourcing.hero.lead` | new | '停产、淘汰、无标识。从您手上的任何信息开始追溯。' |
+| `sourcing.statement` | new | '大多数询价到我们这里时，常规供应商已经回复无货。我们先确定这个物品究竟是什么，再找出谁仍在生产它，或能完成同样工作的产品。' |
+| `sourcing.check.heading` | new | '我们核查什么' |
+| `categories.ts` mechanical-mro (data) | changed | `'一只轴承、一套密封、一个传感器，凭照片或磨损的旧件即可确认。'` |
+
+---
+
 ## Build status
 
-**Navy/cyan redesign complete: seven routes, fourteen pages** (CLAUDE.md §3).
-The amber single-page build from passes 1–5 is gone; the pass notes further
-down describe that build and are kept for the reasoning, not the design.
+**Design v3 complete: seven routes, fourteen pages, plus a not-found page in
+each language** (CLAUDE.md §3, §17). The pass notes further down describe
+earlier builds and are kept for the reasoning, not the design.
 
 ### Routes
 
 | Route | Holds |
 |---|---|
-| `/` | `RollingHero` · `Positioning` · `ProductEcosystem` · `IndustriesPreview` · `HardToFind` · `BrandStrip` · `ClosingCta` |
-| `/products/` | `PageHero` · `CategoryIndex` (all 12, plus "not on the list?") · `ClosingCta` |
-| `/industries/` | `PageHero` · `IndustryIndex` (all 9) · `ClosingCta` |
-| `/sourcing/` | `PageHero` (the hard-to-find claim) · `SourcingChecklist` · `ProcessTimeline` · `ClosingCta` |
-| `/brands/` | `PageHero` · `BrandGrid` (static, all 32, disclaimer) · `ClosingCta` |
-| `/about/` | `PageHero` · `About` (6 points) · `ScopeScroller` · `CompanyDetails` · `ClosingCta` |
-| `/quote/` | `PageHero` · `QuoteForm` |
+| `/` | `RollingHero` · intro · enquiry `PhotoTile`s · `StatGlance` · `PositionSplit` · `CapabilityGrid` · `NavyListBand` · `BrandMarquee` · "About our work" |
+| `/products/` | `PageHero` · `Statement` · 12 category `PhotoTile`s · `PhotoScopeBand` · `ClosingCTA` |
+| `/industries/` | `PageHero` · `Statement` · 9 `EditorialRow`s · `ClosingCTA` |
+| `/sourcing/` | `PageHero` · `Statement` · "What we check" · `NavyListBand` · `StepColumns` |
+| `/brands/` | `PageHero` · `Statement` · `TypeWall` (filter tabs, search, three groups) · `ClosingCTA` |
+| `/about/` | `PageHero` · `Statement` · `RowList` · `DetailsBand` · `ClosingCTA` |
+| `/quote/` | `QuoteForm` with the plain `PageHero` |
 
-Each mirrored under `/zh/`. `Header` and `Footer` wrap every page from
-`Base.astro`. Every detail route opens with the same `PageHero` and closes with
-the same `ClosingCta`, so the six read as one product (§13).
+Each is mirrored under `/zh/`, which renders the English template. `Header`
+and `Footer` wrap every page from `Base.astro`.
 
 ### Removed, and why
 
@@ -86,9 +177,9 @@ the same `ClosingCta`, so the six read as one product (§13).
 
 ### Verified, not assumed
 
-- `npm run check` — 66 files, 0 errors, 0 warnings, 0 hints.
+- `npm run check`: 90 files, 0 errors, 0 warnings, 0 hints (design v3, 2 Dec 2026).
 - `npm run test:quote` — 22/22. The form's logic is unchanged; only its styling.
-- **Every internal link resolves.** 596 `href`s across the 14 built pages,
+- **Every internal link resolves.** 522 `href`s across the 17 built pages (design v3),
   including every `#slug` anchor into `/products/` and `/industries/`, checked
   against the built HTML. Every link carries its trailing slash, so none costs
   a redirect hop.
@@ -103,7 +194,7 @@ the same `ClosingCta`, so the six read as one product (§13).
   only hex outside `tokens.css` is in files that cannot read it: the favicon,
   `theme-color`, and the standalone `form-response.css`, all locked §4 values.
 - **Focus rings:** one global rule. `--focus-light` (#0369a1) on every light
-  ground, `--focus-dark` (#67e8f9) inside any `.dark-surface`. No component sets
+  ground, `--focus-dark` (#67e8f9) inside any `.navy` section. No component sets
   its own outline colour. The old ProductRail cyan-on-white card border
   (2.4:1) went with the component.
 - Payload, 412px @2×, stand-in photography in place, fonts counted worst case:

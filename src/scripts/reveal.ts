@@ -87,13 +87,11 @@ for (const selector of [...SINGLES, ...REVEAL_GROUPS]) {
     if (!el.closest(EXCLUDE)) candidates.add(el);
   }
 }
-// Anything already animating in by CSS (settle-in on page heads, rise-in on
-// the blocks under a band on desktop — see global.css) is left to that
-// animation. Hiding it as well made those blocks animate twice: in, out,
+// Anything already animating in by CSS (.settle-in, see global.css) is left
+// to that animation. Hiding it as well made blocks animate twice: in, out,
 // and in again (Nov 2026 review).
 for (const el of Array.from(candidates)) {
-  const name = getComputedStyle(el).animationName;
-  if (name.includes('settle-in') || name.includes('rise-in')) candidates.delete(el);
+  if (getComputedStyle(el).animationName.includes('settle-in')) candidates.delete(el);
 }
 
 // Document order, so a batch staggers top-to-bottom, left-to-right.

@@ -26,11 +26,11 @@ import imgIndustrialConsumables from '~/assets/products/industrial-consumables.j
 export interface Category {
   readonly slug: string;
   readonly name: Localised;
-  /** Short tag line used by the older homepage components. */
+  /** Short tag line. Not shown anywhere in design v3; kept as data. */
   readonly blurb: Localised;
   /**
-   * The mono spec line on the /products index rows — the approved mockup's
-   * wording, verbatim. A scope statement, not a stock list (§13).
+   * The spec line under each /products tile (design v3 sets it as a short
+   * comma list). A scope statement, not a stock list (§13).
    */
   readonly spec: Localised;
   readonly image: ImageMetadata;

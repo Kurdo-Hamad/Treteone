@@ -31,19 +31,16 @@ import { getLangFromUrl, useTranslations } from '~/i18n/ui';
  */
 
 type Variant = 'tile' | 'card' | 'thumb' | 'feature' | 'split' | 'hero';
-/** LEGACY names, read by components not yet moved to design v3. */
-type LegacyVariant = 'wide' | 'small';
 
 interface Props {
   subject: string;
-  variant?: Variant | LegacyVariant;
+  variant?: Variant;
   class?: string;
   image?: ImageMetadata | undefined;
   priority?: boolean;
 }
 
-const { subject, variant: asked = 'card', class: className, image, priority = false } = Astro.props;
-const variant: Variant = asked === 'wide' ? 'feature' : asked === 'small' ? 'tile' : asked;
+const { subject, variant = 'card', class: className, image, priority = false } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 
 // Rendered widths per variant, so a phone never downloads a desktop file.

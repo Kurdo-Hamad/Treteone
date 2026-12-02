@@ -111,9 +111,6 @@
   --on-dark-rule: rgba(255, 255, 255, .22);       /* hairlines */
   --on-dark-rule-faint: rgba(255, 255, 255, .16); /* hero bar edge, footer */
   --on-dark-tint: rgba(255, 255, 255, .08);
-  --line-dark: var(--on-dark-rule);
-  --rule-dark: var(--on-dark-rule-faint);
-  --rule-light: rgba(5, 27, 56, .12);
 
   /* Layout. The container is 1312px including its side padding. */
   --wrap-max: 1312px;
@@ -152,7 +149,6 @@
   --weight-display: 400;
   --weight-ui: 500;
   --weight-mark: 600;
-  --weight-heading: var(--weight-display);
 
   --fs-page-hero: clamp(3.5rem, 8vw, 7.25rem);     /* 56–116 */
   --fs-slide:     clamp(3rem, 7vw, 6.5rem);        /* 48–104 */
@@ -193,11 +189,9 @@
   /* Motion. ease-out-expo for things arriving (fast start, long soft
      settle); ease-in-out for things moving between two resting states. */
   --dur-fast: .2s;
-  --dur: .3s;
   --dur-slow: .6s;
   --ease: ease;
   --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
-  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
   --ease-photo: cubic-bezier(.2, .7, .2, 1);
 
   /* Hero cadence: one source for the progress line and the timer. */
@@ -207,28 +201,9 @@
   --marquee-dur: 60s;
 
   /* --------------------------------------------------------------------
-     LEGACY — read only by components not yet moved to design v3. Delete
-     this block when the last of them is gone (CLAUDE.md §17).
-     -------------------------------------------------------------------- */
-  --fs-h3: 1.3125rem;
-  --fs-sec-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
-  --fs-page-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
-  --fs-display: clamp(2.5rem, 1.7rem + 3.4vw, 4.25rem);
-  --fs-hero-title: clamp(2.4rem, 1.5rem + 3.8vw, 4.75rem);
-  --tracking-label: .08em;
-  --tracking-tight: -.03em;
-  --tracking-head: -.02em;
-  --section-y: clamp(44px, 5.5vw, 76px);
-  --section-y-tight: clamp(32px, 4vw, 52px);
-  --radius-pill: 999px;
-  --logo-h: 34px;
-  --logo-h-sm: 28px;
-
-  /* --------------------------------------------------------------------
      3. CONTEXT — light-ground values. .navy flips them.
      Cyan #06b6d4 is 2.4:1 on white, so it is never text on a light ground.
      -------------------------------------------------------------------- */
-  --fg-strong: var(--text-primary);
   --fg-heading: var(--color-navy);
   --fg-text:   var(--text-body);
   --fg-body:   var(--text-body-2);
@@ -236,7 +211,6 @@
   --fg-muted:  var(--text-quiet);
   --fg-label: var(--text-quiet);
   --fg-link:   var(--text-link-light);
-  --fg-accent: var(--text-link-light);
   --fg-action: var(--color-navy);
   --rule-current: var(--line);
   /* Form-control borders need 3:1 against their ground (WCAG 1.4.11). A
@@ -245,18 +219,14 @@
   --focus: var(--focus-light);
 }
 
-/* A navy section sets its roles once; every child inherits. .dark-surface
-   is the older name for the same thing. */
-.dark-surface,
+/* A navy section sets its roles once; every child inherits. */
 .navy {
-  --fg-strong: var(--on-dark-1);
   --fg-heading: var(--on-dark-1);
   --fg-text:   var(--on-dark-1);
   --fg-label: var(--on-dark-5);
   --fg-body:   var(--on-dark-3);
   --fg-muted:  var(--on-dark-4);
   --fg-link:   var(--on-dark-1);
-  --fg-accent: var(--on-dark-1);
   --fg-action: var(--on-dark-1);
   --rule-current: var(--on-dark-rule);
   --border-control: var(--on-dark-line);
