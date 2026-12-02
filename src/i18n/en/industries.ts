@@ -11,16 +11,6 @@ export const industries = {
   'meta.industries.description':
     'Industrial supply and sourcing for oil and gas, refining, power, cement, manufacturing, steel, mining, water and facilities.',
 
-  // ---- /industries page head (approved mockup, #v-industries) -------------
-  'industries.page.title': 'Specified to the duty, not the catalogue.',
-  'industries.page.lead':
-    'The same nominal part behaves differently in slurry, in sour service and on a dusty kiln line. Below is what each sector tends to ask for, and the duty information that decides the answer.',
-  /** The action at the end of every index row. */
-  'industries.rows.enquire': 'Enquire',
-
-  /** Accessible name of the industry list (IndexRows). */
-  'industries.listLabel': 'Industries',
-
   // ---- design v3 (reference/design-v3/industries.html) --------------------
   'industries.hero.title': 'Industries',
   'industries.hero.lead': 'Nine sectors, each with its own operating conditions.',
