@@ -873,8 +873,8 @@ the Steel & metals row). The Chinese statement's 矿浆 (ore slurry) became 浆�
   copy, screenshot each text line box, take the 95th-percentile luminance).
 - **Photo placement (6 Dec 2026, client request).** Slide n shows
   `hero-0n.jpg` (spares 01, equipment 02, automation 03, obsolete 04). The
-  positioning split uses `industrial-machinery.jpg` (pumps.jpg is already
-  the pump enquiry card) and the /industries banner uses `hero-05.jpg`.
+  positioning split uses `hero-05.jpg` (was `industrial-machinery.jpg`;
+  client request, 6 Dec 2026) and the /industries banner uses `hero-05.jpg`.
   **No photograph appears twice on one page**, in either language; check
   the built HTML after any change to `standIns.ts`. Re-measured after the
   swap: titles ≥ 3.89:1 (large text, needs 3:1) and lines ≥ 6.13:1, so the

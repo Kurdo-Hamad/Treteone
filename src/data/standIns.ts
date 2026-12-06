@@ -8,7 +8,6 @@ import hero04 from '~/assets/hero/hero-04.jpg';
 import hero05 from '~/assets/hero/hero-05.jpg';
 import automation from '~/assets/products/automation-control.jpg';
 import consumables from '~/assets/products/industrial-consumables.jpg';
-import machinery from '~/assets/products/industrial-machinery.jpg';
 import pumps from '~/assets/products/pumps.jpg';
 import transport from '~/assets/sourcing/plate.jpg';
 import completeSystem from '~/assets/scope/complete-system.jpg';
@@ -47,11 +46,10 @@ const standIns: Partial<Record<UIKey, ImageMetadata>> = {
   'home.enquiries.module.subject': automation,
   'home.enquiries.pump.subject': pumps,
   'home.enquiries.boq.subject': consumables,
-  // positioning split: industrial machinery (Dec 2026). Not pumps.jpg,
-  // which is already the pump enquiry card above it: no photograph appears
-  // twice on one page. Note: shelving shows behind the machine, beside
-  // "We hold no stock. That is the point."; swap if the client objects.
-  'home.position.subject': machinery,
+  // positioning split: hero-05 (client request, 6 Dec 2026). Slides use
+  // hero-01..04 and pumps.jpg is the pump enquiry card: no photograph
+  // appears twice on one page.
+  'home.position.subject': hero05,
   // "About our work"
   'home.work.quote.subject': transport,
 };
