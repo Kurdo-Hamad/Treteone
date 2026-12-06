@@ -15,10 +15,11 @@ here resolves it.
   buyer who reverse-image-searches a stock photo has their answer. They
   are rendered with `alt=""` because they show the subject in general,
   not Treteone's own work.
-- `about/portrait.jpg` is a stock photograph of **people in a glass
-  meeting room**. No page renders it today. Do not wire it into /about as
-  "our office" or "our team": a stranger presented as our staff is the
-  worst version of the problem above. "Treteone office, Liwan District"
+- `about/portrait.jpg` is a stock photograph of an **empty meeting room
+  with city views** (replaced Dec 2026; the earlier one showed people in a
+  glass meeting room). No page renders it today. Do not wire it into
+  /about as "our office": someone else's room presented as ours is the
+  same problem as above. "Treteone office, Liwan District"
   keeps its registered-record frame on purpose.
 - `src/data/standIns.ts` still controls which slots show photography;
   `SHOW_STAND_INS = false` puts every slot back to its labelled placeholder.
@@ -39,7 +40,7 @@ git history for good. The client keeps the originals.
 | `industries/` | the 8 sector slugs (no mining) | 5000–7621px wide |
 | `scope/` | `component`, `spare-part`, `assembly`, `machine`, `complete-system` | 5138–7680px wide, landscape |
 | `sourcing/plate.jpg` | from `others/sourcing-plate.jpg` | 2400 × 2408 |
-| `about/portrait.jpg` | from `others/about-portrait.jpg` | 4000 × 2250 |
+| `about/portrait.jpg` | from `others/about-portrait.jpg` (replaced 6 Dec 2026) | 6720 × 4480, stored at 2560 × 1707 |
 
 `others/logo-Treteone.svg` in the client's folder was not imported.
 
