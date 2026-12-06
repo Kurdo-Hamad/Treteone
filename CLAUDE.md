@@ -322,10 +322,11 @@ margins, no gap above.
   self-hosted, `alt=""`). Before launch,
   replace the files with Treteone's own photographs or set `SHOW_STAND_INS = false`
   (§12). "Treteone office" deliberately keeps its placeholder.
-- A left-to-right navy scrim (`rgb(var(--scrim-rgb) / a)`) keeps the overlay
-  legible. Do not tint the whole photograph blue. Lightened Nov 2026 at the
-  client's request: the copy side starts at .8 (was .94) and the photograph shows
-  more clearly.
+- A navy scrim (`rgb(var(--scrim-rgb) / a)`) keeps the overlay legible. Do not
+  tint the whole photograph blue. Lightened Nov 2026 at the client's request: the
+  copy side starts at .8 (was .94). **Lightened again Dec 2026 (client request):**
+  the shade now sits only behind the copy, bottom-left, and the top and right of
+  each photograph are nearly unshaded. Values are tokens (§17, "Scrim").
 - Overlay bottom-left, aligned to the page gutter: rotating title, one line,
   then a "Send a part number" button and one text link whose target changes per
   slide. No eyebrow label (removed Nov 2026, §16). The panels share one grid
@@ -860,8 +861,26 @@ the Steel & metals row). The Chinese statement's 矿浆 (ore slurry) became 浆�
   in step; change it there only.
 - Height `--home-hero-h` clamp(560px, 56vw, 780px). Title `--fs-slide` at
   line-height .95; the line in the display face; a white button and a white
-  text link per slide. Scrim: 90° navy .8 → .42 → .06, plus the bottom 60% at
-  .72. Crossfade .9s; zoom 1.06 → 1 over 9s.
+  text link per slide. Crossfade .9s; zoom 1.06 → 1 over 9s.
+- **Scrim (lightened, client request, Dec 2026).** One system for the
+  homepage hero and the photo page bands (`PageHero`), all in tokens.css
+  under "Photo scrims"; components hold no scrim values. Two layers, navy
+  only: a **wash** from the left edge (.3 → .1 at 40% → 0 at 70%; this is the
+  soft navy join on the page bands), and a **copy pool**, navy at
+  `--scrim-pool` .66, masked (`mask-composite: intersect`) to a soft
+  rectangle behind the copy: full to 55% of the width and 60% of the height
+  from the foot, gone by 85% / 95%. Below 35rem the wash is .25 → .05 and
+  the pool covers the full width (.6 at the right edge), to 62% of the height
+  on the hero (gone by 88%) and 48% on the page bands (gone by 75%), where
+  the copy is shorter. Was: 90° .8 → .42 → .06 plus a full-width foot at .72
+  (bands .82 → .45 → .08 plus .7), phones .86 → .6 → 0 plus 90° .6 → .3.
+  Average shade over the photograph at 1440px fell from .55 to .40, on the
+  right 40% from .38 to .14, on the top 40% from .42 to .27; on a phone the
+  hero went from .69 to .53 and the page bands' top 40% from .44 to .20.
+  Behind the copy the pool stays close to the old strength: a uniformly
+  lighter scrim (tried at about 40% less) put titles down to 1.7:1. The pool
+  strength is set by hero-03 (slide 3 and /brands), the brightest photo
+  behind copy.
 - Bar: a 44px round pause button and four tabs, each a 2px track (.22) with
   a white fill above a 15px label (white when selected, .60 otherwise).
   Below 900px the labels are visually hidden but stay the tabs' accessible
@@ -870,7 +889,7 @@ the Steel & metals row). The Chinese statement's 矿浆 (ore slurry) became 浆�
   measured against the brightest 5% of each stand-in photo behind the copy.
   At 390px the line fell to 3.9:1 (slide 1) and 4.2:1 (slide 2). So the line
   is full white, and phones get a deeper scrim (bottom .86 → .6 → 0 at 80%,
-  plus 90° .6 → .3). Result: titles ≥ 4.96:1 and lines ≥ 7.8:1 at 1440px and
+  plus 90° .6 → .3; replaced Dec 2026, see "Scrim" above). Result: titles ≥ 4.96:1 and lines ≥ 7.8:1 at 1440px and
   390px on all four slides. Re-measure when real photographs arrive (hide the
   copy, screenshot each text line box, take the 95th-percentile luminance).
 - **Photo placement (6 Dec 2026, client request).** Slide n shows
@@ -881,6 +900,12 @@ the Steel & metals row). The Chinese statement's 矿浆 (ore slurry) became 浆�
   the built HTML after any change to `standIns.ts`. Re-measured after the
   swap: titles ≥ 3.89:1 (large text, needs 3:1) and lines ≥ 6.13:1, so the
   scrim is unchanged. Figures in `src/assets/STAND-INS.md`.
+- **Re-measured after the lighter scrim (6 Dec 2026)**, the same way, for all
+  four slides and all five page bands, English and Chinese, at 1440px and
+  390px: titles ≥ 3.28:1 (/brands, Chinese, 1440px), body lines ≥ 4.59:1
+  (slide 3, 390px), hero text links ≥ 6.05:1. Every figure, old and new, is
+  in `src/assets/STAND-INS.md`. Before/after screenshots:
+  `Claude outputs/hero-shading-2026-12-06/`.
 
 ### Motion (kept; §7 reworded)
 One entrance for the site (18px rise, ease-out-expo, 70ms stagger) from
@@ -911,7 +936,8 @@ wraps into a static list, and nothing reveals.
   the remaining 7 (client request, Dec 2026). /products uses tiles, not
   this row, so it is unchanged.
 - The phone header Quote button (above).
-- The full-white hero line and the deeper phone scrim (contrast, above).
+- The full-white hero line (contrast, above), and the scrim held to the
+  copy's corner rather than the reference's full-width shade (above).
 - /brands filter tabs are 44px targets; the reference's are smaller.
 - Short tile titles use `text-wrap: pretty` to avoid orphans; card and
   feature titles use `balance`.
