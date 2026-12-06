@@ -10,13 +10,13 @@ import type { IndustriesStrings } from '../en/industries';
 export const industries: IndustriesStrings = {
   'meta.industries.title': '行业 — Treteone',
   'meta.industries.description':
-    '为石油天然气、炼化、电力、水泥、制造、钢铁、矿业、给排水及公共设施提供工业供应与采购。',
+    '为石油天然气、炼化、电力、水泥、制造、钢铁、给排水及公共设施提供工业供应与采购。',
 
   // ---- design v3 ------------------------------------------------------------
   'industries.hero.title': '行业',
-  'industries.hero.lead': '九个行业，各有各的工况。',
+  'industries.hero.lead': '八个行业，各有各的工况。',
   'industries.statement':
-    '同一个部件，在矿浆中、在酸性工况下、在多尘的窑线上，表现各不相同。所以我们不只问部件号，还会询问决定选型的工况数据。',
+    '同一个部件，在浆料中、在酸性工况下、在多尘的窑线上，表现各不相同。所以我们不只问部件号，还会询问决定选型的工况数据。',
   'industries.sectors.heading': '分行业说明',
   'industries.fact.asked': '常见询价',
   'industries.fact.data': '我们需要的数据',

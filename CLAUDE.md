@@ -84,7 +84,7 @@ The homepage is a gateway; detail lives on its own routes.
 |---|---|
 | `/` | Rolling hero · intro ("We find the part. Then we supply it.") · "Three ways an enquiry arrives" · "Treteone at a glance" · positioning split · capability grid · hard-to-find navy band · brand marquee · "About our work" |
 | `/products` | Page head · 12 categories as index rows · navy five-step scope band (component → complete system) |
-| `/industries` | Page head · 9 sectors as index rows, spec line naming the duty data |
+| `/industries` | Page head · 8 sectors as index rows, spec line naming the duty data (Mining removed, client request, Dec 2026) |
 | `/sourcing` | Page head · four definition blocks · navy "what to send" band · five-step process |
 | `/brands` | Page head · filterable brand directory (chips + search), a typeset index of names (§16) |
 | `/about` | Page head (lead: "Guangzhou Treteone Trading Co., Ltd. is a registered trading company in Guangzhou, Guangdong Province, China.") · six definition blocks. The registered-details band was removed (Nov 2026): it repeated the footer |
@@ -378,8 +378,8 @@ repeated. From the mockup, in order:
 2. **Intro** — display h1, lead, two buttons, two-column on desktop
 3. **"Three ways an enquiry arrives"** — three image cards. Illustrative; the line
    saying they name no client stays.
-4. **"Treteone at a glance"** — four figures on the pale band: 12 · 9 · Guangzhou ·
-   No account. 12 and 9 count up once when scrolled into view; the real number is
+4. **"Treteone at a glance"** — four figures on the pale band: 12 · 8 · Guangzhou ·
+   No account. 12 and 8 count up once when scrolled into view; the real number is
    in the HTML. Both are counted from `categories.ts` and `industries.ts`.
 5. **Positioning split** — image with a cyan offset block behind it, copy alongside
    ("We hold no stock. That is the point.")
@@ -544,7 +544,7 @@ Do not invent any of this. Placeholder, and list it in the README.
   Guangzhou Treteone Trading Co., Ltd., is supplied and shown in the footer.)
 - Business licence number. **Not shown anywhere until supplied — no placeholder**
   in the footer; the "To be supplied" marker was removed at the client's request.
-- **33 real photographs.** Everything in `src/assets/` is an Unsplash stand-in — see
+- **32 real photographs.** Everything in `src/assets/` is an Unsplash stand-in — see
   `src/assets/STAND-INS.md`. None of them is a photograph of Treteone.
 - Brand logo files, and confirmation of which brands may be shown as logos at all
 - Real reply-time commitment. The stat renders as an unconfirmed placeholder until
@@ -798,9 +798,9 @@ Removed: `PageHead`, `EnquiryCards`, `HardToFind`, `ScopeSteps`, `IndexRows`,
 ### Pages
 | Route | Holds |
 |---|---|
-| `/` | Rolling hero · intro ("We find the part. / Then we supply it.") · three enquiry cards (pale) · at a glance (four figures on navy rules; 12 and 9 count up) · positioning split (photo left, navy right) · capabilities (eight ruled items, each linking to `/products/#slug`) · hard-to-find navy band with "What to send" · brand marquee · "About our work" (pale; the second card's frame shows the registered record) |
+| `/` | Rolling hero · intro ("We find the part. / Then we supply it.") · three enquiry cards (pale) · at a glance (four figures on navy rules; 12 and 8 count up) · positioning split (photo left, navy right) · capabilities (eight ruled items, each linking to `/products/#slug`) · hard-to-find navy band with "What to send" · brand marquee · "About our work" (pale; the second card's frame shows the registered record) |
 | `/products` | Page hero · statement · 12 category tiles (each to `/quote/?category=`) · photo scope band · closing CTA |
-| `/industries` | Page hero · statement · 9 editorial rows (photo in columns 1–5, about 40% of the row; name, then the two facts split from the spec line at "—", in 6–12; photo full width above the text below 860px) · closing CTA |
+| `/industries` | Page hero · statement · 8 editorial rows (photo in columns 1–5, about 40% of the row; name, then the two facts split from the spec line at "—", in 6–12; photo full width above the text below 860px) · closing CTA |
 | `/sourcing` | Page hero (h1 "Hard-to-find parts"; the nav keeps "Sourcing") · statement · "What we check" · "Send whatever you have." navy list band · "After you send it", five step columns |
 | `/brands` | Page hero (h1 "Brands we source", §9) · statement · type wall: filter tabs, search, three discipline groups · "Not on the list?" CTA |
 | `/about` | Page hero · statement (the registered sentence) · "How we work", five rows · company details band (navy) · closing CTA |
@@ -808,6 +808,15 @@ Removed: `PageHead`, `EnquiryCards`, `HardToFind`, `ScopeSteps`, `IndexRows`,
 | 404 | Navy band: plain page hero, one line, the quote button and a link home |
 
 This supersedes the "Holds" column of §3 and the §7 block list.
+
+**Mining removed (client request, Dec 2026).** Treteone no longer lists
+mining as a sector. The entry, its photograph (`industries/mining.jpg`) and
+every mention in both languages are gone, so there are 8 sectors: the
+at-a-glance figure reads 8 (it is `industries.length`), the /industries lead
+says "Eight sectors" / 八个行业, and the photography count is 32. The
+/industries page hero, which used the mining photograph, now uses the
+steel-mill stand-in. The Chinese statement's 矿浆 (ore slurry) became 浆料
+(slurry), matching the English. Do not add mining back without the client.
 
 ### Header and footer
 - Navy, sticky, 76px. Wordmark; nav in General Sans 400 15px (the current

@@ -4,7 +4,7 @@
 launch.** They are Unsplash photographs, not photographs of Treteone. They
 exist so the design can be reviewed with real imagery instead of grey plates.
 
-CLAUDE.md §10 still lists all 33 as outstanding. Nothing here resolves it.
+CLAUDE.md §10 still lists all 32 as outstanding. Nothing here resolves it.
 
 ## What is wrong with them, specifically
 
@@ -15,7 +15,7 @@ CLAUDE.md §10 still lists all 33 as outstanding. Nothing here resolves it.
   aisle with **no people in it** — deliberately, because a stock photograph of a
   stranger presented as our team is the worst version of this problem. It is
   still not our warehouse.
-- Fourteen photographs cover thirty-three slots, so some repeat across
+- Fourteen photographs cover thirty-two slots, so some repeat across
   sections. No photograph repeats *within* a section.
 
 ## Replacing them
@@ -84,7 +84,6 @@ prototype's own choices.
 | `src/assets/industries/cement.jpg` | [BauPLtw8VfM](https://unsplash.com/photos/BauPLtw8VfM) | shefali lincoln |
 | `src/assets/industries/manufacturing.jpg` | [r6fBLCriUgg](https://unsplash.com/photos/r6fBLCriUgg) | shavr ik |
 | `src/assets/industries/steel-metals.jpg` | [SLIFI67jv5k](https://unsplash.com/photos/SLIFI67jv5k) | ant rozetsky |
-| `src/assets/industries/mining.jpg` | [QmW6MD2SeFM](https://unsplash.com/photos/QmW6MD2SeFM) | omid roshan |
 | `src/assets/industries/water-wastewater.jpg` | [P9igDaOnlJ0](https://unsplash.com/photos/P9igDaOnlJ0) | gez xavier mansfield |
 | `src/assets/industries/facilities-institutions.jpg` | [-aCrA9FmT8Y](https://unsplash.com/photos/-aCrA9FmT8Y) | alberto rodriguez |
 

@@ -11,7 +11,7 @@ import consumables from '~/assets/products/industrial-consumables.jpg';
 import pumps from '~/assets/products/pumps.jpg';
 import transport from '~/assets/sourcing/plate.jpg';
 import completeSystem from '~/assets/scope/complete-system.jpg';
-import mining from '~/assets/industries/mining.jpg';
+import steelMetals from '~/assets/industries/steel-metals.jpg';
 
 /**
  * PREVIEW ONLY — Unsplash stand-in photographs (src/assets/STAND-INS.md).
@@ -69,7 +69,7 @@ export interface PageImage {
 
 const pageImages: Record<PageImageKey, PageImage> = {
   products: { image: completeSystem, focus: '50' },
-  industries: { image: mining, focus: '60' },
+  industries: { image: steelMetals, focus: '50' },
   sourcing: { image: heroControlRoom, focus: '40' },
   brands: { image: heroControls, focus: '45' },
   about: { image: heroPlant, focus: '35' },

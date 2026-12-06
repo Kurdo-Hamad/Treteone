@@ -108,8 +108,9 @@ typography.
 | `home.brands.note` | changed | '以下是询价最多的制造商。如果没有您需要的品牌，请直接询问：这份名单反映的是需求，而不是我们采购能力的上限。' |
 | `home.brands.all` | new | '全部品牌' |
 | `industries.hero.title` | new | '行业' |
-| `industries.hero.lead` | new | '九个行业，各有各的工况。' |
-| `industries.statement` | new | '同一个部件，在矿浆中、在酸性工况下、在多尘的窑线上，表现各不相同。所以我们不只问部件号，还会询问决定选型的工况数据。' |
+| `meta.industries.description` | changed | '为石油天然气、炼化、电力、水泥、制造、钢铁、给排水及公共设施提供工业供应与采购。'（矿业 removed, Dec 2026） |
+| `industries.hero.lead` | new | '八个行业，各有各的工况。'（was 九, mining removed Dec 2026） |
+| `industries.statement` | new | '同一个部件，在浆料中、在酸性工况下、在多尘的窑线上，表现各不相同。所以我们不只问部件号，还会询问决定选型的工况数据。'（矿浆 → 浆料, Dec 2026: generic slurry, not ore slurry, once mining was removed） |
 | `industries.sectors.heading` | new | '分行业说明' |
 | `industries.fact.asked` | new | '常见询价' |
 | `industries.fact.data` | new | '我们需要的数据' |
@@ -324,9 +325,9 @@ is explicitly "first mobile load", so mobile is the gate.
 
 ## ⚠ The photography is temporary stand-ins, not content
 
-**All 33 images are Unsplash photographs standing in for the real thing.** They
+**All 32 images are Unsplash photographs standing in for the real thing.** They
 are committed under `src/assets/` and go through the normal pipeline at q40, so
-the design can be reviewed with real imagery — but **§10 is unchanged: all 33
+the design can be reviewed with real imagery — but **§10 is unchanged: all 32
 still need replacing before launch.** Full manifest, with photo IDs and
 photographers, in [`src/assets/STAND-INS.md`](./src/assets/STAND-INS.md).
 
@@ -341,7 +342,7 @@ Why they are not content:
   racking and pallets and nobody in it. Still not our warehouse.
 - Unsplash now blocks its search API without a key, so the only IDs obtainable
   were **the fourteen already in `reference/index.html`** — the approved
-  prototype's own choices. Fourteen photographs across thirty-three slots means
+  prototype's own choices. Fourteen photographs across thirty-two slots means
   some repeat between sections; none repeats *within* a section.
 - One of the fourteen (`refinery`) is a sunset over a barge rather than a
   refinery, so it is unused.
@@ -610,7 +611,7 @@ number as a promise. Flipping it to fact is one field —
 `confirmed: true` in `src/data/stats.ts` — and it is a decision about the
 business, not about the site.
 
-The other three are real: **12** and **9** are counted from
+The other three are real: **12** and **8** (9 until mining was removed, Dec 2026) are counted from
 `src/data/categories.ts` and `src/data/industries.ts` rather than typed in, so
 the band cannot claim more than the site actually lists.
 
@@ -765,7 +766,7 @@ simply absent.
 |---|---|
 | Registered Chinese company name | `PENDING` in `src/data/company.ts`. Renders as a dashed "TO BE SUPPLIED" chip in the footer and in the `/about/` company details, and softens the last About point until supplied. |
 | Business licence number | Same. |
-| Real photography — office, staff, goods packed, equipment handled | **33 images pending — still all 33.** The slots are currently filled with Unsplash stand-ins (see the top of this README and `src/assets/STAND-INS.md`); none of them is a photograph of Treteone, so none of them counts. 5 hero frames (`assets/hero/hero-0N.jpg`, ≥2400px wide) · 12 product cards (`assets/products/<slug>.jpg`, ≥1200px) · 5 scope stages (`assets/scope/<slug>.jpg`, ≥1600px, **portrait** — the media column is sticky and full height) · 9 industry panels (`assets/industries/<slug>.jpg`, ≥1600px) · 1 sourcing plate (`assets/sourcing/plate.jpg`, ≥1600px) · 1 About portrait (`assets/about/portrait.jpg`, ≥1500px, **portrait**) — this is the office/staff photograph §10 asks for. All under `src/`. Every one is a generated plate reading "PHOTOGRAPH PENDING" plus the subject the real photograph should show; the subject lines live in `scripts/make-placeholders.mjs`. Drop the real file in at the same path — nothing else changes. |
+| Real photography — office, staff, goods packed, equipment handled | **32 images pending — still all 32.** The slots are currently filled with Unsplash stand-ins (see the top of this README and `src/assets/STAND-INS.md`); none of them is a photograph of Treteone, so none of them counts. 5 hero frames (`assets/hero/hero-0N.jpg`, ≥2400px wide) · 12 product cards (`assets/products/<slug>.jpg`, ≥1200px) · 5 scope stages (`assets/scope/<slug>.jpg`, ≥1600px, **portrait** — the media column is sticky and full height) · 8 industry panels (`assets/industries/<slug>.jpg`, ≥1600px) · 1 sourcing plate (`assets/sourcing/plate.jpg`, ≥1600px) · 1 About portrait (`assets/about/portrait.jpg`, ≥1500px, **portrait**) — this is the office/staff photograph §10 asks for. All under `src/`. Every one is a generated plate reading "PHOTOGRAPH PENDING" plus the subject the real photograph should show; the subject lines live in `scripts/make-placeholders.mjs`. Drop the real file in at the same path — nothing else changes. |
 | Brand logo files, and which brands may be shown as logos at all | `public/logos/` is empty, so all 32 tiles render as the dashed name fallback — the expected state. Drop `<slug>.svg` in (slug from `brandSlug()` in `src/data/brands.ts`) and that tile becomes a logo. The build rejects an SVG that is really a raster (§8). **The open question is still which manufacturers may be shown as a logo at all.** |
 | Real reply-time commitment | Not shown anywhere: the StatBand is removed (§7). `src/data/stats.ts` holds the unconfirmed figure with `confirmed: false`. No page may state a reply time until the business confirms one. |
 | Professionally written Chinese copy | `src/i18n/zh.ts` and the `zh` fields in `src/data/*.ts`. The prototype's strings plus a first translation of everything added in the redesign (hero, homepage, page headers, closing CTA). None reviewed. Needs a native speaker. |
