@@ -51,15 +51,16 @@ the subject each one should show is in `scripts/make-placeholders.mjs`,
 and Astro re-derives every AVIF and WebP rendition at build.
 
 After replacing any `hero/` file, re-measure the hero text contrast
-(CLAUDE.md §17, "Contrast decision"). Dec 2026 figures, with these photos
-and the existing scrim, using the brightest 5% of each text line box:
+(CLAUDE.md §17, "Contrast decision"). Figures of 6 Dec 2026, after slide n
+was set to `hero-0n.jpg`, with the existing scrim, using the brightest 5% of
+each text line box (worst line of each block):
 
-| slide | title 1440px | line 1440px | title 390px | line 390px |
-|---|---|---|---|---|
-| Spare parts & MRO | 6.73 | 7.26 | 6.37 | 11.08 |
-| Equipment & machinery | 8.37 | 11.75 | 8.06 | 12.90 |
-| Automation & instrumentation | 4.16 | 6.47 | 4.95 | 8.36 |
-| Hard-to-find & obsolete | 4.40 | 6.96 | 5.04 | 9.72 |
+| slide | photo | title 1440px | line 1440px | title 390px | line 390px |
+|---|---|---|---|---|---|
+| Spare parts & MRO | hero-01 | 6.72 | 7.18 | 5.85 | 10.91 |
+| Equipment & machinery | hero-02 | 4.08 | 6.13 | 5.57 | 9.99 |
+| Automation & instrumentation | hero-03 | 3.89 | 6.33 | 4.78 | 8.00 |
+| Hard-to-find & obsolete | hero-04 | 7.65 | 10.90 | 7.30 | 9.66 |
 
 All titles are at or above 3:1 and all lines at or above 4.5:1, so the
 scrim was not changed.

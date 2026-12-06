@@ -817,8 +817,9 @@ mining as a sector. The entry, its photograph (`industries/mining.jpg`) and
 every mention in both languages are gone, so there are 8 sectors: the
 at-a-glance figure reads 8 (it is `industries.length`), the /industries lead
 says "Eight sectors" / 八个行业, and the photography count is 32. The
-/industries page hero, which used the mining photograph, now uses the
-steel-mill stand-in. The Chinese statement's 矿浆 (ore slurry) became 浆料
+/industries page hero, which used the mining photograph, now uses
+`hero/hero-05.jpg` (it briefly used the steel-mill photograph, which is also
+the Steel & metals row). The Chinese statement's 矿浆 (ore slurry) became 浆料
 (slurry), matching the English. Do not add mining back without the client.
 
 ### Header and footer
@@ -870,6 +871,14 @@ steel-mill stand-in. The Chinese statement's 矿浆 (ore slurry) became 浆料
   plus 90° .6 → .3). Result: titles ≥ 4.96:1 and lines ≥ 7.8:1 at 1440px and
   390px on all four slides. Re-measure when real photographs arrive (hide the
   copy, screenshot each text line box, take the 95th-percentile luminance).
+- **Photo placement (6 Dec 2026, client request).** Slide n shows
+  `hero-0n.jpg` (spares 01, equipment 02, automation 03, obsolete 04). The
+  positioning split uses `industrial-machinery.jpg` (pumps.jpg is already
+  the pump enquiry card) and the /industries banner uses `hero-05.jpg`.
+  **No photograph appears twice on one page**, in either language; check
+  the built HTML after any change to `standIns.ts`. Re-measured after the
+  swap: titles ≥ 3.89:1 (large text, needs 3:1) and lines ≥ 6.13:1, so the
+  scrim is unchanged. Figures in `src/assets/STAND-INS.md`.
 
 ### Motion (kept; §7 reworded)
 One entrance for the site (18px rise, ease-out-expo, 70ms stagger) from
