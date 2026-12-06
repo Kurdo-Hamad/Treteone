@@ -84,7 +84,7 @@ The homepage is a gateway; detail lives on its own routes.
 |---|---|
 | `/` | Rolling hero · intro ("We find the part. Then we supply it.") · "Three ways an enquiry arrives" · "Treteone at a glance" · positioning split · capability grid · hard-to-find navy band · brand marquee · "About our work" |
 | `/products` | Page head · 12 categories as index rows · navy five-step scope band (component → complete system) |
-| `/industries` | Page head · 9 sectors as index rows, spec line naming the duty data |
+| `/industries` | Page head · 8 sectors as index rows, spec line naming the duty data (Mining removed, client request, Dec 2026) |
 | `/sourcing` | Page head · four definition blocks · navy "what to send" band · five-step process |
 | `/brands` | Page head · filterable brand directory (chips + search), a typeset index of names (§16) |
 | `/about` | Page head (lead: "Guangzhou Treteone Trading Co., Ltd. is a registered trading company in Guangzhou, Guangdong Province, China.") · six definition blocks. The registered-details band was removed (Nov 2026): it repeated the footer |
@@ -318,20 +318,23 @@ margins, no gap above.
   automation & instrumentation · hard-to-find & obsolete.
 - Each slide is an `ImagePlaceholder` with `variant="hero"` carrying its real
   subject. **For preview, `src/data/standIns.ts` fills the homepage slots with the
-  Unsplash stand-ins in `src/assets/`** (self-hosted, `alt=""`). Before launch,
+  licensed stock photographs in `src/assets/`** (client selection, Dec 2026;
+  self-hosted, `alt=""`). Before launch,
   replace the files with Treteone's own photographs or set `SHOW_STAND_INS = false`
   (§12). "Treteone office" deliberately keeps its placeholder.
-- A left-to-right navy scrim (`rgb(var(--scrim-rgb) / a)`) keeps the overlay
-  legible. Do not tint the whole photograph blue. Lightened Nov 2026 at the
-  client's request: the copy side starts at .8 (was .94) and the photograph shows
-  more clearly.
+- A navy scrim (`rgb(var(--scrim-rgb) / a)`) keeps the overlay legible. Do not
+  tint the whole photograph blue. Lightened Nov 2026 at the client's request: the
+  copy side starts at .8 (was .94). **Lightened again Dec 2026 (client request):**
+  the shade now sits only behind the copy, bottom-left, and the top and right of
+  each photograph are nearly unshaded. Values are tokens (§17, "Scrim").
 - Overlay bottom-left, aligned to the page gutter: rotating title, one line,
   then a "Send a part number" button and one text link whose target changes per
   slide. No eyebrow label (removed Nov 2026, §16). The panels share one grid
   cell, so the stage grows with its copy at large text sizes.
 - Bar below the image, inside the same container: pause/play button plus four
   progress segments with labels. Each segment is 3px heavy and exactly as long as
-  its label; 5s per slide (both changed at the client's request, November 2026).
+  its label (client request, November 2026). 3s per slide (was 5s, then 4s;
+  client request, Dec 2026); the segment fills in the same 3s, both from `--hero-dwell`.
 - **Below 700px: four short segments side by side**, labels visually hidden
   (was one segment; changed Nov 2026 so a phone visitor can see and reach all
   four slides).
@@ -377,17 +380,20 @@ repeated. From the mockup, in order:
 1. **Rolling hero** — §6
 2. **Intro** — display h1, lead, two buttons, two-column on desktop
 3. **"Three ways an enquiry arrives"** — three image cards. Illustrative; the line
-   saying they name no client stays.
-4. **"Treteone at a glance"** — four figures on the pale band: 12 · 9 · Guangzhou ·
-   No account. 12 and 9 count up once when scrolled into view; the real number is
+   saying they name no client stays; it reads "Examples of common enquiries,
+   not specific clients." / 常见询价示例，并非具体客户。 (client request, Dec 2026).
+4. **"Treteone at a glance"** — four figures on the pale band: 12 · 8 · Guangzhou ·
+   No account. 12 and 8 count up once when scrolled into view; the real number is
    in the HTML. Both are counted from `categories.ts` and `industries.ts`.
 5. **Positioning split** — image with a cyan offset block behind it, copy alongside
    ("We hold no stock. That is the point.")
 6. **Capability grid** — eight items, small placeholder, noun-plus-clause heading,
    three lines.
 7. **Hard-to-find** — navy band, copy left, numbered "what to send" list right
-8. **Brand marquee** — two rows in opposite directions, pause on hover/focus, edge
-   fades; the moving rows are `aria-hidden` with a plain list for assistive tech
+8. **Brand marquee** — two rows in opposite directions, edge fades; the moving
+   rows are `aria-hidden` with a plain list for assistive tech. They keep moving
+   on hover and focus; only the pause/play button stops them (client request,
+   Dec 2026)
 9. **"About our work"** — two cards on the pale band
 
 Nothing animates into existence that was not already readable. Reveals apply only
@@ -542,7 +548,8 @@ Do not invent any of this. Placeholder, and list it in the README.
   Guangzhou Treteone Trading Co., Ltd., is supplied and shown in the footer.)
 - Business licence number. **Not shown anywhere until supplied — no placeholder**
   in the footer; the "To be supplied" marker was removed at the client's request.
-- **33 real photographs.** Everything in `src/assets/` is an Unsplash stand-in — see
+- **32 real photographs.** Everything in `src/assets/` is a licensed stock photograph
+  chosen by the client (Dec 2026; it replaced the Unsplash stand-ins) — see
   `src/assets/STAND-INS.md`. None of them is a photograph of Treteone.
 - Brand logo files, and confirmation of which brands may be shown as logos at all
 - Real reply-time commitment. The stat renders as an unconfirmed placeholder until
@@ -656,7 +663,8 @@ hero** and add a quote button to it. What changed — do not put these back:
   a typeset index (name + discipline on a hairline); the homepage marquee is a
   running line of names in the display face. Logo files still replace names.
 - "Logo artwork is pending" (brands lead) and the legalistic cards note
-  (now "Typical enquiries, described in general terms. No client is named.").
+  (then "Typical enquiries, described in general terms. No client is named.";
+  reworded Dec 2026, see §17 Copy).
 - The "IMAGE: Treteone office" placeholder card: until a real office photo
   exists, that frame shows the registered name and address in both scripts.
 
@@ -781,7 +789,7 @@ hadrian.co). No cards, no chips, no eyebrow labels, no shadows, no pills.
 `PageHero` (full-bleed photo band, or `plain` inside a navy section) ·
 `Statement` (one large sentence from column 4) · `SectionHead` (h2 with a
 note, lead or aside) · `PhotoTile` (photo, title, line; `tile` / `card` /
-`feature`; stretched link) · `EditorialRow` (photo, name, two facts) ·
+`feature`; stretched link) · `EditorialRow` (photo in 5 of 12 columns, name and two facts alongside) ·
 `PhotoScopeBand` (navy band over a photograph, five steps) · `NavyListBand`
 (copy and button left, large-type list on hairlines right) · `StepColumns` ·
 `TypeWall` (the /brands directory) · `RowList` · `DetailsBand` ·
@@ -796,9 +804,9 @@ Removed: `PageHead`, `EnquiryCards`, `HardToFind`, `ScopeSteps`, `IndexRows`,
 ### Pages
 | Route | Holds |
 |---|---|
-| `/` | Rolling hero · intro ("We find the part. / Then we supply it.") · three enquiry cards (pale) · at a glance (four figures on navy rules; 12 and 9 count up) · positioning split (photo left, navy right) · capabilities (eight ruled items, each linking to `/products/#slug`) · hard-to-find navy band with "What to send" · brand marquee · "About our work" (pale; the second card's frame shows the registered record) |
+| `/` | Rolling hero · intro ("We find the part. / Then we supply it.") · three enquiry cards (pale) · at a glance (four figures on navy rules; 12 and 8 count up) · positioning split (photo left, navy right) · capabilities (eight ruled items, each linking to `/products/#slug`) · hard-to-find navy band with "What to send" · brand marquee · "About our work" (pale; the second card's frame shows the registered record) |
 | `/products` | Page hero · statement · 12 category tiles (each to `/quote/?category=`) · photo scope band · closing CTA |
-| `/industries` | Page hero · statement · 9 editorial rows (facts split from the spec line at "—") · closing CTA |
+| `/industries` | Page hero · statement · 8 editorial rows (photo in columns 1–5, about 40% of the row; name, then the two facts split from the spec line at "—", in 6–12; photo full width above the text below 860px) · closing CTA |
 | `/sourcing` | Page hero (h1 "Hard-to-find parts"; the nav keeps "Sourcing") · statement · "What we check" · "Send whatever you have." navy list band · "After you send it", five step columns |
 | `/brands` | Page hero (h1 "Brands we source", §9) · statement · type wall: filter tabs, search, three discipline groups · "Not on the list?" CTA |
 | `/about` | Page hero · statement (the registered sentence) · "How we work", five rows · company details band (navy) · closing CTA |
@@ -806,6 +814,16 @@ Removed: `PageHead`, `EnquiryCards`, `HardToFind`, `ScopeSteps`, `IndexRows`,
 | 404 | Navy band: plain page hero, one line, the quote button and a link home |
 
 This supersedes the "Holds" column of §3 and the §7 block list.
+
+**Mining removed (client request, Dec 2026).** Treteone no longer lists
+mining as a sector. The entry, its photograph (`industries/mining.jpg`) and
+every mention in both languages are gone, so there are 8 sectors: the
+at-a-glance figure reads 8 (it is `industries.length`), the /industries lead
+says "Eight sectors" / 八个行业, and the photography count is 32. The
+/industries page hero, which used the mining photograph, now uses
+`hero/hero-05.jpg` (it briefly used the steel-mill photograph, which is also
+the Steel & metals row). The Chinese statement's 矿浆 (ore slurry) became 浆料
+(slurry), matching the English. Do not add mining back without the client.
 
 ### Header and footer
 - Navy, sticky, 76px. Wordmark; nav in General Sans 400 15px (the current
@@ -816,6 +834,18 @@ This supersedes the "Holds" column of §3 and the §7 block list.
   visitors). The reference shows Menu only. The drawer opens with a full
   "Request a quote" button, then the nav and the language link. Below
   18.75rem the Quote button gives way, leaving the wordmark and Menu.
+- **Logo (6 Dec 2026).** The client's mark replaces the text wordmark in
+  the header (36px tall) and footer (44px). `public/treteone-logo.svg` is the
+  file as supplied (one vector path, navy `#0B1B63`, invisible on navy);
+  `public/treteone-logo-white.svg` is the same path filled white with the
+  viewBox trimmed to the artwork, and is what both bands show. The img's
+  `alt` ("Treteone") is the home link's accessible name. The homepage
+  registered-record frame keeps its typeset name.
+- **Name beside the mark (client request, Dec 2026).** "Treteone" in General
+  Sans 600, white, cap-centred on the mark (header 23px, footer 26px). It is
+  `aria-hidden`, so the link is still announced once, as "Treteone". Mark,
+  name, Quote and Menu need about 341px, so below 21.5rem the header name
+  is hidden and the mark stands alone; the footer always shows it.
 - Footer: content unchanged from §16 (wordmark, registered name, tagline,
   quote link, email, phone/WhatsApp, both addresses, © and Back to top),
   restyled on the v3 grid. It keeps more than the reference shows.
@@ -823,13 +853,34 @@ This supersedes the "Holds" column of §3 and the §7 block list.
 ### Rolling hero (§6 behaviour unchanged)
 - Every `rolling-hero.ts` hook and class is kept (`data-hero*`, `.hero__seg`,
   `is-on`, `is-enter`, `is-run`, `is-halted`, `is-paused`, `is-live`), as are
-  the tablist, roving tabindex, arrow keys, the 5s dwell, halting on focus,
+  the tablist, roving tabindex, arrow keys, halting on focus,
   off-screen and in a hidden tab, and resting on slide one under reduced
   motion.
+- **Dwell 3s per slide** (was 5s, then 4s; client request, Dec 2026). `--hero-dwell`
+  in tokens.css drives both the timer and the progress fill, so they stay
+  in step; change it there only.
 - Height `--home-hero-h` clamp(560px, 56vw, 780px). Title `--fs-slide` at
   line-height .95; the line in the display face; a white button and a white
-  text link per slide. Scrim: 90° navy .8 → .42 → .06, plus the bottom 60% at
-  .72. Crossfade .9s; zoom 1.06 → 1 over 9s.
+  text link per slide. Crossfade .9s; zoom 1.06 → 1 over 9s.
+- **Scrim (lightened, client request, Dec 2026).** One system for the
+  homepage hero and the photo page bands (`PageHero`), all in tokens.css
+  under "Photo scrims"; components hold no scrim values. Two layers, navy
+  only: a **wash** from the left edge (.3 → .1 at 40% → 0 at 70%; this is the
+  soft navy join on the page bands), and a **copy pool**, navy at
+  `--scrim-pool` .66, masked (`mask-composite: intersect`) to a soft
+  rectangle behind the copy: full to 55% of the width and 60% of the height
+  from the foot, gone by 85% / 95%. Below 35rem the wash is .25 → .05 and
+  the pool covers the full width (.6 at the right edge), to 62% of the height
+  on the hero (gone by 88%) and 48% on the page bands (gone by 75%), where
+  the copy is shorter. Was: 90° .8 → .42 → .06 plus a full-width foot at .72
+  (bands .82 → .45 → .08 plus .7), phones .86 → .6 → 0 plus 90° .6 → .3.
+  Average shade over the photograph at 1440px fell from .55 to .40, on the
+  right 40% from .38 to .14, on the top 40% from .42 to .27; on a phone the
+  hero went from .69 to .53 and the page bands' top 40% from .44 to .20.
+  Behind the copy the pool stays close to the old strength: a uniformly
+  lighter scrim (tried at about 40% less) put titles down to 1.7:1. The pool
+  strength is set by hero-03 (slide 3 and /brands), the brightest photo
+  behind copy.
 - Bar: a 44px round pause button and four tabs, each a 2px track (.22) with
   a white fill above a 15px label (white when selected, .60 otherwise).
   Below 900px the labels are visually hidden but stay the tabs' accessible
@@ -838,9 +889,23 @@ This supersedes the "Holds" column of §3 and the §7 block list.
   measured against the brightest 5% of each stand-in photo behind the copy.
   At 390px the line fell to 3.9:1 (slide 1) and 4.2:1 (slide 2). So the line
   is full white, and phones get a deeper scrim (bottom .86 → .6 → 0 at 80%,
-  plus 90° .6 → .3). Result: titles ≥ 4.96:1 and lines ≥ 7.8:1 at 1440px and
+  plus 90° .6 → .3; replaced Dec 2026, see "Scrim" above). Result: titles ≥ 4.96:1 and lines ≥ 7.8:1 at 1440px and
   390px on all four slides. Re-measure when real photographs arrive (hide the
   copy, screenshot each text line box, take the 95th-percentile luminance).
+- **Photo placement (6 Dec 2026, client request).** Slide n shows
+  `hero-0n.jpg` (spares 01, equipment 02, automation 03, obsolete 04). The
+  positioning split uses `hero-05.jpg` (was `industrial-machinery.jpg`;
+  client request, 6 Dec 2026) and the /industries banner uses `hero-05.jpg`.
+  **No photograph appears twice on one page**, in either language; check
+  the built HTML after any change to `standIns.ts`. Re-measured after the
+  swap: titles ≥ 3.89:1 (large text, needs 3:1) and lines ≥ 6.13:1, so the
+  scrim is unchanged. Figures in `src/assets/STAND-INS.md`.
+- **Re-measured after the lighter scrim (6 Dec 2026)**, the same way, for all
+  four slides and all five page bands, English and Chinese, at 1440px and
+  390px: titles ≥ 3.28:1 (/brands, Chinese, 1440px), body lines ≥ 4.59:1
+  (slide 3, 390px), hero text links ≥ 6.05:1. Every figure, old and new, is
+  in `src/assets/STAND-INS.md`. Before/after screenshots:
+  `Claude outputs/hero-shading-2026-12-06/`.
 
 ### Motion (kept; §7 reworded)
 One entrance for the site (18px rise, ease-out-expo, 70ms stagger) from
@@ -848,11 +913,15 @@ One entrance for the site (18px rise, ease-out-expo, 70ms stagger) from
 on screen at load. `.ruled` hairlines draw in. Page-hero and split photos
 drift on scroll (CSS scroll-driven, `animation-timeline` in its own rule).
 Photo tiles scale to 1.05 on hover and keyboard focus. The marquee runs 60s in
-opposite directions and pauses on hover, on focus or with its button.
+opposite directions and stops only with its pause/play button: it keeps
+moving on hover and focus (client request, Dec 2026).
 Reduced motion stops all of it: the hero rests on slide one, the marquee
 wraps into a static list, and nothing reveals.
 
 ### Copy
+- The enquiry cards' note reads "Examples of common enquiries, not specific
+  clients." / 常见询价示例，并非具体客户。 (client request, Dec 2026; was
+  "Typical enquiries, described in general terms. No client is named.").
 - English copy follows the reference: dashes became commas or colons. The
   Chinese strings were mirrored. Every new or changed Chinese string is
   listed in the README for native review (§12).
@@ -862,8 +931,13 @@ wraps into a static list, and nothing reveals.
   makes the capabilities block a little taller than the reference.
 
 ### Deliberate differences from the reference
+- /industries rows: the sector photo is 5 of 12 columns (about 40% of the
+  row), not the reference's 3, still 3:2, with the name and both facts in
+  the remaining 7 (client request, Dec 2026). /products uses tiles, not
+  this row, so it is unchanged.
 - The phone header Quote button (above).
-- The full-white hero line and the deeper phone scrim (contrast, above).
+- The full-white hero line (contrast, above), and the scrim held to the
+  copy's corner rather than the reference's full-width shade (above).
 - /brands filter tabs are 44px targets; the reference's are smaller.
 - Short tile titles use `text-wrap: pretty` to avoid orphans; card and
   feature titles use `balance`.

@@ -12,7 +12,7 @@ import {
 /**
  * Masthead (design v3, CLAUDE.md §17). Navy, 76px, sticky:
  *
- *   TRETEONE.                Home Products … About 中文   [Request a quote]
+ *   [logo]                   Home Products … About 中文   [Request a quote]
  *
  * Below 900px the nav folds into a "Menu" button that opens the drawer. A
  * short "Quote" button stays in the bar on phones (§13: the phone is the
@@ -46,15 +46,15 @@ const nav = primaryNav.map((item) => {
 <header class="masthead" data-header>
   <div class="wrap bar">
     {/*
-      ===== LOGO SLOT =====
-      To use the real logo, replace the <span class="mark"> below with
-        <img src="/treteone-logo.svg" alt="" />   or an inline <svg>.
-      The img/svg takes the slot's height (24px), so the bar does not move.
-      Keep alt="" — the link's aria-label already names the company. The SVG
-      must contain real vector paths (CLAUDE.md §10).
+      The Treteone logo (public/treteone-logo-white.svg): the client's mark,
+      recoloured white for the navy bar and framed tight to the artwork,
+      with the name set beside it (client request, Dec 2026). The img's alt
+      makes "Treteone" the link's accessible name; the visible name is
+      aria-hidden so a screen reader hears it once.
     */}
-    <a class="brand" href={localisePath(homeHref, lang)} aria-label={t('nav.home')}>
-      <span class="mark" aria-hidden="true">{company.tradingName}<i>.</i></span>
+    <a class="brand" href={localisePath(homeHref, lang)}>
+      <img src="/treteone-logo-white.svg" alt={company.tradingName} width="633" height="436" />
+      <span class="brand__name" aria-hidden="true">{company.tradingName}</span>
     </a>
 
     <nav class="nav" aria-label={t('nav.label')}>
@@ -146,32 +146,31 @@ const nav = primaryNav.map((item) => {
     min-height: var(--header-h);
   }
 
-  /* -- wordmark / logo slot --------------------------------------------------- */
+  /* -- logo --------------------------------------------------- */
   .brand {
     display: flex;
     align-items: center;
     flex: none;
-    height: 24px;
+    height: 36px;
     color: inherit;
     text-decoration: none;
   }
-  .brand :global(img),
-  .brand :global(svg) {
+  .brand img {
     display: block;
     height: 100%;
     width: auto;
   }
-  .mark {
+  .brand__name {
+    margin-left: 10px;
     font-family: var(--font-stack-display);
     font-weight: var(--weight-mark);
-    font-size: 1.125rem;
-    letter-spacing: var(--tracking-mark);
-    text-transform: uppercase;
+    font-size: var(--fs-tile);
+    line-height: 1;
+    letter-spacing: -.01em;
+    color: var(--color-white);
     white-space: nowrap;
-  }
-  .mark i {
-    font-style: normal;
-    color: var(--color-cyan);
+    /* Centre the capitals, not the line box, on the mark. */
+    text-box: trim-both cap alphabetic;
   }
 
   /* -- nav --------------------------------------------------------------------- */
@@ -301,6 +300,11 @@ const nav = primaryNav.map((item) => {
   @media (max-width: 22rem) {
     .bar { gap: 8px; }
     .quote, .menu { padding-inline: 10px; }
+  }
+  /* Mark, name, Quote and Menu need about 341px (English). Below that the
+     name gives way; the mark keeps the link and its accessible name. */
+  @media (max-width: 21.5rem) {
+    .brand__name { display: none; }
   }
   /* Very narrow (a 320px phone at a large text size): wordmark and Menu
      only; the drawer leads with the quote button. */

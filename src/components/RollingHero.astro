@@ -170,16 +170,24 @@ const t = useTranslations(lang);
     object-position: center 55%;
   }
 
-  /* Navy scrim (§6): a left-to-right shade plus a pool along the foot where
-     the copy sits. It is never a blue tint over the whole photograph. */
+  /* Navy scrim (§6, §17): a light wash from the left edge, and a pool
+     masked to the copy's corner. The top and right of the photograph stay
+     clear. It is never a blue tint over the whole photograph. Values and
+     the phone variant are tokens (tokens.css, "Photo scrims"). */
   .hero__scrim {
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background:
-      linear-gradient(0deg, rgb(var(--scrim-rgb) / .72) 0%, rgb(var(--scrim-rgb) / 0) 60%),
-      linear-gradient(90deg, rgb(var(--scrim-rgb) / .8) 0%, rgb(var(--scrim-rgb) / .42) 50%, rgb(var(--scrim-rgb) / .06) 100%);
+    background: var(--scrim-wash);
+  }
+  .hero__scrim::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(var(--scrim-rgb) / var(--scrim-pool));
+    mask-image: var(--scrim-pool-mask);
+    mask-composite: intersect;
   }
 
   .hero__overlay {
@@ -367,13 +375,6 @@ const t = useTranslations(lang);
   @media (max-width: 35rem) {
     .hero__bar-in {
       gap: 20px;
-    }
-    /* On a phone the copy runs the full width, across the clear right side
-       of the photograph, so the pool along the foot is deeper and taller. */
-    .hero__scrim {
-      background:
-        linear-gradient(0deg, rgb(var(--scrim-rgb) / .86) 0%, rgb(var(--scrim-rgb) / .6) 45%, rgb(var(--scrim-rgb) / 0) 80%),
-        linear-gradient(90deg, rgb(var(--scrim-rgb) / .6) 0%, rgb(var(--scrim-rgb) / .3) 100%);
     }
   }
 </style>

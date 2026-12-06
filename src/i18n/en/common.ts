@@ -25,7 +25,6 @@ export const common = {
   /** Visible label of the Menu button below 900px (design v3). */
   'nav.menu': 'Menu',
   'nav.skip': 'Skip to main content',
-  'nav.home': 'Treteone — home',
   'nav.homeShort': 'Home',
 
   'lang.switchTo': (label: string) => `Switch to ${label}`,

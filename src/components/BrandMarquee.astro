@@ -19,9 +19,10 @@ import { getLangFromUrl, localisePath, useTranslations } from '~/i18n/ui';
  * Two rows of large type move in opposite directions. The first half of the
  * list goes in one row and the second half in the other, so automation sits
  * above mechanical. Each row holds its names twice, so the loop has no seam.
- * The rows stop on hover or keyboard focus, and the visible pause/play
- * button stops them for touch and keyboard users too (WCAG 2.2.2). The
- * moving rows are aria-hidden; assistive tech gets the plain sorted list.
+ * The rows keep moving under the pointer and on keyboard focus (client
+ * request, Dec 2026); only the visible pause/play button stops them, for
+ * every visitor (WCAG 2.2.2). The moving rows are aria-hidden; assistive
+ * tech gets the plain sorted list.
  * Under reduced motion the rows stop, the duplicates go and the names wrap.
  */
 
@@ -113,7 +114,6 @@ const sorted = [...names].sort((a, b) => a.localeCompare(b, 'en'));
   .mq-track--rev {
     animation-direction: reverse;
   }
-  .mq-sec:is(:hover, :focus-within) .mq-track,
   .mq-sec.is-paused .mq-track {
     animation-play-state: paused;
   }

@@ -9,11 +9,11 @@
 export const industries = {
   'meta.industries.title': 'Industries — Treteone',
   'meta.industries.description':
-    'Industrial supply and sourcing for oil and gas, refining, power, cement, manufacturing, steel, mining, water and facilities.',
+    'Industrial supply and sourcing for oil and gas, refining, power, cement, manufacturing, steel, water and facilities.',
 
   // ---- design v3 (reference/design-v3/industries.html) --------------------
   'industries.hero.title': 'Industries',
-  'industries.hero.lead': 'Nine sectors, each with its own operating conditions.',
+  'industries.hero.lead': 'Eight sectors, each with its own operating conditions.',
   'industries.statement':
     'The same part behaves differently in slurry, in sour service and on a dusty kiln line. So we ask for the operating data that decides the answer, not only the part number.',
   'industries.sectors.heading': 'Sector by sector',

@@ -7,15 +7,15 @@ import imgPowerGeneration from '~/assets/industries/power-generation.jpg';
 import imgCement from '~/assets/industries/cement.jpg';
 import imgManufacturing from '~/assets/industries/manufacturing.jpg';
 import imgSteelMetals from '~/assets/industries/steel-metals.jpg';
-import imgMining from '~/assets/industries/mining.jpg';
 import imgWaterWastewater from '~/assets/industries/water-wastewater.jpg';
 import imgFacilitiesInstitutions from '~/assets/industries/facilities-institutions.jpg';
 
 /**
- * The 9 industries (CLAUDE.md §3).
+ * The 8 industries (CLAUDE.md §3). Mining was removed at the client's
+ * request (Dec 2026).
  *
  * Drives the homepage industries preview, the /industries index and every
- * "9 industries" count. That figure is `industries.length`, not a literal typed
+ * industries count. That figure is `industries.length`, not a literal typed
  * into a component, so adding or dropping an industry moves it on its own.
  *
  * ⚠ §10 — the photography has not been supplied. Every `image` is a
@@ -31,7 +31,7 @@ export interface Industry {
    * The mono spec line on the /industries index rows, from the approved
    * mockup, verbatim: what the sector asks for, then — after the dash — the
    * duty data that decides the answer (area classification and sour service
-   * for oil and gas, abrasion and solids content for mining…). That
+   * for oil and gas, dust ingress and duty cycle for cement…). That
    * vocabulary is the point of the page; do not paraphrase it.
    */
   readonly spec: Localised;
@@ -116,19 +116,6 @@ export const industries: readonly Industry[] = [
       zh: '液压 · 重载轴承 · 电机 · 冷却 — 环境温度、冲击载荷',
     },
     image: imgSteelMetals,
-  },
-  {
-    slug: 'mining',
-    name: { en: 'Mining', zh: '矿业' },
-    blurb: {
-      en: 'Slurry pumps · crusher spares · couplings · lubrication',
-      zh: '渣浆泵 · 破碎机备件 · 联轴器 · 润滑',
-    },
-    spec: {
-      en: 'Slurry pumps · crusher spares · couplings — abrasion, solids content, wear life',
-      zh: '渣浆泵 · 破碎机备件 · 联轴器 — 磨蚀性、固含量、磨损寿命',
-    },
-    image: imgMining,
   },
   {
     slug: 'water-wastewater',

@@ -1,20 +1,20 @@
 import type { ImageMetadata } from 'astro';
 import type { UIKey } from '~/i18n/ui';
 
-import heroValves from '~/assets/hero/hero-01.jpg';
-import heroControlRoom from '~/assets/hero/hero-02.jpg';
-import heroControls from '~/assets/hero/hero-03.jpg';
-import heroPlant from '~/assets/hero/hero-04.jpg';
-import heroMachine from '~/assets/hero/hero-05.jpg';
+import hero01 from '~/assets/hero/hero-01.jpg';
+import hero02 from '~/assets/hero/hero-02.jpg';
+import hero03 from '~/assets/hero/hero-03.jpg';
+import hero04 from '~/assets/hero/hero-04.jpg';
+import hero05 from '~/assets/hero/hero-05.jpg';
 import automation from '~/assets/products/automation-control.jpg';
 import consumables from '~/assets/products/industrial-consumables.jpg';
 import pumps from '~/assets/products/pumps.jpg';
 import transport from '~/assets/sourcing/plate.jpg';
 import completeSystem from '~/assets/scope/complete-system.jpg';
-import mining from '~/assets/industries/mining.jpg';
 
 /**
- * PREVIEW ONLY — Unsplash stand-in photographs (src/assets/STAND-INS.md).
+ * Licensed stock photographs chosen by the client, Dec 2026
+ * (src/assets/STAND-INS.md). They replaced the Unsplash stand-ins.
  *
  * They let the design be reviewed with real imagery. None of them shows
  * Treteone, so before launch either replace the files with Treteone's own
@@ -23,7 +23,7 @@ import mining from '~/assets/industries/mining.jpg';
  * placeholder (CLAUDE.md §12).
  *
  * The images are files in this repo, processed by astro:assets and served
- * from the site's own domain. Nothing is fetched from unsplash.com at run
+ * from the site's own domain. Nothing is fetched from another host at run
  * time; that host is not guaranteed to load in mainland China (§10).
  *
  * Keyed by the slot's subject key, so each photograph is chosen for the slot
@@ -37,19 +37,19 @@ import mining from '~/assets/industries/mining.jpg';
 export const SHOW_STAND_INS = true;
 
 const standIns: Partial<Record<UIKey, ImageMetadata>> = {
-  // hero
-  'home.hero.spares.subject': heroValves,
-  'home.hero.equipment.subject': heroPlant,
-  'home.hero.automation.subject': heroControls,
-  'home.hero.obsolete.subject': heroControlRoom,
+  // hero: slide n shows hero-0n (client request, Dec 2026)
+  'home.hero.spares.subject': hero01,
+  'home.hero.equipment.subject': hero02,
+  'home.hero.automation.subject': hero03,
+  'home.hero.obsolete.subject': hero04,
   // "Three ways an enquiry arrives"
   'home.enquiries.module.subject': automation,
   'home.enquiries.pump.subject': pumps,
   'home.enquiries.boq.subject': consumables,
-  // positioning split (design v3: the pump). Not the warehouse photograph:
-  // racks of stock beside "We hold no stock. That is the point." contradict
-  // the copy.
-  'home.position.subject': pumps,
+  // positioning split: hero-05 (client request, 6 Dec 2026). Slides use
+  // hero-01..04 and pumps.jpg is the pump enquiry card: no photograph
+  // appears twice on one page.
+  'home.position.subject': hero05,
   // "About our work"
   'home.work.quote.subject': transport,
 };
@@ -69,11 +69,13 @@ export interface PageImage {
 
 const pageImages: Record<PageImageKey, PageImage> = {
   products: { image: completeSystem, focus: '50' },
-  industries: { image: mining, focus: '60' },
-  sourcing: { image: heroControlRoom, focus: '40' },
-  brands: { image: heroControls, focus: '45' },
-  about: { image: heroPlant, focus: '35' },
-  scope: { image: heroMachine, focus: '50' },
+  // Not steel-metals.jpg or power-generation.jpg: both are rows on
+  // /industries, and no photograph appears twice on one page (Dec 2026).
+  industries: { image: hero05, focus: '50' },
+  sourcing: { image: hero02, focus: '40' },
+  brands: { image: hero03, focus: '45' },
+  about: { image: hero04, focus: '35' },
+  scope: { image: hero05, focus: '50' },
 };
 
 /** The stand-in photograph for a full-bleed band, or undefined for plain navy. */

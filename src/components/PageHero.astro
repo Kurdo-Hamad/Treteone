@@ -7,9 +7,9 @@ import type { PageImage } from '~/data/standIns';
  * PageHead.
  *
  *   photo (default)  a full-bleed photograph flush under the masthead, with
- *                    two navy scrims (left-to-right .82 → .45 → .08, and the
- *                    bottom 60% .7 → 0). h1 and lead sit bottom-left inside
- *                    the container.
+ *                    the photo scrims from tokens.css (a light wash from the
+ *                    left, a pool behind the copy, the right side clear).
+ *                    h1 and lead sit bottom-left inside the container.
  *   plain            the same h1 and lead with no band of their own — for
  *                    /quote and the not-found page, which place it inside
  *                    their own navy section.
@@ -108,28 +108,24 @@ const { title, lead, image, plain = false } = Astro.props;
     to { transform: none; opacity: 1; }
   }
 
-  /* Two scrims: navy from the copy side, and navy rising from the foot,
-     where the h1 sits. */
+  /* The homepage hero's scrim (tokens.css, "Photo scrims"): a light wash
+     from the left edge, the soft navy join, and a pool masked to the
+     corner where the h1 and lead sit. The top and right stay clear. */
   .phero__media::before,
   .phero__media::after {
     content: '';
     position: absolute;
+    inset: 0;
     z-index: 1;
     pointer-events: none;
   }
   .phero__media::before {
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      rgb(var(--navy-rgb) / .82) 0%,
-      rgb(var(--navy-rgb) / .45) 48%,
-      rgb(var(--navy-rgb) / .08) 100%
-    );
+    background: var(--scrim-wash);
   }
   .phero__media::after {
-    inset: auto 0 0 0;
-    height: 60%;
-    background: linear-gradient(0deg, rgb(var(--navy-rgb) / .7), rgb(var(--navy-rgb) / 0));
+    background: rgb(var(--scrim-rgb) / var(--scrim-pool));
+    mask-image: var(--scrim-band-mask);
+    mask-composite: intersect;
   }
 
   /* As the band scrolls away the photograph drifts a little slower than the

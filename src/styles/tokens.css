@@ -143,6 +143,38 @@
   --home-hero-h: clamp(560px, 56vw, 780px);
   --hero-pad-b: clamp(48px, 6vw, 88px);
 
+  /* Photo scrims: the homepage hero and the photo page bands (§6, §17;
+     lightened Dec 2026, client request). Navy only, and never a tint over
+     the whole photograph. Two layers:
+     - the wash: from the left edge (the soft navy join), gone by 70%;
+     - the copy pool: navy at --scrim-pool, masked to a soft rectangle
+       behind the copy (bottom-left). The top and right of the photograph
+       stay clear. Its strength is set by the brightest stand-in behind any
+       copy (hero-03: slide 3 and /brands); figures in
+       src/assets/STAND-INS.md. Re-measure before changing it.
+     Phones swap in the -phone values below 35rem, where the copy runs the
+     full width: the hero's copy fills most of the height, a page band's
+     only the bottom half, so the band's pool is shorter. Desktop bands use
+     the hero's mask. */
+  --scrim-pool: .66;
+  --scrim-wash: linear-gradient(90deg,
+    rgb(var(--scrim-rgb) / .3) 0%,
+    rgb(var(--scrim-rgb) / .1) 40%,
+    rgb(var(--scrim-rgb) / 0) 70%);
+  --scrim-pool-mask:
+    linear-gradient(90deg, black 0%, black 55%, transparent 85%),
+    linear-gradient(0deg, black 0%, black 60%, transparent 95%);
+  --scrim-wash-phone: linear-gradient(90deg,
+    rgb(var(--scrim-rgb) / .25) 0%,
+    rgb(var(--scrim-rgb) / .05) 100%);
+  --scrim-pool-mask-phone:
+    linear-gradient(90deg, black 0%, black 60%, rgb(0 0 0 / .6) 100%),
+    linear-gradient(0deg, black 0%, black 62%, transparent 88%);
+  --scrim-band-mask-phone:
+    linear-gradient(90deg, black 0%, black 60%, rgb(0 0 0 / .6) 100%),
+    linear-gradient(0deg, black 0%, black 48%, transparent 75%);
+  --scrim-band-mask: var(--scrim-pool-mask);
+
   /* Type scale — General Sans 400 for every display role (v3: bold display
      type is gone; 500 is for buttons and UI, 600 only for the wordmark).
      In rem so browser text size scales it. Nothing under 13px. */
@@ -195,7 +227,7 @@
   --ease-photo: cubic-bezier(.2, .7, .2, 1);
 
   /* Hero cadence: one source for the progress line and the timer. */
-  --hero-dwell: 5s;
+  --hero-dwell: 3s;
   --hero-fade: .9s;
   --hero-zoom-dur: 9s;
   --marquee-dur: 60s;
@@ -217,6 +249,15 @@
      hairline rule is 1.25:1, so controls take this (4.8:1 on white). */
   --border-control: var(--text-secondary);
   --focus: var(--focus-light);
+}
+
+/* Phone scrims (see the photo scrims above). */
+@media (max-width: 35rem) {
+  :root {
+    --scrim-wash: var(--scrim-wash-phone);
+    --scrim-pool-mask: var(--scrim-pool-mask-phone);
+    --scrim-band-mask: var(--scrim-band-mask-phone);
+  }
 }
 
 /* A navy section sets its roles once; every child inherits. */

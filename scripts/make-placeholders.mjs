@@ -18,7 +18,7 @@
  *   src/assets/hero/hero-0N.jpg          5 hero frames,     2400x1500
  *   src/assets/products/<slug>.jpg      12 product cards,   1200x900
  *   src/assets/scope/<slug>.jpg          5 scope stages,    1600x2000
- *   src/assets/industries/<slug>.jpg     9 industry panels, 1600x1000
+ *   src/assets/industries/<slug>.jpg     8 industry panels, 1600x1000
  *   src/assets/sourcing/plate.jpg        1 sourcing plate,   1600x1000
  *   src/assets/about/portrait.jpg        1 about portrait,   1500x2000
  *
@@ -87,7 +87,6 @@ const industryPanels = {
   cement: 'CEMENT KILN AND SILOS',
   manufacturing: 'ASSEMBLY LINE IN OPERATION',
   'steel-metals': 'CASTING FLOOR',
-  mining: 'CRUSHER AND CONVEYOR',
   'water-wastewater': 'TREATMENT BASINS',
   'facilities-institutions': 'PLANT ROOM AND SWITCHBOARD',
 };

@@ -7,9 +7,9 @@ import { getLangFromUrl, languages, localisePath, useTranslations } from '~/i18n
 /**
  * Navy footer — one compact band (client request, Nov 2026). No navigation;
  * the masthead carries that. Design v3 (CLAUDE.md §17): content unchanged,
- * wordmark in General Sans 600, labels at 60% white.
+ * the white Treteone logo, labels at 60% white.
  *
- *   wordmark            EMAIL            PHONE · WHATSAPP      OFFICE
+ *   logo                EMAIL            PHONE · WHATSAPP      OFFICE
  *   registered name     sales@…          +86 …  WhatsApp       address (EN)
  *   tagline                                                     address (中文)
  *   Request a quote →
@@ -36,8 +36,9 @@ const hanziLang = lang === 'zh' ? undefined : languages.zh.htmlLang;
   <div class="wrap">
     <div class="fmain">
       <div class="fbrand">
-        <a class="mark" href={localisePath(homeHref, lang)} aria-label={t('nav.home')}>
-          <span aria-hidden="true">{company.tradingName}<i>.</i></span>
+        <a class="mark" href={localisePath(homeHref, lang)}>
+          <img src="/treteone-logo-white.svg" alt={company.tradingName} width="633" height="436" />
+          <span class="mark__name" aria-hidden="true">{company.tradingName}</span>
         </a>
         <p class="fco" lang={latinLang}>{company.registeredName}</p>
         <p class="ftag">{t('footer.tagline')}</p>
@@ -110,21 +111,28 @@ const hanziLang = lang === 'zh' ? undefined : languages.zh.htmlLang;
   .fbrand { flex: 1 1 210px; }
 
   .mark {
-    display: inline-block;
-    margin-bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 18px;
+    color: var(--color-white);
+    text-decoration: none;
+  }
+  .mark img {
+    display: block;
+    height: 44px;
+    width: auto;
+  }
+  /* The name beside the mark (client request, Dec 2026). aria-hidden: the
+     img's alt already names the link "Treteone". */
+  .mark__name {
+    margin-left: 12px;
     font-family: var(--font-stack-display);
     font-weight: var(--weight-mark);
-    font-size: 1.125rem;
-    letter-spacing: var(--tracking-mark);
-    line-height: 1.6;
-    text-transform: uppercase;
-    text-decoration: none;
+    font-size: var(--fs-step);
+    line-height: 1;
+    letter-spacing: -.01em;
     white-space: nowrap;
-    color: var(--on-dark-1);
-  }
-  .mark i {
-    font-style: normal;
-    color: var(--color-cyan);
+    text-box: trim-both cap alphabetic;
   }
   .fco { color: var(--on-dark-1); }
   .ftag {
