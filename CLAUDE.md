@@ -318,7 +318,8 @@ margins, no gap above.
   automation & instrumentation · hard-to-find & obsolete.
 - Each slide is an `ImagePlaceholder` with `variant="hero"` carrying its real
   subject. **For preview, `src/data/standIns.ts` fills the homepage slots with the
-  Unsplash stand-ins in `src/assets/`** (self-hosted, `alt=""`). Before launch,
+  licensed stock photographs in `src/assets/`** (client selection, Dec 2026;
+  self-hosted, `alt=""`). Before launch,
   replace the files with Treteone's own photographs or set `SHOW_STAND_INS = false`
   (§12). "Treteone office" deliberately keeps its placeholder.
 - A left-to-right navy scrim (`rgb(var(--scrim-rgb) / a)`) keeps the overlay
@@ -544,7 +545,8 @@ Do not invent any of this. Placeholder, and list it in the README.
   Guangzhou Treteone Trading Co., Ltd., is supplied and shown in the footer.)
 - Business licence number. **Not shown anywhere until supplied — no placeholder**
   in the footer; the "To be supplied" marker was removed at the client's request.
-- **32 real photographs.** Everything in `src/assets/` is an Unsplash stand-in — see
+- **32 real photographs.** Everything in `src/assets/` is a licensed stock photograph
+  chosen by the client (Dec 2026; it replaced the Unsplash stand-ins) — see
   `src/assets/STAND-INS.md`. None of them is a photograph of Treteone.
 - Brand logo files, and confirmation of which brands may be shown as logos at all
 - Real reply-time commitment. The stat renders as an unconfirmed placeholder until

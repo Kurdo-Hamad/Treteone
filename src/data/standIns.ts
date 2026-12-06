@@ -14,7 +14,8 @@ import completeSystem from '~/assets/scope/complete-system.jpg';
 import steelMetals from '~/assets/industries/steel-metals.jpg';
 
 /**
- * PREVIEW ONLY — Unsplash stand-in photographs (src/assets/STAND-INS.md).
+ * Licensed stock photographs chosen by the client, Dec 2026
+ * (src/assets/STAND-INS.md). They replaced the Unsplash stand-ins.
  *
  * They let the design be reviewed with real imagery. None of them shows
  * Treteone, so before launch either replace the files with Treteone's own
@@ -23,7 +24,7 @@ import steelMetals from '~/assets/industries/steel-metals.jpg';
  * placeholder (CLAUDE.md §12).
  *
  * The images are files in this repo, processed by astro:assets and served
- * from the site's own domain. Nothing is fetched from unsplash.com at run
+ * from the site's own domain. Nothing is fetched from another host at run
  * time; that host is not guaranteed to load in mainland China (§10).
  *
  * Keyed by the slot's subject key, so each photograph is chosen for the slot

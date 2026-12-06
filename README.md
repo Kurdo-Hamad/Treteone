@@ -325,27 +325,24 @@ is explicitly "first mobile load", so mobile is the gate.
 
 ## ⚠ The photography is temporary stand-ins, not content
 
-**All 32 images are Unsplash photographs standing in for the real thing.** They
-are committed under `src/assets/` and go through the normal pipeline at q40, so
-the design can be reviewed with real imagery — but **§10 is unchanged: all 32
-still need replacing before launch.** Full manifest, with photo IDs and
-photographers, in [`src/assets/STAND-INS.md`](./src/assets/STAND-INS.md).
+**All 32 images are licensed stock photographs chosen by the client (Dec 2026)**,
+replacing the earlier Unsplash stand-ins. They are committed under `src/assets/`
+(resized to 2560px on the long edge) and go through the normal pipeline at q40 —
+but **§12 is unchanged: none of them shows Treteone, and real photographs are
+still needed.** Details and the hero contrast figures in
+[`src/assets/STAND-INS.md`](./src/assets/STAND-INS.md).
 
 Why they are not content:
 
 - They are stock photographs of somebody else's plant. §1's second job is
   surviving the "are these people real?" check, and a buyer who
   reverse-image-searches a stock photo has their answer.
-- **`about/portrait.jpg` deliberately contains no people.** It stands in for
-  "our office and staff", and a stock photograph of a stranger presented as our
-  team is the worst version of this problem — so it is a warehouse aisle with
-  racking and pallets and nobody in it. Still not our warehouse.
-- Unsplash now blocks its search API without a key, so the only IDs obtainable
-  were **the fourteen already in `reference/index.html`** — the approved
-  prototype's own choices. Fourteen photographs across thirty-two slots means
-  some repeat between sections; none repeats *within* a section.
-- One of the fourteen (`refinery`) is a sunset over a barge rather than a
-  refinery, so it is unused.
+- **`about/portrait.jpg` now shows people in a meeting room.** No page renders
+  it. Do not use it on /about as "our office" or "our team": a stranger
+  presented as our staff is the worst version of this problem.
+- Each slot now has its own photograph; nothing repeats between sections
+  except where `src/data/standIns.ts` reuses a file on purpose (the homepage
+  hero photographs also head /sourcing, /brands, /about and the scope band).
 
 Two related changes:
 
