@@ -332,8 +332,8 @@ margins, no gap above.
   cell, so the stage grows with its copy at large text sizes.
 - Bar below the image, inside the same container: pause/play button plus four
   progress segments with labels. Each segment is 3px heavy and exactly as long as
-  its label (client request, November 2026). 4s per slide (was 5s; client
-  request, Dec 2026); the segment fills in the same 4s, both from `--hero-dwell`.
+  its label (client request, November 2026). 3s per slide (was 5s, then 4s;
+  client request, Dec 2026); the segment fills in the same 3s, both from `--hero-dwell`.
 - **Below 700px: four short segments side by side**, labels visually hidden
   (was one segment; changed Nov 2026 so a phone visitor can see and reach all
   four slides).
@@ -855,7 +855,7 @@ the Steel & metals row). The Chinese statement's 矿浆 (ore slurry) became 浆�
   the tablist, roving tabindex, arrow keys, halting on focus,
   off-screen and in a hidden tab, and resting on slide one under reduced
   motion.
-- **Dwell 4s per slide** (was 5s; client request, Dec 2026). `--hero-dwell`
+- **Dwell 3s per slide** (was 5s, then 4s; client request, Dec 2026). `--hero-dwell`
   in tokens.css drives both the timer and the progress fill, so they stay
   in step; change it there only.
 - Height `--home-hero-h` clamp(560px, 56vw, 780px). Title `--fs-slide` at

@@ -195,7 +195,7 @@
   --ease-photo: cubic-bezier(.2, .7, .2, 1);
 
   /* Hero cadence: one source for the progress line and the timer. */
-  --hero-dwell: 4s;
+  --hero-dwell: 3s;
   --hero-fade: .9s;
   --hero-zoom-dur: 9s;
   --marquee-dur: 60s;
