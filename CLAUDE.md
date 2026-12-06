@@ -837,6 +837,11 @@ steel-mill stand-in. The Chinese statement's 矿浆 (ore slurry) became 浆料
   viewBox trimmed to the artwork, and is what both bands show. The img's
   `alt` ("Treteone") is the home link's accessible name. The homepage
   registered-record frame keeps its typeset name.
+- **Name beside the mark (client request, Dec 2026).** "Treteone" in General
+  Sans 600, white, cap-centred on the mark (header 23px, footer 26px). It is
+  `aria-hidden`, so the link is still announced once, as "Treteone". Mark,
+  name, Quote and Menu need about 341px, so below 21.5rem the header name
+  is hidden and the mark stands alone; the footer always shows it.
 - Footer: content unchanged from §16 (wordmark, registered name, tagline,
   quote link, email, phone/WhatsApp, both addresses, © and Back to top),
   restyled on the v3 grid. It keeps more than the reference shows.
