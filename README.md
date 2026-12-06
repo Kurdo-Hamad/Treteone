@@ -100,6 +100,7 @@ typography.
 | `footer.tagline` | changed | '工业供应与采购，立足广州，服务全球工厂。' |
 | `home.hero.spares.line` | changed | '维修团队每周都在消耗的易耗件，按您手头已有的型号报价。' |
 | `home.hero.automation.line` | changed | 'PLC 与驱动硬件、变送器与分析仪，依据您的回路图或故障模块本身确定规格。' |
+| `home.enquiries.note` | changed | '常见询价示例，并非具体客户。'（client request, Dec 2026） |
 | `home.enquiries.pump.subject` | changed | '拆开的泵端，叶轮与耐磨环' |
 | `home.enquiries.pump.body` | changed | '叶轮、耐磨环、机械密封及配套垫片，同时按原厂套件和经核实的等效件报价，并列对比，说明各自的取舍。' |
 | `home.position.lead1` | changed | '分销商卖的是自己货架上的东西。采购公司则从工况出发，去找能满足它的供应方。当物料已经停产、制造商已被收购，或规格比包装盒上的品牌更重要时，这才是正确的做法。' |

@@ -47,7 +47,7 @@ export const home: HomeStrings = {
 
   // ---- 3. three ways an enquiry arrives -----------------------------------
   'home.enquiries.heading': '询价通常以这三种方式到来',
-  'home.enquiries.note': '以下为典型询价的概括描述，不涉及任何客户名称。',
+  'home.enquiries.note': '常见询价示例，并非具体客户。',
   'home.enquiries.module.subject': '控制柜，模块已从机架上取下',
   'home.enquiries.module.heading': '一个已不再列入目录的控制模块',
   'home.enquiries.module.body':

@@ -53,7 +53,7 @@ export const home = {
   'home.enquiries.heading': 'Three ways an enquiry arrives',
   // Keep: these are illustrative, not case studies (CLAUDE.md §7, §13).
   'home.enquiries.note':
-    'Typical enquiries, described in general terms. No client is named.',
+    'Examples of common enquiries, not specific clients.',
   'home.enquiries.module.subject': 'Control cabinet, module removed from the rack',
   'home.enquiries.module.heading': 'A control module that is no longer listed',
   'home.enquiries.module.body':

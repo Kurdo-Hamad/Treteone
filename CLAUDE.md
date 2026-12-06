@@ -379,7 +379,8 @@ repeated. From the mockup, in order:
 1. **Rolling hero** — §6
 2. **Intro** — display h1, lead, two buttons, two-column on desktop
 3. **"Three ways an enquiry arrives"** — three image cards. Illustrative; the line
-   saying they name no client stays.
+   saying they name no client stays; it reads "Examples of common enquiries,
+   not specific clients." / 常见询价示例，并非具体客户。 (client request, Dec 2026).
 4. **"Treteone at a glance"** — four figures on the pale band: 12 · 8 · Guangzhou ·
    No account. 12 and 8 count up once when scrolled into view; the real number is
    in the HTML. Both are counted from `categories.ts` and `industries.ts`.
@@ -661,7 +662,8 @@ hero** and add a quote button to it. What changed — do not put these back:
   a typeset index (name + discipline on a hairline); the homepage marquee is a
   running line of names in the display face. Logo files still replace names.
 - "Logo artwork is pending" (brands lead) and the legalistic cards note
-  (now "Typical enquiries, described in general terms. No client is named.").
+  (then "Typical enquiries, described in general terms. No client is named.";
+  reworded Dec 2026, see §17 Copy).
 - The "IMAGE: Treteone office" placeholder card: until a real office photo
   exists, that frame shows the registered name and address in both scripts.
 
@@ -892,6 +894,9 @@ Reduced motion stops all of it: the hero rests on slide one, the marquee
 wraps into a static list, and nothing reveals.
 
 ### Copy
+- The enquiry cards' note reads "Examples of common enquiries, not specific
+  clients." / 常见询价示例，并非具体客户。 (client request, Dec 2026; was
+  "Typical enquiries, described in general terms. No client is named.").
 - English copy follows the reference: dashes became commas or colons. The
   Chinese strings were mirrored. Every new or changed Chinese string is
   listed in the README for native review (§12).
