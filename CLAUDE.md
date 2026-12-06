@@ -829,6 +829,13 @@ steel-mill stand-in. The Chinese statement's 矿浆 (ore slurry) became 浆料
   visitors). The reference shows Menu only. The drawer opens with a full
   "Request a quote" button, then the nav and the language link. Below
   18.75rem the Quote button gives way, leaving the wordmark and Menu.
+- **Logo (6 Dec 2026).** The client's mark replaces the text wordmark in
+  the header (36px tall) and footer (44px). `public/treteone-logo.svg` is the
+  file as supplied (one vector path, navy `#0B1B63`, invisible on navy);
+  `public/treteone-logo-white.svg` is the same path filled white with the
+  viewBox trimmed to the artwork, and is what both bands show. The img's
+  `alt` ("Treteone") is the home link's accessible name. The homepage
+  registered-record frame keeps its typeset name.
 - Footer: content unchanged from §16 (wordmark, registered name, tagline,
   quote link, email, phone/WhatsApp, both addresses, © and Back to top),
   restyled on the v3 grid. It keeps more than the reference shows.

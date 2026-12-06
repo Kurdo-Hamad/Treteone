@@ -7,9 +7,9 @@ import { getLangFromUrl, languages, localisePath, useTranslations } from '~/i18n
 /**
  * Navy footer — one compact band (client request, Nov 2026). No navigation;
  * the masthead carries that. Design v3 (CLAUDE.md §17): content unchanged,
- * wordmark in General Sans 600, labels at 60% white.
+ * the white Treteone logo, labels at 60% white.
  *
- *   wordmark            EMAIL            PHONE · WHATSAPP      OFFICE
+ *   logo                EMAIL            PHONE · WHATSAPP      OFFICE
  *   registered name     sales@…          +86 …  WhatsApp       address (EN)
  *   tagline                                                     address (中文)
  *   Request a quote →
@@ -36,8 +36,8 @@ const hanziLang = lang === 'zh' ? undefined : languages.zh.htmlLang;
   <div class="wrap">
     <div class="fmain">
       <div class="fbrand">
-        <a class="mark" href={localisePath(homeHref, lang)} aria-label={t('nav.home')}>
-          <span aria-hidden="true">{company.tradingName}<i>.</i></span>
+        <a class="mark" href={localisePath(homeHref, lang)}>
+          <img src="/treteone-logo-white.svg" alt={company.tradingName} width="633" height="436" />
         </a>
         <p class="fco" lang={latinLang}>{company.registeredName}</p>
         <p class="ftag">{t('footer.tagline')}</p>
@@ -111,20 +111,13 @@ const hanziLang = lang === 'zh' ? undefined : languages.zh.htmlLang;
 
   .mark {
     display: inline-block;
-    margin-bottom: 14px;
-    font-family: var(--font-stack-display);
-    font-weight: var(--weight-mark);
-    font-size: 1.125rem;
-    letter-spacing: var(--tracking-mark);
-    line-height: 1.6;
-    text-transform: uppercase;
+    margin-bottom: 18px;
     text-decoration: none;
-    white-space: nowrap;
-    color: var(--on-dark-1);
   }
-  .mark i {
-    font-style: normal;
-    color: var(--color-cyan);
+  .mark img {
+    display: block;
+    height: 44px;
+    width: auto;
   }
   .fco { color: var(--on-dark-1); }
   .ftag {

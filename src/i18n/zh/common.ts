@@ -25,7 +25,6 @@ export const common: CommonStrings = {
   'nav.closeMenu': '关闭菜单',
   'nav.menu': '菜单',
   'nav.skip': '跳到主要内容',
-  'nav.home': 'Treteone — 首页',
   'nav.homeShort': '首页',
 
   'lang.switchTo': (label: string) => `切换到${label}`,
