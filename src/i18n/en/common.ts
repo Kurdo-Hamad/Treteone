@@ -51,6 +51,8 @@ export const common = {
   'footer.tagline': 'Industrial supply and sourcing, from Guangzhou to plants worldwide.',
   'footer.email': 'Email',
   'footer.phone': 'Phone · WhatsApp',
+  'footer.call': 'Phone',
+  'footer.pages': 'Pages',
   'footer.office': 'Office',
   'footer.top': 'Back to top',
   'footer.rights': (year: number, name: string) => `© ${year} ${name}`,

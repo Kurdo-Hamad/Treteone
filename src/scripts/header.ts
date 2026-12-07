@@ -1,5 +1,5 @@
 /**
- * Masthead behaviour (design v3): the Menu drawer below 900px.
+ * Masthead behaviour (design v3): the hamburger menu below 900px.
  *
  * No inline handlers anywhere — the CSP is `default-src 'self'` (§10).
  * No copy in here either: every label the script needs is rendered into a
@@ -18,10 +18,16 @@ if (header && drawer && burger) {
   const labelOpen = burger.dataset['labelOpen'] ?? '';
   const labelClose = burger.dataset['labelClose'] ?? '';
 
+  // While the menu covers the screen, the page behind it is inert (no focus,
+  // no screen-reader access) and does not scroll.
+  const behind = document.querySelectorAll<HTMLElement>('main, footer.site-footer, .skip-link');
+
   const setDrawer = (open: boolean): void => {
     drawer.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? labelClose : labelOpen);
+    document.documentElement.classList.toggle('menu-open', open);
+    behind.forEach((element) => element.toggleAttribute('inert', open));
   };
   const isOpen = (): boolean => drawer.classList.contains('is-open');
 

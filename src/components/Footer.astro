@@ -1,20 +1,23 @@
 ---
 import Icon from '~/components/Icon.astro';
 import { company, mailHref, telHref } from '~/data/company';
-import { homeHref, quoteHref } from '~/data/navigation';
-import { getLangFromUrl, languages, localisePath, useTranslations } from '~/i18n/ui';
+import { homeHref, primaryNav } from '~/data/navigation';
+import { alternateLinks, getLangFromUrl, languages, localisePath, useTranslations } from '~/i18n/ui';
 
 /**
- * Navy footer — one compact band (client request, Nov 2026). No navigation;
- * the masthead carries that. Design v3 (CLAUDE.md §17): content unchanged,
- * the white Treteone logo, labels at 60% white.
+ * Navy footer, redesigned for the phone first (client request, Dec 2026).
+ * The Nov 2026 "no navigation" footer left a phone visitor at the bottom of a
+ * long page with only the hamburger to get anywhere, and its contact lines
+ * were 20px-tall text links. Now every way to reach the company is a
+ * full-width, thumb-sized row, and the pages are listed again.
  *
- *   logo                EMAIL            PHONE · WHATSAPP      OFFICE
- *   registered name     sales@…          +86 …  WhatsApp       address (EN)
- *   tagline                                                     address (中文)
- *   Request a quote →
- *   ---------------------------------------------------------------------------
- *   © year, registered name                                     Back to top ↑
+ *   Phone, one column:  logo + tagline, Email / Phone /
+ *   WhatsApp rows, Pages in two columns, Office, then © and Back to top.
+ *   Desktop (900px and up): four columns — brand, contact
+ *   rows, pages, office — over the same legal row.
+ *
+ * No quote button here: every page already ends on one (ClosingCTA or the
+ * form itself), and the masthead's Quote button is sticky.
  *
  * This block is half of how the site survives the "are these people real?"
  * check (§1), and it is the one place the contact details appear (the About
@@ -25,62 +28,84 @@ import { getLangFromUrl, languages, localisePath, useTranslations } from '~/i18n
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const buildYear = new Date().getFullYear();
-// The quote page is the form itself: no quote link under it.
-const onQuotePage = /\/quote\/?$/.test(Astro.url.pathname);
 // Text in the other script gets its own lang, so it is read and shaped right.
 const latinLang = lang === 'en' ? undefined : 'en';
 const hanziLang = lang === 'zh' ? undefined : languages.zh.htmlLang;
+const pages = primaryNav.map((item) => ({ href: localisePath(item.href, lang), label: t(item.key) }));
+// The other language. On a not-found page there is no "same page" there, so
+// link that language's homepage instead.
+const other = alternateLinks(Astro.url).find((alternate) => alternate.lang !== lang);
+const otherHref =
+  other && /\/404\/?$/.test(other.href) ? localisePath(homeHref, other.lang) : other?.href;
 ---
+
 
 <footer class="site-footer navy">
   <div class="wrap">
-    <div class="fmain">
+    <div class="fgrid">
       <div class="fbrand">
         <a class="mark" href={localisePath(homeHref, lang)}>
           <img src="/treteone-logo-white.svg" alt={company.tradingName} width="633" height="436" />
           <span class="mark__name" aria-hidden="true">{company.tradingName}</span>
         </a>
-        <p class="fco" lang={latinLang}>{company.registeredName}</p>
         <p class="ftag">{t('footer.tagline')}</p>
-        {
-          !onQuotePage && (
-            <a class="tlink fquote" href={localisePath(quoteHref, lang)}>
-              {t('cta.quote')} <Icon name="arrow-right" />
-            </a>
-          )
-        }
       </div>
 
-      <dl class="fdetails">
-        <div class="fd">
-          <dt class="label">{t('footer.email')}</dt>
-          <dd><a class="fd__link" href={mailHref}>{company.email}</a></dd>
-        </div>
-        <div class="fd">
-          <dt class="label">{t('footer.phone')}</dt>
-          <dd>
-            <a class="fd__link" href={telHref}>{company.phoneDisplay}</a>
-            <a class="fd__wa" href={company.whatsappUrl} rel="noopener noreferrer" target="_blank">
-              {t('cta.whatsapp')}
-            </a>
-          </dd>
-        </div>
-        <div class="fd fd--office">
-          <dt class="label">{t('footer.office')}</dt>
-          <dd>
-            <address>
-              <span lang={latinLang}>{company.address.latin}</span>
-              <span lang={hanziLang}>{company.address.hanzi}</span>
-            </address>
-          </dd>
-        </div>
-      </dl>
+      <ul class="fcontact" role="list">
+        <li>
+          <a class="frow" href={mailHref}>
+            <span class="frow__label">{t('footer.email')}</span>
+            <span class="frow__value">{company.email}</span>
+            <Icon name="arrow-right" />
+          </a>
+        </li>
+        <li>
+          <a class="frow" href={telHref}>
+            <span class="frow__label">{t('footer.call')}</span>
+            <span class="frow__value">{company.phoneDisplay}</span>
+            <Icon name="arrow-right" />
+          </a>
+        </li>
+        <li>
+          <a class="frow" href={company.whatsappUrl} rel="noopener noreferrer" target="_blank">
+            <span class="frow__label">{t('cta.whatsapp')}</span>
+            <span class="frow__value">{company.phoneDisplay}</span>
+            <Icon name="arrow-right" />
+          </a>
+        </li>
+      </ul>
+
+      <nav class="fpages" aria-labelledby="footer-pages">
+        <p class="label" id="footer-pages">{t('footer.pages')}</p>
+        <ul role="list">
+          {pages.map((page) => <li><a href={page.href}>{page.label}</a></li>)}
+          {
+            other && otherHref && (
+              <li>
+                <a href={otherHref} hreflang={other.hreflang} lang={other.hreflang}>
+                  {languages[other.lang].label}
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </nav>
+
+      <div class="foffice">
+        <p class="label">{t('footer.office')}</p>
+        <address>
+          <span class="fco" lang={latinLang}>{company.registeredName}</span>
+          <span lang={latinLang}>{company.address.latin}</span>
+          <span lang={hanziLang}>{company.address.hanzi}</span>
+        </address>
+      </div>
     </div>
 
     <div class="legal">
       <p data-year={buildYear} lang={latinLang}>{t('footer.rights')(buildYear, company.registeredName)}</p>
       {/* "#top" with no element of that id scrolls to the top of the document (HTML spec), so no anchor element is needed. */}
       <a class="totop" href="#top">
+        <span class="totop__ring"><Icon name="arrow-up" /></span>
         {t('footer.top')}
       </a>
     </div>
@@ -99,83 +124,121 @@ const hanziLang = lang === 'zh' ? undefined : languages.zh.htmlLang;
     line-height: 1.6;
   }
   .site-footer > .wrap {
-    padding-block: 64px 28px;
+    padding-block: 56px calc(24px + env(safe-area-inset-bottom, 0px));
   }
 
-  /* Brand block and three contact columns, wrapping as the width allows. */
-  .fmain {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 32px;
+  /* Phone: one column, in reading order. Desktop: four columns. */
+  .fgrid {
+    display: grid;
+    gap: 40px;
   }
-  .fbrand { flex: 1 1 210px; }
 
+  /* -- brand ----------------------------------------------------------------- */
   .mark {
     display: inline-flex;
     align-items: center;
-    margin-bottom: 18px;
     color: var(--color-white);
     text-decoration: none;
   }
   .mark img {
     display: block;
-    height: 44px;
+    height: 40px;
     width: auto;
   }
-  /* The name beside the mark (client request, Dec 2026). aria-hidden: the
-     img's alt already names the link "Treteone". */
+  /* aria-hidden: the img's alt already names the link "Treteone". */
   .mark__name {
     margin-left: 12px;
     font-family: var(--font-stack-display);
     font-weight: var(--weight-mark);
-    font-size: var(--fs-step);
+    font-size: var(--fs-tile);
     line-height: 1;
     letter-spacing: -.01em;
     white-space: nowrap;
     text-box: trim-both cap alphabetic;
   }
-  .fco { color: var(--on-dark-1); }
   .ftag {
-    margin-top: 4px;
-    max-width: 34ch;
-    color: var(--on-dark-4);
+    margin-top: 16px;
+    max-width: 30ch;
+    font-size: var(--fs-body-sm);
+    line-height: 1.55;
+    color: var(--on-dark-3);
   }
-  .fquote { margin-top: 20px; }
-
-  .fdetails {
-    flex: 3 1 calc(3 * 210px + 64px);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-    gap: 32px;
+  /* -- contact rows ---------------------------------------------------------- */
+  .fcontact {
     margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--on-dark-rule);
   }
-  .fd dt { margin-bottom: 8px; }
-  .fd dd { margin: 0; }
-  .fd__link,
-  .fd__wa {
+  .frow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'label icon' 'value icon';
+    align-items: center;
+    column-gap: 16px;
+    min-height: 72px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--on-dark-rule);
     color: var(--on-dark-1);
     text-decoration: none;
   }
-  .fd__link:hover,
-  .fd__wa:hover {
-    text-decoration: underline;
-    text-underline-offset: .3em;
+  .frow__label {
+    grid-area: label;
+    font-size: var(--fs-label);
+    color: var(--on-dark-5);
   }
-  .fd__wa {
-    display: block;
+  .frow__value {
+    grid-area: value;
+    font-family: var(--font-stack-display);
+    font-size: var(--fs-lead);
+    letter-spacing: -.005em;
+    overflow-wrap: anywhere;
+  }
+  .frow :global(.ico) {
+    grid-area: icon;
+    width: 18px;
+    height: 18px;
+    color: var(--on-dark-5);
+    transition: transform var(--dur-fast), color var(--dur-fast);
+  }
+  .frow:hover :global(.ico) { color: var(--on-dark-1); transform: translateX(3px); }
+  .frow:hover .frow__value { text-decoration: underline; text-underline-offset: .3em; }
+
+  /* -- pages ----------------------------------------------------------------- */
+  .fpages .label,
+  .foffice .label { margin-bottom: 12px; }
+  .fpages ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fpages a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     width: fit-content;
-    margin-top: 4px;
-    color: var(--on-dark-3);
+    color: var(--on-dark-1);
+    text-decoration: none;
+    font-size: var(--fs-body-sm);
   }
-  .fd address {
+  .fpages a:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+  /* -- office ---------------------------------------------------------------- */
+  .foffice address {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
     font-style: normal;
+    font-size: var(--fs-small);
+    line-height: 1.6;
     color: var(--on-dark-3);
   }
+  .fco { color: var(--on-dark-1); }
 
-  /* -- legal row ------------------------------------------------------------ */
+  /* -- legal row ------------------------------------------------------------- */
   .legal {
     display: flex;
     flex-wrap: wrap;
@@ -189,12 +252,37 @@ const hanziLang = lang === 'zh' ? undefined : languages.zh.htmlLang;
     color: var(--on-dark-5);
   }
   .totop {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
     color: var(--on-dark-3);
     text-decoration: none;
   }
-  .totop:hover {
-    color: var(--on-dark-1);
-    text-decoration: underline;
-    text-underline-offset: .3em;
+  .totop__ring {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--on-dark-line);
+    border-radius: 50%;
+    transition: background var(--dur-fast), border-color var(--dur-fast);
+  }
+  .totop__ring :global(.ico) { width: 14px; height: 14px; }
+  .totop:hover { color: var(--on-dark-1); }
+  .totop:hover .totop__ring { background: var(--on-dark-tint); border-color: var(--on-dark-1); }
+
+  /* -- desktop ---------------------------------------------------------------- */
+  @media (min-width: 56.3125rem) {
+    .site-footer > .wrap { padding-block: 72px 28px; }
+    .fgrid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 2fr) minmax(0, 3fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .frow { min-height: 64px; padding-block: 10px; }
+    .frow__value { font-size: var(--fs-body); }
+    .fpages ul { grid-template-columns: 1fr; }
+    .fpages a { min-height: 34px; }
   }
 </style>
