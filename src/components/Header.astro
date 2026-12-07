@@ -1,5 +1,6 @@
 ---
-import { company } from '~/data/company';
+import Icon from '~/components/Icon.astro';
+import { company, mailHref } from '~/data/company';
 import { homeHref, primaryNav, quoteHref } from '~/data/navigation';
 import {
   alternateLinks,
@@ -14,10 +15,12 @@ import {
  *
  *   [logo]                   Home Products … About 中文   [Request a quote]
  *
- * Below 900px the nav folds into a "Menu" button that opens the drawer. A
- * short "Quote" button stays in the bar on phones (§13: the phone is the
- * primary visitor; client decision, 2 Dec 2026), and "Request a quote" leads
- * the drawer.
+ * Below 900px the nav folds into a hamburger button (client request, Dec
+ * 2026) that opens a full-height menu under the bar. A short "Quote" button
+ * stays in the bar on phones (§13: the phone is the primary visitor; client
+ * decision, 2 Dec 2026). The menu lists the pages in large type, then the
+ * language switch, then "Request a quote" and the two direct channels at its
+ * foot, where the thumb rests.
  *
  * The language control is a real link to the real route in the other
  * language (§2), never a button that swaps text in place.
@@ -93,28 +96,41 @@ const nav = primaryNav.map((item) => {
       data-label-open={t('nav.openMenu')}
       data-label-close={t('nav.closeMenu')}
     >
-      {t('nav.menu')}
+      <span class="menu__icon" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
   </div>
 
   <div class="drawer" id="site-drawer" data-header-drawer>
-    <nav class="wrap" aria-label={t('nav.label')}>
-      <a class="btn drawer__quote" href={quote}>{t('cta.quote')}</a>
-      {
-        nav.map((item) => (
-          <a href={item.href} aria-current={item.current ? 'page' : undefined}>
-            {item.label}
-          </a>
-        ))
-      }
+    <div class="wrap drawer__in">
+      <nav class="drawer__nav" aria-label={t('nav.label')}>
+        {
+          nav.map((item) => (
+            <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+              <span>{item.label}</span>
+              <Icon name="arrow-right" />
+            </a>
+          ))
+        }
+      </nav>
+
       {
         other && (
-          <a href={other.href} hreflang={other.hreflang} lang={other.hreflang}>
+          <a class="drawer__lang" href={other.href} hreflang={other.hreflang} lang={other.hreflang}>
             {languages[other.lang].label}
           </a>
         )
       }
-    </nav>
+
+      <div class="drawer__foot">
+        <a class="btn drawer__quote" href={quote}>
+          {t('cta.quote')} <Icon name="arrow-right" />
+        </a>
+        <div class="drawer__direct">
+          <a href={mailHref}>{company.email}</a>
+          <a href={company.whatsappUrl} rel="noopener noreferrer" target="_blank">{t('cta.whatsapp')}</a>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -219,75 +235,155 @@ const nav = primaryNav.map((item) => {
   .quote[aria-current='page'] { background: var(--surface-pale-hover); }
   .quote .sm { display: none; }
 
-  /* -- menu button ----------------------------------------------------------- */
+  /* -- menu button: three lines that fold into a cross -------------------- */
   .menu {
     display: none;
     flex: none;
-    min-height: 44px;
-    padding: 10px 14px;
-    border: 1px solid var(--on-dark-line);
-    border-radius: var(--radius);
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px; /* optical: the lines, not the hit area, sit on the margin */
+    padding: 0;
+    border: 0;
     background: none;
     color: var(--on-dark-1);
-    font: var(--weight-ui) var(--fs-small) / 1.2 var(--font-stack-display);
     cursor: pointer;
-    transition: border-color var(--dur-fast), background var(--dur-fast);
   }
-  .menu:hover { border-color: var(--on-dark-1); }
-  .menu[aria-expanded='true'] { background: var(--on-dark-tint); }
+  .menu__icon {
+    position: relative;
+    display: block;
+    width: 22px;
+    height: 14px;
+  }
+  .menu__icon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform .25s ease, opacity .15s ease, top .25s ease;
+  }
+  .menu__icon span:nth-child(1) { top: 0; }
+  .menu__icon span:nth-child(2) { top: 6.25px; }
+  .menu__icon span:nth-child(3) { top: 12.5px; }
+  .menu[aria-expanded='true'] .menu__icon span:nth-child(1) { top: 6.25px; transform: rotate(45deg); }
+  .menu[aria-expanded='true'] .menu__icon span:nth-child(2) { opacity: 0; }
+  .menu[aria-expanded='true'] .menu__icon span:nth-child(3) { top: 6.25px; transform: rotate(-45deg); }
 
-  /* -- drawer ------------------------------------------------------------------ */
+  /* -- menu panel ------------------------------------------------------------ */
+  /* Fixed under the bar and as tall as the screen that is left, so the page
+     never shows through underneath. The page behind is made inert and stops
+     scrolling while it is open (scripts/header.ts). */
   .drawer {
     display: none;
-    background: var(--color-navy-2);
+    position: fixed;
+    inset: calc(var(--header-h) + env(safe-area-inset-top, 0px)) 0 0 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-navy);
+    border-top: 1px solid var(--on-dark-rule-faint);
   }
   .drawer.is-open {
-    /* flow-root, not block: the last link's bottom margin would otherwise
-       collapse through and show as a white strip under the drawer. */
-    display: flow-root;
-    animation: drawer-in .22s ease both;
+    display: block;
+    animation: drawer-in .24s ease both;
   }
   @keyframes drawer-in {
-    from { opacity: 0; transform: translateY(-8px); }
+    from { opacity: 0; transform: translateY(-6px); }
     to { opacity: 1; transform: none; }
   }
-  .drawer nav {
+  .drawer__in {
     display: flex;
     flex-direction: column;
-    padding-block: 20px 24px;
+    min-height: 100%;
+    padding-block: 8px calc(24px + env(safe-area-inset-bottom, 0px));
   }
-  .drawer a:not(.btn) {
+
+  .drawer__nav {
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer__nav a {
     display: flex;
     align-items: center;
-    min-height: 56px;
-    padding: 14px 0;
+    justify-content: space-between;
+    min-height: 64px;
     border-bottom: 1px solid var(--on-dark-rule);
     color: var(--on-dark-1);
     text-decoration: none;
     font-family: var(--font-stack-display);
     font-weight: var(--weight-display);
-    font-size: var(--fs-group);
+    font-size: var(--fs-tile);
+    letter-spacing: -.01em;
   }
-  .drawer a[aria-current='page'] {
+  .drawer__nav a :global(.ico) {
+    width: 18px;
+    height: 18px;
+    color: var(--on-dark-5);
+    transition: transform var(--dur-fast), color var(--dur-fast);
+  }
+  .drawer__nav a:hover :global(.ico) { color: var(--on-dark-1); transform: translateX(3px); }
+  /* The current page: underlined, not marked by colour alone (§11). */
+  .drawer__nav a[aria-current='page'] span {
     text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: .3em;
   }
+
+  .drawer__lang {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 16px;
+    padding: 0 16px;
+    border: 1px solid var(--on-dark-line);
+    border-radius: 999px;
+    color: var(--on-dark-1);
+    text-decoration: none;
+    font: var(--weight-ui) var(--fs-small) / 1.2 var(--font-stack-display);
+  }
+  .drawer__lang:hover { background: var(--on-dark-tint); }
+
+  .drawer__foot {
+    margin-top: auto;
+    padding-top: 40px;
+  }
   .drawer__quote {
-    /* White fill on the navy drawer, like the bar's own quote button. */
+    width: 100%;
+    justify-content: center;
     background: var(--color-white);
     color: var(--color-navy);
-    margin-bottom: 12px;
   }
   .drawer__quote:hover {
     background: var(--surface-pale-hover);
     color: var(--color-navy);
   }
+  .drawer__direct {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-top: 12px;
+  }
+  .drawer__direct a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--on-dark-4);
+    text-decoration: none;
+    font-size: var(--fs-caption);
+  }
+  .drawer__direct a:hover { color: var(--on-dark-1); text-decoration: underline; text-underline-offset: .3em; }
+
+  /* The page behind stays put while the menu is open. */
+  :global(html.menu-open) { overflow: hidden; }
 
   /* -- breakpoints ------------------------------------------------------------ */
   @media (max-width: 56.25rem) {
     .nav { display: none; }
     .quote { margin-left: auto; }
-    .menu { display: inline-flex; align-items: center; }
+    .menu { display: inline-grid; }
     .bar { gap: 12px; }
   }
   /* Phones: the short label keeps wordmark, Quote and Menu on one line. */
@@ -299,7 +395,7 @@ const nav = primaryNav.map((item) => {
   /* A 320px phone: tighter spacing so all three still fit. */
   @media (max-width: 22rem) {
     .bar { gap: 8px; }
-    .quote, .menu { padding-inline: 10px; }
+    .quote { padding-inline: 10px; }
   }
   /* Mark, name, Quote and Menu need about 341px (English). Below that the
      name gives way; the mark keeps the link and its accessible name. */
@@ -316,5 +412,6 @@ const nav = primaryNav.map((item) => {
     /* The drawer is a phone affordance. If the window widens while it is
        open, hide it rather than leave it stuck under a full nav. */
     .drawer.is-open { display: none; }
+    :global(html.menu-open) { overflow: auto; }
   }
 </style>

@@ -50,6 +50,8 @@ export const common: CommonStrings = {
   'footer.tagline': '工业供应与采购，立足广州，服务全球工厂。',
   'footer.email': '电子邮件',
   'footer.phone': '电话 · WhatsApp',
+  'footer.call': '电话',
+  'footer.pages': '导航',
   'footer.office': '办公地址',
   'footer.top': '返回顶部',
   'footer.rights': (year: number, name: string) => `© ${year} ${name}`,
