@@ -831,8 +831,8 @@ field. Re-approve with `npm approve-scripts esbuild` if esbuild's version moves.
 - Navy sections get `class="dark-surface"`, which flips the foreground roles,
   the control border and the focus ring in one place. `PageHero` and
   `RollingHero` also carry `data-header-dark-zone`, which starts the header dark.
-- Cyan `#06b6d4` is 2.4:1 on white. It is a fill (buttons on navy, the header
-  CTA) or a decoration — never text, never a focus ring, on a light ground.
+- Cyan `#06b6d4` is 2.4:1 on white. It is a fill (buttons on navy) or a
+  decoration — never text, never a focus ring, on a light ground.
 - Component media queries use 720px and 1040px only.
 - Never set a `style` attribute or `setAttribute('style', …)` — CSP. Assigning
   `el.style.foo` from script is fine.

@@ -30,8 +30,6 @@ export const common: CommonStrings = {
 
   // ---- calls to action ----------------------------------------------------
   'cta.quote': '索取报价',
-  /** Short form of cta.quote, for the header pill on phones. */
-  'cta.quoteShort': '报价',
   'cta.whatsapp': 'WhatsApp',
 
   // ---- 404 page (src/pages/404.astro, zh/404.astro) -------------------------

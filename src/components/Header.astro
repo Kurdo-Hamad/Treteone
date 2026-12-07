@@ -13,14 +13,17 @@ import {
 /**
  * Masthead (design v3, CLAUDE.md §17). Navy, 76px, sticky:
  *
- *   [logo]                   Home Products … About 中文   [Request a quote]
+ *   [logo] Treteone                      Home Products … About 中文
+ *
+ * No quote button in the bar at any size (client request, Dec 2026; this
+ * reverses the 2 Dec 2026 phone "Quote" button). Every page ends on
+ * ClosingCTA or the form.
  *
  * Below 900px the nav folds into a hamburger (three lines that cross into
  * an ✕) that opens a full-height menu under the bar: the six pages as large
  * rows, the language link, and pinned at the foot "Request a quote" with the
- * email address and WhatsApp (Dec 2026). A short "Quote" button stays in the
- * bar on phones (§13: the phone is the primary visitor; client decision,
- * 2 Dec 2026).
+ * email address and WhatsApp (Dec 2026). On phones that menu button is the
+ * header's only quote entry.
  *
  * The language control is a real link to the real route in the other
  * language (§2), never a button that swaps text in place.
@@ -81,10 +84,6 @@ const nav = primaryNav.map((item) => {
         )
       }
     </nav>
-
-    <a class="quote" href={quote} aria-current={isCurrent(quote) ? 'page' : undefined}>
-      <span class="lg">{t('cta.quote')}</span><span class="sm">{t('cta.quoteShort')}</span>
-    </a>
 
     <button
       class="menu"
@@ -228,27 +227,6 @@ const nav = primaryNav.map((item) => {
     border-bottom-color: currentColor;
   }
 
-  /* -- quote button ---------------------------------------------------------- */
-  .quote {
-    display: inline-flex;
-    align-items: center;
-    flex: none;
-    min-height: 44px;
-    padding: 11px 18px;
-    border-radius: var(--radius);
-    background: var(--color-white);
-    color: var(--color-navy);
-    font-family: var(--font-stack-display);
-    font-weight: var(--weight-ui);
-    font-size: var(--fs-small);
-    line-height: 1.2;
-    text-decoration: none;
-    transition: background var(--dur-fast);
-  }
-  .quote:hover,
-  .quote[aria-current='page'] { background: var(--surface-pale-hover); }
-  .quote .sm { display: none; }
-
   /* -- menu button: a hamburger that crosses into an ✕ ------------------------ */
   .menu {
     display: none;
@@ -377,7 +355,7 @@ const nav = primaryNav.map((item) => {
   .drawer__quote {
     display: flex;
     width: 100%;
-    /* White on the navy panel, like the bar's own quote button. */
+    /* White on the navy panel. */
     background: var(--color-white);
     color: var(--color-navy);
   }
@@ -412,31 +390,9 @@ const nav = primaryNav.map((item) => {
   /* -- breakpoints ------------------------------------------------------------ */
   @media (max-width: 56.25rem) {
     .nav { display: none; }
-    .quote { margin-left: auto; }
-    .menu { display: inline-flex; }
+    /* The hamburger takes the right edge. */
+    .menu { display: inline-flex; margin-left: auto; }
     .bar { gap: 12px; }
-  }
-  /* Phones: the short label keeps the logo, Quote and the menu on one line. */
-  @media (max-width: 35rem) {
-    .quote { padding-inline: 14px; }
-    .quote .lg { display: none; }
-    .quote .sm { display: inline; }
-  }
-  /* A 320px phone: tighter spacing so all three still fit. */
-  @media (max-width: 22rem) {
-    .bar { gap: 8px; }
-    .quote { padding-inline: 10px; }
-  }
-  /* Mark, name, Quote and Menu need about 341px (English). Below that the
-     name gives way; the mark keeps the link and its accessible name. */
-  @media (max-width: 21.5rem) {
-    .brand__name { display: none; }
-  }
-  /* Very narrow (a 320px phone at a large text size): the mark and the
-     menu button only; the menu's foot carries the quote button. */
-  @media (max-width: 18.75rem) {
-    .quote { display: none; }
-    .menu { margin-left: auto; }
   }
   @media (min-width: 56.3125rem) {
     /* The menu is a phone and tablet affordance. header.ts closes it when

@@ -29,8 +29,6 @@ export const common = {
 
   // ---- calls to action ----------------------------------------------------
   'cta.quote': 'Request a quote',
-  /** Short form of cta.quote, for the header pill on phones. */
-  'cta.quoteShort': 'Quote',
   'cta.whatsapp': 'WhatsApp',
 
   // ---- 404 page (src/pages/404.astro, zh/404.astro) -------------------------
