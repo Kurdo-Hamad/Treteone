@@ -23,7 +23,6 @@ export const common: CommonStrings = {
   'nav.about': '关于我们',
   'nav.openMenu': '打开菜单',
   'nav.closeMenu': '关闭菜单',
-  'nav.menu': '菜单',
   'nav.skip': '跳到主要内容',
   'nav.homeShort': '首页',
 
@@ -31,8 +30,6 @@ export const common: CommonStrings = {
 
   // ---- calls to action ----------------------------------------------------
   'cta.quote': '索取报价',
-  /** Short form of cta.quote, for the header pill on phones. */
-  'cta.quoteShort': '报价',
   'cta.whatsapp': 'WhatsApp',
 
   // ---- 404 page (src/pages/404.astro, zh/404.astro) -------------------------
@@ -49,7 +46,8 @@ export const common: CommonStrings = {
   // ---- footer -------------------------------------------------------------
   'footer.tagline': '工业供应与采购，立足广州，服务全球工厂。',
   'footer.email': '电子邮件',
-  'footer.phone': '电话 · WhatsApp',
+  'footer.call': '电话',
+  'footer.pages': '导航',
   'footer.office': '办公地址',
   'footer.top': '返回顶部',
   'footer.rights': (year: number, name: string) => `© ${year} ${name}`,

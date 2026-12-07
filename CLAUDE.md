@@ -604,7 +604,7 @@ here so nobody "fixes" it back by accident:
 | Type scale | `--fs-h1` up to 4.5rem, body up to 1.35rem | `--fs-display` up to 3.4rem, body 1rem |
 | Buttons | General Sans 500, square, uppercase | General Sans 600, pill, sentence case |
 | Header | transparent over the hero, white after | solid navy always, single row, Home in the nav |
-| Footer | four columns, copy-address button, licence placeholder | no navigation (client request, Nov 2026): wordmark, registered name, tagline, quote button; labelled email, phone, office; © and back-to-top |
+| Footer | four columns, copy-address button, licence placeholder | no navigation (client request, Nov 2026): wordmark, registered name, tagline, quote button; labelled email, phone, office; © and back-to-top. **Reversed Dec 2026 (client request): the footer lists the pages again and has no quote link — see §17 "Header and footer".** |
 | Hero | five photographs, three buttons on the image, frame counter | four tab panels, one rotating line and link, tab bar below the image |
 | Homepage | ecosystem, industries preview, closing CTA | the nine blocks in §7 |
 | Count-up stats | removed (§7, previous version) | 12 and 9 count up once on the at-a-glance band |
@@ -655,8 +655,9 @@ hero** and add a quote button to it. What changed — do not put these back:
   send" lists. Process steps keep "Step 1…5" — there the order is the point.
 - Monospace for ordinary lists, counts and labels. Mono is for codes only
   (part-number examples, the reply reference).
-- Pill buttons. Buttons, the header quote button, chips and form controls
-  use the 2px `--radius`. Round icon buttons (pause/play) stay round.
+- Pill buttons. Buttons, chips and form controls use the 2px `--radius`
+  (the header quote button did too until it was removed, Dec 2026, §17).
+  Round icon buttons (pause/play) stay round.
 - "→" / "↑" text glyphs. Arrows are drawn SVG (`Icon.astro`).
 - The cyan offset block behind the positioning-split photo.
 - Brand logo boxes with names in them (read as missing artwork). /brands is
@@ -704,7 +705,8 @@ hero** and add a quote button to it. What changed — do not put these back:
   it); "x" is rejected (needs an email or 7+ digits); Manufacturer no longer
   autofills the buyer's company; examples read "e.g. …"; the failure
   message's email is a mailto link; on phones the form comes before the
-  facts; the footer quote button is hidden on /quote.
+  facts; the footer quote button is hidden on /quote (the footer has no
+  quote link at all since Dec 2026, §17).
 - "Enquire" rows link to `/quote/?category=<slug>` or `?industry=<slug>`;
   the form writes the choice into the notes (names come from the page, never
   from the URL).
@@ -721,6 +723,9 @@ hero** and add a quote button to it. What changed — do not put these back:
   wordmark, registered name, tagline and a "Request a quote" text link on
   the left; Email · Phone/WhatsApp · Office columns; © and Back to top. The
   big CTA block went. The footer is the one place contact details appear.
+  **Superseded Dec 2026 (client request):** the footer lists the pages
+  again and has no quote link, reversing this "no navigation" footer; see
+  §17 "Header and footer" before changing it.
 - /about no longer has the registered-details band; its lead is the
   client's sentence ("… is a registered trading company in Guangzhou,
   Guangdong Province, China."), with the registered name from company.ts.
@@ -754,7 +759,7 @@ hadrian.co). No cards, no chips, no eyebrow labels, no shadows, no pills.
 
 ### Type, colour and layout (tokens.css, global.css)
 - General Sans **400** for all display type (h1–h3, leads, list items, tab
-  labels), **500** for UI (buttons, labels, the header quote button), **600**
+  labels), **500** for UI (buttons, labels), **600**
   only for the wordmark. The 700 face is no longer loaded. Roboto 400 for
   body. This replaces the §5 weights table and §15's "headings 600".
 - Role scale in rem: `--fs-page-hero` 56–116 · `--fs-slide` 48–104 ·
@@ -826,14 +831,29 @@ the Steel & metals row). The Chinese statement's 矿浆 (ore slurry) became 浆�
 (slurry), matching the English. Do not add mining back without the client.
 
 ### Header and footer
-- Navy, sticky, 76px. Wordmark; nav in General Sans 400 15px (the current
-  page white with a 1px underline); the language link; a white "Request a
-  quote" button.
-- **Phones keep a short white "Quote" button in the header**, next to the
-  "Menu" text button (client decision, 2 Dec 2026; §13, phones are the main
-  visitors). The reference shows Menu only. The drawer opens with a full
-  "Request a quote" button, then the nav and the language link. Below
-  18.75rem the Quote button gives way, leaving the wordmark and Menu.
+- Navy, sticky, 76px. Logo and name; nav in General Sans 400 15px (the
+  current page white with a 1px underline), ending with the language link.
+- **No quote button in the header, at any size (client request, Dec
+  2026).** This reverses the 2 Dec 2026 decision to keep a short white
+  "Quote" button on phones: do not put it back, as "Request a quote" or
+  "Quote". Every page ends on `ClosingCTA` or the form, and on phones the
+  white "Request a quote" button at the foot of the menu is the header's
+  only quote entry. `cta.quoteShort` was deleted with it. Below 900px the
+  bar is the logo and name on the left and the hamburger on the right
+  gutter.
+- **Hamburger and full-height menu (Dec 2026).** Below 900px a hamburger
+  replaces the "Menu" text button: three 1.5px lines, 22×14, in a 44×44
+  button, crossing into an ✕ when open (aria-controls, aria-expanded and the
+  open/close labels from i18n kept). The menu is a navy panel fixed from
+  under the bar (its real foot, written by `header.ts`) to the bottom of the
+  screen, scrolling on its own: the six pages as 64px rows in `--fs-tile`
+  with a hairline under each and a drawn arrow (current page underlined);
+  the language link as a 44px outlined button; and pinned at the foot a
+  full-width white "Request a quote" button, then the email address and
+  "WhatsApp" as 44px links. While open, `<html>` carries `menu-open`
+  (overflow hidden) and main, the footer and the skip link are `inert`.
+  Esc, a tap outside the panel, following a link or widening past 900px
+  closes it and undoes both.
 - **Logo (6 Dec 2026).** The client's mark replaces the text wordmark in
   the header (36px tall) and footer (44px). `public/treteone-logo.svg` is the
   file as supplied (one vector path, navy `#0B1B63`, invisible on navy);
@@ -843,12 +863,24 @@ the Steel & metals row). The Chinese statement's 矿浆 (ore slurry) became 浆�
   registered-record frame keeps its typeset name.
 - **Name beside the mark (client request, Dec 2026).** "Treteone" in General
   Sans 600, white, cap-centred on the mark (header 23px, footer 26px). It is
-  `aria-hidden`, so the link is still announced once, as "Treteone". Mark,
-  name, Quote and Menu need about 341px, so below 21.5rem the header name
-  is hidden and the mark stands alone; the footer always shows it.
-- Footer: content unchanged from §16 (wordmark, registered name, tagline,
-  quote link, email, phone/WhatsApp, both addresses, © and Back to top),
-  restyled on the v3 grid. It keeps more than the reference shows.
+  `aria-hidden`, so the link is still announced once, as "Treteone". With
+  no Quote button the name shows at every width (the 21.5rem rule that hid
+  it is gone): measured Dec 2026, the logo, name and hamburger leave 87px
+  spare at 320px and 59px at 200% text on 390px, with no sideways scroll.
+- **Footer (Dec 2026, client request): it lists the pages again and has no
+  quote link.** This reverses the Nov 2026 "no navigation" footer (§15,
+  §16): do not take the pages out again, and do not put the quote link
+  back (every page ends on `ClosingCTA` or the form, and on phones the
+  menu holds a "Request a quote" button). Designed for the phone first, one column: logo and
+  name, tagline (16px); contact rows Email, Phone, WhatsApp, each a
+  whole-row link at least 72px tall (label `--fs-label` at `--on-dark-5`
+  over the value in General Sans `--fs-lead`, arrow on the right,
+  hairlines; WhatsApp shows `phoneDisplay` and opens `whatsappUrl`); Pages
+  (the six nav pages and the other-language link, two columns, 44px
+  targets); Office (registered name, then both addresses); legal row with ©
+  and "Back to top" beside a 36px round outlined arrow. From 900px: four
+  columns, brand | contact rows | pages (one column) | office, over the
+  same legal row. The legal row is never hidden by the scroll reveal.
 
 ### Rolling hero (§6 behaviour unchanged)
 - Every `rolling-hero.ts` hook and class is kept (`data-hero*`, `.hero__seg`,
@@ -935,7 +967,8 @@ wraps into a static list, and nothing reveals.
   row), not the reference's 3, still 3:2, with the name and both facts in
   the remaining 7 (client request, Dec 2026). /products uses tiles, not
   this row, so it is unchanged.
-- The phone header Quote button (above).
+- No quote button in the header at any size (above); the reference shows
+  one on desktop.
 - The full-white hero line (contrast, above), and the scrim held to the
   copy's corner rather than the reference's full-width shade (above).
 - /brands filter tabs are 44px targets; the reference's are smaller.
