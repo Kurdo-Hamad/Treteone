@@ -56,6 +56,8 @@ const SINGLES = [
   // footer (the legal row is never hidden: at the very foot of the page the
   // observer may not fire, §16)
   '.fbrand',
+  '.fpages',
+  '.foffice',
 ];
 
 const REVEAL_GROUPS = [
@@ -72,7 +74,7 @@ const REVEAL_GROUPS = [
   '.details__cell',
   '.glance__item',
   '.cap',
-  '.fdetails > .fd',
+  '.fcontact > li',
 ];
 
 const EXCLUDE = '.hero, .phero, .phero-plain, .settle-in, [hidden]';

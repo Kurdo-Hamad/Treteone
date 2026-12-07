@@ -604,7 +604,7 @@ here so nobody "fixes" it back by accident:
 | Type scale | `--fs-h1` up to 4.5rem, body up to 1.35rem | `--fs-display` up to 3.4rem, body 1rem |
 | Buttons | General Sans 500, square, uppercase | General Sans 600, pill, sentence case |
 | Header | transparent over the hero, white after | solid navy always, single row, Home in the nav |
-| Footer | four columns, copy-address button, licence placeholder | no navigation (client request, Nov 2026): wordmark, registered name, tagline, quote button; labelled email, phone, office; © and back-to-top |
+| Footer | four columns, copy-address button, licence placeholder | no navigation (client request, Nov 2026): wordmark, registered name, tagline, quote button; labelled email, phone, office; © and back-to-top. **Reversed Dec 2026 (client request): the footer lists the pages again and has no quote link — see §17 "Header and footer".** |
 | Hero | five photographs, three buttons on the image, frame counter | four tab panels, one rotating line and link, tab bar below the image |
 | Homepage | ecosystem, industries preview, closing CTA | the nine blocks in §7 |
 | Count-up stats | removed (§7, previous version) | 12 and 9 count up once on the at-a-glance band |
@@ -704,7 +704,8 @@ hero** and add a quote button to it. What changed — do not put these back:
   it); "x" is rejected (needs an email or 7+ digits); Manufacturer no longer
   autofills the buyer's company; examples read "e.g. …"; the failure
   message's email is a mailto link; on phones the form comes before the
-  facts; the footer quote button is hidden on /quote.
+  facts; the footer quote button is hidden on /quote (the footer has no
+  quote link at all since Dec 2026, §17).
 - "Enquire" rows link to `/quote/?category=<slug>` or `?industry=<slug>`;
   the form writes the choice into the notes (names come from the page, never
   from the URL).
@@ -721,6 +722,9 @@ hero** and add a quote button to it. What changed — do not put these back:
   wordmark, registered name, tagline and a "Request a quote" text link on
   the left; Email · Phone/WhatsApp · Office columns; © and Back to top. The
   big CTA block went. The footer is the one place contact details appear.
+  **Superseded Dec 2026 (client request):** the footer lists the pages
+  again and has no quote link, reversing this "no navigation" footer; see
+  §17 "Header and footer" before changing it.
 - /about no longer has the registered-details band; its lead is the
   client's sentence ("… is a registered trading company in Guangzhou,
   Guangdong Province, China."), with the registered name from company.ts.
@@ -830,10 +834,22 @@ the Steel & metals row). The Chinese statement's 矿浆 (ore slurry) became 浆�
   page white with a 1px underline); the language link; a white "Request a
   quote" button.
 - **Phones keep a short white "Quote" button in the header**, next to the
-  "Menu" text button (client decision, 2 Dec 2026; §13, phones are the main
-  visitors). The reference shows Menu only. The drawer opens with a full
-  "Request a quote" button, then the nav and the language link. Below
-  18.75rem the Quote button gives way, leaving the wordmark and Menu.
+  menu button (client decision, 2 Dec 2026; §13, phones are the main
+  visitors). The reference shows Menu only. Below 18.75rem the Quote button
+  gives way, leaving the mark and the menu button.
+- **Hamburger and full-height menu (Dec 2026).** Below 900px a hamburger
+  replaces the "Menu" text button: three 1.5px lines, 22×14, in a 44×44
+  button, crossing into an ✕ when open (aria-controls, aria-expanded and the
+  open/close labels from i18n kept). The menu is a navy panel fixed from
+  under the bar (its real foot, written by `header.ts`) to the bottom of the
+  screen, scrolling on its own: the six pages as 64px rows in `--fs-tile`
+  with a hairline under each and a drawn arrow (current page underlined);
+  the language link as a 44px outlined button; and pinned at the foot a
+  full-width white "Request a quote" button, then the email address and
+  "WhatsApp" as 44px links. While open, `<html>` carries `menu-open`
+  (overflow hidden) and main, the footer and the skip link are `inert`.
+  Esc, a tap outside the panel, following a link or widening past 900px
+  closes it and undoes both.
 - **Logo (6 Dec 2026).** The client's mark replaces the text wordmark in
   the header (36px tall) and footer (44px). `public/treteone-logo.svg` is the
   file as supplied (one vector path, navy `#0B1B63`, invisible on navy);
@@ -846,9 +862,20 @@ the Steel & metals row). The Chinese statement's 矿浆 (ore slurry) became 浆�
   `aria-hidden`, so the link is still announced once, as "Treteone". Mark,
   name, Quote and Menu need about 341px, so below 21.5rem the header name
   is hidden and the mark stands alone; the footer always shows it.
-- Footer: content unchanged from §16 (wordmark, registered name, tagline,
-  quote link, email, phone/WhatsApp, both addresses, © and Back to top),
-  restyled on the v3 grid. It keeps more than the reference shows.
+- **Footer (Dec 2026, client request): it lists the pages again and has no
+  quote link.** This reverses the Nov 2026 "no navigation" footer (§15,
+  §16): do not take the pages out again, and do not put the quote link
+  back (every page ends on `ClosingCTA` or the form, and the header's Quote
+  button is sticky). Designed for the phone first, one column: logo and
+  name, tagline (16px); contact rows Email, Phone, WhatsApp, each a
+  whole-row link at least 72px tall (label `--fs-label` at `--on-dark-5`
+  over the value in General Sans `--fs-lead`, arrow on the right,
+  hairlines; WhatsApp shows `phoneDisplay` and opens `whatsappUrl`); Pages
+  (the six nav pages and the other-language link, two columns, 44px
+  targets); Office (registered name, then both addresses); legal row with ©
+  and "Back to top" beside a 36px round outlined arrow. From 900px: four
+  columns, brand | contact rows | pages (one column) | office, over the
+  same legal row. The legal row is never hidden by the scroll reveal.
 
 ### Rolling hero (§6 behaviour unchanged)
 - Every `rolling-hero.ts` hook and class is kept (`data-hero*`, `.hero__seg`,
