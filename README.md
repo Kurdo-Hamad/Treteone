@@ -21,7 +21,7 @@ static output · Cloudflare Pages.
 | `npm run budget` | §10 first-load payload check, all 16 routes, against the 1.5 MB budget (run after a build) |
 | `npm run fonts:sc` | Rebuild the Noto Sans SC subset. Add `-- --force` to rebuild unconditionally. |
 | `npm run placeholders` | Fill any image slot that has no file with a §10 plate. Add `-- --force` to replace existing images. |
-| `npm run test:quote` | Exercise the §8 quote endpoint offline (55 assertions). Also fails if the form's limits in `functions/` and `src/data/` differ. |
+| `npm run test:quote` | Exercise the §8 quote endpoint offline (56 assertions). Also fails if the form's limits in `functions/` and `src/data/` differ. |
 | `NODE_PATH="$(npm root -g)" node scripts/make-og-cards.mjs` | Re-render the share cards `public/og-card.png` and `public/og-card-zh.png` after a headline change. Needs a global Playwright; not part of the build. |
 
 GitHub runs the form tests, the type check, the build and the page-weight check
@@ -204,7 +204,7 @@ and `Footer` wrap every page from `Base.astro`.
 ### Verified, not assumed
 
 - `npm run check`: 94 files, 0 errors, 0 warnings, 0 hints (16 Dec 2026).
-- `npm run test:quote`: 55/55 (16 Dec 2026).
+- `npm run test:quote`: 56/56 (16 Dec 2026).
 - **Every internal link resolves.** 522 `href`s across the 17 built pages (design v3),
   including every `#slug` anchor into `/products/` and `/industries/`, checked
   against the built HTML. Every link carries its trailing slash, so none costs

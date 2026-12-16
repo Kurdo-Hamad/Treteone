@@ -170,7 +170,9 @@ providerDown = true;
 r = await onRequestPost({ request: post(base), env: ENV });
 check('provider down: JSON says not sent, 502', r.status === 502 && (await r.json()).code === 'not-sent');
 r = await onRequestPost({ request: post(base, { json: false }), env: ENV });
-check('provider down: no-JS page names the address', r.status === 502 && (await r.text()).includes('sales@treteone.com'));
+const downPage = await r.text();
+check('provider down: no-JS page names the address', r.status === 502 && downPage.includes('sales@treteone.com'));
+check('  and Cloudflare is told not to hide it', /<!--email_off-->[^<]*sales@treteone\.com[^<]*<!--\/email_off-->/.test(downPage));
 providerDown = false;
 
 // 13. subject and type are tidied

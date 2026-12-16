@@ -261,6 +261,10 @@ type Refusal = 'unreadable' | 'contact' | 'too-many' | 'bad-type' | 'too-large' 
  * The no-JavaScript path. §7 forbids a redirect, so the POST answers with the
  * outcome directly. Plain, self-contained, and styled by a stylesheet served
  * from our own origin so the CSP needs no exception.
+ *
+ * The email_off comments keep Cloudflare's address obfuscation off this one
+ * paragraph. It replaces an address with "[email protected]" until a script
+ * restores it, and the visitor who sees this page is the one without scripts.
  */
 function htmlResponse(
   lang: Lang,
@@ -285,7 +289,7 @@ function htmlResponse(
 <body class="state-${state}">
 <main class="panel">
 <h1>${escapeHtml(title)}</h1>
-<p>${escapeHtml(body)}</p>
+<p><!--email_off-->${escapeHtml(body)}<!--/email_off--></p>
 ${ref ? `<p class="ref">${escapeHtml(m.reference)} <b>${escapeHtml(ref)}</b></p>` : ''}
 <p><a href="/${lang === 'zh' ? 'zh/' : ''}">${escapeHtml(m.back)}</a></p>
 </main>
