@@ -1,0 +1,36 @@
+# Runs the project's own checks on every change, so they do not depend on
+# someone remembering to. A red cross here means: do not merge yet.
+#
+# Cloudflare builds and deploys separately. Still read its build log after a
+# deploy (README, "Deploying").
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Quote form tests
+        run: npm run test:quote
+      - name: Types and templates
+        run: npm run check
+      - name: Build (also checks the Chinese font)
+        run: npm run build
+      - name: Page weight
+        run: npm run budget
+      - name: The committed Chinese font matches the copy
+        run: git diff --exit-code -- public/fonts

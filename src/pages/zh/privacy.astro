@@ -1,0 +1,11 @@
+---
+import Page from '../privacy.astro';
+
+/**
+ * /zh/privacy — the same page as /privacy. Every string resolves from the route's
+ * language (getLangFromUrl reads /zh/ from Astro.url), so the two languages
+ * share one template and cannot drift apart.
+ */
+---
+
+<Page />

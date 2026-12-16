@@ -3,8 +3,9 @@
  *
  * A Cloudflare Pages Function. Pages compiles /functions at the repo root
  * separately from the static Astro build in dist/, and serves this at
- * POST /api/quote. It cannot import from src/, which is why the limits below
- * are duplicated rather than shared; both copies carry the same warning.
+ * POST /api/quote. It does not import from src/, so the limits, extensions and
+ * enquiry types below are duplicated rather than shared. `npm run test:quote`
+ * fails if the two copies ever differ.
  *
  * What it does, in order: reject bots, validate attachments, email
  * sales@treteone.com with everything attached, and answer with a reference
@@ -41,15 +42,17 @@ interface PagesContext {
   readonly env: Env;
 }
 
-/* ⚠ MUST MATCH src/data/quote.ts. See the warning there. */
-const LIMITS = {
+/* ⚠ MUST MATCH src/data/quote.ts — LIMITS, ACCEPTED_EXTENSIONS and
+   ENQUIRY_TYPES. Exported so scripts/test-quote-function.mjs can compare them;
+   Pages only treats onRequest* exports as routes. */
+export const LIMITS = {
   maxFiles: 5,
   maxFileBytes: 10 * 1024 * 1024,
   maxTotalBytes: 20 * 1024 * 1024,
   minSecondsBeforeSubmit: 3,
 } as const;
 
-const ACCEPTED_EXTENSIONS = [
+export const ACCEPTED_EXTENSIONS = [
   '.pdf',
   '.jpg',
   '.jpeg',
@@ -63,10 +66,46 @@ const ACCEPTED_EXTENSIONS = [
   '.csv',
 ];
 
+export const ENQUIRY_TYPES = [
+  'spare-part',
+  'equipment',
+  'machinery',
+  'automation',
+  'instrumentation',
+  'other',
+];
+
 const DEFAULT_TO = 'sales@treteone.com';
 
 /** Long enough for a full BOQ pasted into a note; short enough to stop abuse. */
 const MAX_FIELD_CHARS = 8000;
+
+/** The subject is a label, not a field dump: one line, readable in an inbox. */
+const MAX_SUBJECT_SUMMARY_CHARS = 120;
+
+/**
+ * Room for the text fields and multipart framing on top of the attachments.
+ * A body that declares itself larger than this is refused before it is read,
+ * so it never fills the Worker's memory.
+ */
+const MAX_BODY_BYTES = LIMITS.maxTotalBytes + 1024 * 1024;
+
+/**
+ * public/_headers covers static files only. Cloudflare does not apply it to a
+ * response a Function generates, so the function sends its own. Keep the policy
+ * as strict as the site's: this page loads one stylesheet, its fonts and a
+ * favicon, all from our own origin.
+ */
+const SECURITY_HEADERS = {
+  'content-security-policy':
+    "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'DENY',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+  'strict-transport-security': 'max-age=31536000; includeSubDomains',
+  'cache-control': 'no-store',
+} as const;
 
 /* -------------------------------------------------------------- messages */
 
@@ -102,6 +141,15 @@ type Lang = keyof typeof MESSAGES;
 const text = (value: FormDataEntryValue | null): string =>
   typeof value === 'string' ? value.trim().slice(0, MAX_FIELD_CHARS) : '';
 
+/** Collapses line breaks and runs of space, then trims to a subject's length. */
+function subjectLine(value: string): string {
+  const flat = value.replace(/[\s\u0000-\u001f\u007f]+/g, ' ').trim();
+  const chars = Array.from(flat);
+  return chars.length > MAX_SUBJECT_SUMMARY_CHARS
+    ? `${chars.slice(0, MAX_SUBJECT_SUMMARY_CHARS - 1).join('')}…`
+    : flat;
+}
+
 /** TO-20260911-K7Q3M. Unambiguous alphabet: no O/0, no I/1. */
 function reference(): string {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -113,9 +161,17 @@ function reference(): string {
   return `TO-${today}-${suffix}`;
 }
 
-/** btoa() cannot take a whole megabyte at once; feed it in chunks. */
-function toBase64(buffer: ArrayBuffer): string {
-  const bytes = new Uint8Array(buffer);
+/**
+ * The Workers runtime has a native encoder, measured at about a quarter of the
+ * CPU time of the loop below (Dec 2026: a 3 MB photo, 103 ms down to 21 ms).
+ * CPU time is the limit that matters here: a request that overruns it is
+ * killed, and the enquiry with it. The loop stays for runtimes without it
+ * (Node 22, which runs the tests); btoa() cannot take a whole megabyte at once.
+ */
+function toBase64(bytes: Uint8Array): string {
+  const native = (bytes as Uint8Array & { toBase64?: () => string }).toBase64;
+  if (typeof native === 'function') return native.call(bytes);
+
   const CHUNK = 0x8000;
   let binary = '';
   for (let i = 0; i < bytes.length; i += CHUNK) {
@@ -129,6 +185,55 @@ const extensionOf = (name: string): string => {
   return dot === -1 ? '' : name.slice(dot).toLowerCase();
 };
 
+/* -- what a file really is ------------------------------------------------- */
+
+const startsWith = (bytes: Uint8Array, signature: readonly number[], at = 0): boolean =>
+  signature.every((byte, i) => bytes[at + i] === byte);
+
+const ascii = (bytes: Uint8Array, from: number, to: number): string =>
+  String.fromCharCode(...bytes.subarray(from, to));
+
+/**
+ * Does the content look like something we accept, whatever the name says?
+ *
+ * The name alone proves nothing: a program renamed drawing.pdf passed the
+ * extension check and would have been emailed to staff. So the first bytes have
+ * to belong to one of the accepted formats.
+ *
+ * Deliberately loose about WHICH accepted format. Phones save HEIC or WebP as
+ * .jpg, and some systems export a table of text or HTML as .xls. Those are
+ * honest files, and a rejected enquiry is worse than an untidy one (§8).
+ * This is not a virus scan: a real Excel file can still carry macros.
+ */
+export function contentMatches(extension: string, bytes: Uint8Array): boolean {
+  const office = extension === '.xls' || extension === '.xlsx';
+
+  // ZIP (.xlsx) and OLE (.xls, and .xlsx with a password) — spreadsheets only.
+  if (startsWith(bytes, [0x50, 0x4b, 0x03, 0x04])) return office;
+  if (startsWith(bytes, [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1])) return office;
+
+  if (extension === '.csv' || office) {
+    // Text, or a table exported as text: no NUL bytes, unless it is UTF-16
+    // (which Excel writes, and which announces itself with a byte-order mark).
+    // Programs are full of NULs; scripts announce themselves with "#!".
+    const utf16 = startsWith(bytes, [0xff, 0xfe]) || startsWith(bytes, [0xfe, 0xff]);
+    const sample = bytes.subarray(0, 4096);
+    return utf16 || (!sample.includes(0) && !startsWith(bytes, [0x23, 0x21]));
+  }
+
+  // PDF readers accept a little junk before the header; so does this.
+  if (extension === '.pdf') return ascii(bytes, 0, 1024).includes('%PDF-');
+
+  // Any accepted image format, under any accepted image name.
+  return (
+    startsWith(bytes, [0xff, 0xd8, 0xff]) || // JPEG
+    startsWith(bytes, [0x89, 0x50, 0x4e, 0x47]) || // PNG
+    ascii(bytes, 0, 4) === 'GIF8' ||
+    (ascii(bytes, 0, 4) === 'RIFF' && ascii(bytes, 8, 12) === 'WEBP') ||
+    ascii(bytes, 4, 8) === 'ftyp' // HEIC, HEIF and AVIF
+  );
+}
+
 const looksLikeEmail = (value: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 const escapeHtml = (value: string): string =>
@@ -141,9 +246,16 @@ const escapeHtml = (value: string): string =>
 function jsonResponse(body: unknown, status: number): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    headers: { ...SECURITY_HEADERS, 'content-type': 'application/json; charset=utf-8' },
   });
 }
+
+/**
+ * Why a submission was refused. The browser script turns the code into the
+ * page's own wording, in the page's language, from the data attributes
+ * QuoteForm.astro renders. `message` is only for someone reading the raw reply.
+ */
+type Refusal = 'unreadable' | 'contact' | 'too-many' | 'bad-type' | 'too-large' | 'total' | 'not-sent';
 
 /**
  * The no-JavaScript path. §7 forbids a redirect, so the POST answers with the
@@ -182,7 +294,7 @@ ${ref ? `<p class="ref">${escapeHtml(m.reference)} <b>${escapeHtml(ref)}</b></p>
 
   return new Response(html, {
     status,
-    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+    headers: { ...SECURITY_HEADERS, 'content-type': 'text/html; charset=utf-8' },
   });
 }
 
@@ -204,23 +316,33 @@ async function sendEmail(
   const from = env.QUOTE_FROM;
   if (!key || !from) return false;
 
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      authorization: `Bearer ${key}`,
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify({
-      from,
-      to: [env.QUOTE_TO ?? DEFAULT_TO],
-      subject,
-      text: bodyText,
-      ...(replyTo ? { reply_to: replyTo } : {}),
-      ...(attachments.length > 0 ? { attachments } : {}),
-    }),
-  });
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${key}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        from,
+        to: [env.QUOTE_TO ?? DEFAULT_TO],
+        subject,
+        text: bodyText,
+        ...(replyTo ? { reply_to: replyTo } : {}),
+        ...(attachments.length > 0 ? { attachments } : {}),
+      }),
+    });
 
-  return response.ok;
+    // The status only. The body could repeat the buyer's details, and logs are
+    // not the place for them.
+    if (!response.ok) console.error(`quote: the email provider answered ${response.status}`);
+    return response.ok;
+  } catch {
+    // Provider unreachable. Uncaught, this became a bare Cloudflare error page
+    // for anyone without JavaScript; now it is the ordinary "email us" message.
+    console.error('quote: the email provider could not be reached');
+    return false;
+  }
 }
 
 /* --------------------------------------------------------------- handler */
@@ -231,16 +353,29 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');
   const contactEmail = env.QUOTE_TO ?? DEFAULT_TO;
 
+  let lang: Lang = 'en';
+  const refuse = (
+    status: number,
+    code: Refusal,
+    message: string,
+    extra: Record<string, string> = {},
+  ): Response =>
+    wantsJson
+      ? jsonResponse({ ok: false, code, message, ...extra }, status)
+      : htmlResponse(lang, 'error', null, contactEmail, status);
+
+  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) {
+    return refuse(413, 'total', 'The submission is too large.');
+  }
+
   let form: FormData;
   try {
     form = await request.formData();
   } catch {
-    return wantsJson
-      ? jsonResponse({ ok: false, message: 'Could not read the submission.' }, 400)
-      : htmlResponse('en', 'error', null, contactEmail, 400);
+    return refuse(400, 'unreadable', 'Could not read the submission.');
   }
 
-  const lang: Lang = text(form.get('lang')) === 'zh' ? 'zh' : 'en';
+  lang = text(form.get('lang')) === 'zh' ? 'zh' : 'en';
 
   /* -- §7 spam: honeypot ------------------------------------------------- */
   // No person can see, tab to or hear this field. Anything in it is a bot, so
@@ -266,14 +401,14 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   /* -- fields ------------------------------------------------------------ */
 
   const contact = text(form.get('contact'));
-  if (contact === '') {
-    return wantsJson
-      ? jsonResponse({ ok: false, message: 'A contact is required.' }, 422)
-      : htmlResponse(lang, 'error', null, contactEmail, 422);
-  }
+  if (contact === '') return refuse(422, 'contact', 'A contact is required.');
+
+  // An unknown type is filed as "other", never refused: no enquiry is lost to a
+  // mismatch between this list and the form's.
+  const type = text(form.get('type'));
 
   const fields = {
-    type: text(form.get('type')) || 'other',
+    type: ENQUIRY_TYPES.includes(type) ? type : 'other',
     part: text(form.get('part')),
     manufacturer: text(form.get('manufacturer')),
     quantity: text(form.get('quantity')),
@@ -288,35 +423,36 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const files = uploads.filter((file) => file.size > 0);
 
   if (files.length > LIMITS.maxFiles) {
-    return wantsJson
-      ? jsonResponse({ ok: false, message: `No more than ${LIMITS.maxFiles} files.` }, 413)
-      : htmlResponse(lang, 'error', null, contactEmail, 413);
+    return refuse(413, 'too-many', `No more than ${LIMITS.maxFiles} files.`);
   }
 
   let total = 0;
   for (const file of files) {
     total += file.size;
-    if (file.size > LIMITS.maxFileBytes || !ACCEPTED_EXTENSIONS.includes(extensionOf(file.name))) {
-      return wantsJson
-        ? jsonResponse({ ok: false, message: `${file.name} was rejected.` }, 415)
-        : htmlResponse(lang, 'error', null, contactEmail, 415);
+    if (!ACCEPTED_EXTENSIONS.includes(extensionOf(file.name))) {
+      return refuse(415, 'bad-type', `${file.name} is not an accepted type.`, { file: file.name });
+    }
+    if (file.size > LIMITS.maxFileBytes) {
+      return refuse(413, 'too-large', `${file.name} is too large.`, { file: file.name });
     }
   }
   if (total > LIMITS.maxTotalBytes) {
-    return wantsJson
-      ? jsonResponse({ ok: false, message: 'Attachments are too large in total.' }, 413)
-      : htmlResponse(lang, 'error', null, contactEmail, 413);
+    return refuse(413, 'total', 'Attachments are too large in total.');
   }
 
   const attachments: Attachment[] = [];
   for (const file of files) {
-    attachments.push({ filename: file.name, content: toBase64(await file.arrayBuffer()) });
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (!contentMatches(extensionOf(file.name), bytes)) {
+      return refuse(415, 'bad-type', `${file.name} is not what its name says.`, { file: file.name });
+    }
+    attachments.push({ filename: file.name, content: toBase64(bytes) });
   }
 
   /* -- compose ----------------------------------------------------------- */
 
   const ref = reference();
-  const summary = fields.part || fields.manufacturer || fields.type;
+  const summary = subjectLine(fields.part || fields.manufacturer || fields.type);
   const subject = `${suspiciouslyFast ? '[CHECK] ' : ''}${ref} — ${summary}`;
 
   const body = [
@@ -354,9 +490,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   if (!sent) {
     // Configuration missing, or the provider refused. Never pretend it worked:
     // the form then tells the buyer to email directly, and the enquiry lives.
-    return wantsJson
-      ? jsonResponse({ ok: false, message: MESSAGES[lang].errorBody(contactEmail) }, 502)
-      : htmlResponse(lang, 'error', null, contactEmail, 502);
+    return refuse(502, 'not-sent', MESSAGES[lang].errorBody(contactEmail));
   }
 
   return wantsJson

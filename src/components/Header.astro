@@ -36,6 +36,14 @@ const other =
   otherRaw && /\/404\/?$/.test(otherRaw.href)
     ? { ...otherRaw, href: localisePath(homeHref, otherRaw.lang) }
     : otherRaw;
+// The link shows the short form ("EN"); its accessible name has to contain that
+// text, or voice control cannot select it (WCAG 2.5.3).
+const otherLanguage = other && languages[other.lang];
+const switchLabel = otherLanguage ? t('lang.switchTo')(otherLanguage.label) : '';
+const otherName =
+  otherLanguage && !otherLanguage.label.includes(otherLanguage.short)
+    ? `${otherLanguage.short} ${switchLabel}`
+    : switchLabel;
 const quote = localisePath(quoteHref, lang);
 const nav = primaryNav.map((item) => {
   const href = localisePath(item.href, lang);
@@ -71,7 +79,7 @@ const nav = primaryNav.map((item) => {
             href={other.href}
             hreflang={other.hreflang}
             lang={other.hreflang}
-            aria-label={t('lang.switchTo')(languages[other.lang].label)}
+            aria-label={otherName}
           >
             {languages[other.lang].short}
           </a>

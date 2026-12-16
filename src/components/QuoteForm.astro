@@ -2,6 +2,7 @@
 import { categories } from '~/data/categories';
 import { company, mailHref } from '~/data/company';
 import { industries } from '~/data/industries';
+import { privacyHref } from '~/data/navigation';
 import {
   ACCEPT_ATTRIBUTE,
   QUOTE_ENDPOINT,
@@ -9,7 +10,7 @@ import {
   enquiryTypes,
   mb,
 } from '~/data/quote';
-import { getLangFromUrl, pick, useTranslations } from '~/i18n/ui';
+import { getLangFromUrl, localisePath, pick, useTranslations } from '~/i18n/ui';
 
 /**
  * /quote — CLAUDE.md §8, the only conversion point on the site. It must work.
@@ -99,8 +100,6 @@ const prefill = JSON.stringify({
       data-max-files={QUOTE_LIMITS.maxFiles}
       data-max-file-bytes={QUOTE_LIMITS.maxFileBytes}
       data-max-total-bytes={QUOTE_LIMITS.maxTotalBytes}
-      data-max-file-mb={maxFileMb}
-      data-max-total-mb={maxTotalMb}
       data-accept={ACCEPT_ATTRIBUTE}
       data-msg-sending={t('quote.sending')}
       data-msg-submit={t('quote.submit')}
@@ -117,7 +116,6 @@ const prefill = JSON.stringify({
       data-msg-file-too-large={t('quote.error.fileTooLarge')('{name}', maxFileMb)}
       data-msg-total-too-large={t('quote.error.totalTooLarge')(maxTotalMb)}
       data-msg-bad-type={t('quote.error.badType')('{name}')}
-      data-msg-files-selected={t('quote.files.selected')(0).replace('0', '{n}')}
     >
       <input type="hidden" name="lang" value={lang} />
       {/* §8 timing check. Set by the script on load; empty means no script ran,
@@ -231,6 +229,9 @@ const prefill = JSON.stringify({
           {t('quote.submit')}
         </button>
         <p class="quote__hint" id="quote-hint">{t('quote.hint')}</p>
+        <p class="quote__hint">
+          <a class="quote__direct" href={localisePath(privacyHref, lang)}>{t('quote.privacy')}</a>
+        </p>
       </div>
 
       {/*

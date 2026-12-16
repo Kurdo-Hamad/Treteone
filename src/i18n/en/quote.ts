@@ -33,13 +33,14 @@ export const quote = {
   // The aside's FILES line, and the file input's accessible description.
   'quote.files.hint': (maxFiles: number, maxMb: number, totalMb: number) =>
     `PDF, images and Excel. Up to ${maxFiles} files, ${maxMb} MB each, ${totalMb} MB in total.`,
-  'quote.files.selected': (n: number) => (n === 1 ? '1 file attached' : `${n} files attached`),
   'quote.notes.label': 'Anything else we should know',
   'quote.name.label': 'Name and company',
   'quote.contact.label': 'Email or WhatsApp (required)',
   'quote.submit': 'Send request',
   'quote.hint':
     'Only the contact field is required. A blurred nameplate photograph and a way to reach you is enough to start.',
+
+  'quote.privacy': 'How we handle what you send',
 
   // Placeholders. Examples, never defaults — the "e.g." says so, so an
   // example is never mistaken for an answer already typed in.

@@ -11,6 +11,9 @@
 #
 # If a build ever needs 'unsafe-inline' to render, the fix is the markup, not
 # this file.
+#
+# These rules cover static files only. The quote function's own replies get
+# their headers from functions/api/quote.ts.
 
 /*
   X-Content-Type-Options: nosniff
@@ -25,8 +28,9 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Font filenames are stable rather than fingerprinted. A year is still right —
-# replacing a face means replacing the file, which is a deliberate act.
+# Font filenames are stable rather than fingerprinted. A year is still right:
+# the Latin faces do not change, and the generated Chinese font carries its
+# version in the address (?v=…), so a new one is always a new address.
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 

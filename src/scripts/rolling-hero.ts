@@ -1,7 +1,7 @@
 /**
  * Homepage rolling hero (CLAUDE.md §6, approved mockup #v-home).
  *
- * Four tab panels, 4s each. Every panel is complete in the HTML; this script
+ * Four tab panels, each shown for --hero-dwell (tokens.css). Every panel is complete in the HTML; this script
  * only moves the selection — it never writes copy, so translations stay in
  * src/i18n and the page reads correctly with JS off (panel one stays up).
  *
