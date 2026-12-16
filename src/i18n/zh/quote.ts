@@ -30,12 +30,12 @@ export const quote: QuoteStrings = {
   'quote.files.label': '附件',
   'quote.files.hint': (maxFiles: number, maxMb: number, totalMb: number) =>
     `支持 PDF、图片和 Excel。最多 ${maxFiles} 个文件，单个不超过 ${maxMb} MB，合计不超过 ${totalMb} MB。`,
-  'quote.files.selected': (n: number) => `已选择 ${n} 个文件`,
   'quote.notes.label': '其他需要说明的信息',
   'quote.name.label': '姓名与公司',
   'quote.contact.label': '邮箱或 WhatsApp（必填）',
   'quote.submit': '提交需求',
   'quote.hint': '只有联系方式为必填项。一张模糊的铭牌照片，加上一个联系方式，就足以开始。',
+  'quote.privacy': '我们如何处理您发送的信息',
 
   'quote.part.placeholder': '例如 6ES7 214-1AG40-0XB0',
   'quote.manufacturer.placeholder': '例如 Siemens',

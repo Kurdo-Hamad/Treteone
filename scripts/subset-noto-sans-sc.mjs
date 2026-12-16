@@ -21,8 +21,10 @@
  * is missing, so nothing can fall back to a system face silently.
  *
  * Source font: Noto Sans SC variable (wght 100-900), SIL Open Font License 1.1.
- * It is ~10 MB and is NOT committed — it is cached under node_modules/.cache
- * and re-fetched only when the glyph set actually changes.
+ * It is ~17 MB and is NOT committed — it is cached under node_modules/.cache
+ * and re-fetched only when the glyph set actually changes. Commit the rebuilt
+ * noto-sans-sc.* files with the copy that changed them: Cloudflare then finds
+ * them up to date and the deploy needs no download at all.
  */
 import { mkdir, readFile, writeFile, readdir, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -42,8 +44,15 @@ const CSS = join(outDir, 'noto-sans-sc.css');
 const MANIFEST = join(outDir, 'noto-sans-sc.manifest.json');
 const SOURCE_TTF = join(cacheDir, 'NotoSansSC-VariableFont_wght.ttf');
 
+/* Google's own font repository, at one fixed commit, with the file's SHA-256.
+   The address cannot start serving something else, and a file that does not
+   match is refused rather than built into the site. To move to a newer release,
+   change both lines together. */
 const SOURCE_URL =
-  'https://fonts.gstatic.com/s/notosanssc/v40/k3kXo84MPvpLmixcA63oeALhKYiJ-Q7m8w.ttf';
+  'https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf';
+const SOURCE_SHA256 = 'a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da';
+
+const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 
 /**
  * The site draws CJK at 400 (body), 500 (h1, h2, buttons) and 600 (h3, footer
@@ -112,10 +121,10 @@ function toUnicodeRanges(codepoints) {
 async function loadSourceFont() {
   if (existsSync(SOURCE_TTF)) {
     const cached = await readFile(SOURCE_TTF);
-    if (cached.length > 1_000_000) return cached;
+    if (sha256(cached) === SOURCE_SHA256) return cached;
   }
 
-  console.log('  fetching Noto Sans SC variable (~10 MB, cached after this)…');
+  console.log('  fetching Noto Sans SC variable (~17 MB, cached after this)…');
   const response = await fetch(SOURCE_URL);
   if (!response.ok) {
     throw new Error(
@@ -124,6 +133,9 @@ async function loadSourceFont() {
     );
   }
   const buffer = Buffer.from(await response.arrayBuffer());
+  if (sha256(buffer) !== SOURCE_SHA256) {
+    throw new Error('The downloaded source font is not the expected file (SHA-256 mismatch).');
+  }
   await mkdir(cacheDir, { recursive: true });
   await writeFile(SOURCE_TTF, buffer);
   return buffer;
@@ -192,6 +204,13 @@ const subset = await subsetFont(source, glyphString, {
 
 await writeFile(WOFF2, subset);
 
+/* Browsers keep /fonts/* for a year (public/_headers), and this file's name
+   never changes. The version in the address does, so a returning visitor gets
+   new characters as soon as the copy uses them. Base.astro puts the same
+   version on the stylesheet. */
+const version = sha256(subset).slice(0, 10);
+const WOFF2_URL = `/fonts/noto-sans-sc.woff2?v=${version}`;
+
 const unicodeRanges = toUnicodeRanges(codepoints);
 
 const css = `/* Noto Sans SC — self-hosted subset (CLAUDE.md §8: no Google Fonts at runtime).
@@ -210,7 +229,7 @@ const css = `/* Noto Sans SC — self-hosted subset (CLAUDE.md §8: no Google Fo
    Source: Noto Sans SC variable, SIL Open Font License 1.1 — see LICENSES.md. */
 @font-face {
   font-family: "Noto Sans SC";
-  src: url("/fonts/noto-sans-sc.woff2") format("woff2");
+  src: url("${WOFF2_URL}") format("woff2");
   font-weight: ${WEIGHT_RANGE.min} ${WEIGHT_RANGE.max};
   font-style: normal;
   font-display: swap;
@@ -224,7 +243,7 @@ ${
    ones. Its range is only these code points, so Latin text is unaffected. */
 @font-face {
   font-family: "Noto Sans SC Punct";
-  src: url("/fonts/noto-sans-sc.woff2") format("woff2");
+  src: url("${WOFF2_URL}") format("woff2");
   font-weight: ${WEIGHT_RANGE.min} ${WEIGHT_RANGE.max};
   font-style: normal;
   font-display: swap;
@@ -241,6 +260,7 @@ await writeFile(
   `${JSON.stringify(
     {
       hash,
+      version,
       generated: new Date().toISOString(),
       glyphCount: codepoints.length,
       weightRange: [WEIGHT_RANGE.min, WEIGHT_RANGE.max],

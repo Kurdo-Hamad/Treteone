@@ -3,6 +3,7 @@ import { brands } from './brands';
 import { common } from './common';
 import { home } from './home';
 import { industries } from './industries';
+import { privacy } from './privacy';
 import { products } from './products';
 import { quote } from './quote';
 import { sourcing } from './sourcing';
@@ -23,10 +24,11 @@ import { sourcing } from './sourcing';
  *   brands      /brands
  *   about       /about
  *   quote       /quote and the form
+ *   privacy     /privacy
  *
  * `UIKey` is still one union over every key, so t('…') works unchanged.
  */
-const modules = { common, home, products, industries, sourcing, brands, about, quote };
+const modules = { common, home, products, industries, sourcing, brands, about, quote, privacy };
 
 // A key defined in two modules would silently lose one value to the spread
 // below. Fail the build instead. This runs at build time only — nothing in
@@ -49,6 +51,7 @@ export const en = {
   ...brands,
   ...about,
   ...quote,
+  ...privacy,
 };
 
 export type UIStrings = typeof en;

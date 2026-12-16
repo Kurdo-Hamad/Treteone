@@ -12,6 +12,8 @@
  * value in them arrive with a {name} or {n} placeholder to fill.
  */
 
+import { shrinkPhoto } from './shrink-photo';
+
 const form = document.querySelector<HTMLFormElement>('[data-quote-form]');
 
 if (form) {
@@ -108,6 +110,23 @@ if (form) {
     show('error', data['msgErrorTitle'] ?? '', message);
   };
 
+  /**
+   * The server repeats every check and answers with a code. Say it in the
+   * page's own words and language, as if the check had run here.
+   */
+  const refusal = (payload: { code?: string; file?: string } | null): string => {
+    const named = (template: string | undefined) =>
+      template?.replace('{name}', () => payload?.file ?? '');
+    const known: Record<string, string | undefined> = {
+      contact: data['msgContactRequired'],
+      'too-many': data['msgTooManyFiles'],
+      'bad-type': named(data['msgBadType']),
+      'too-large': named(data['msgFileTooLarge']),
+      total: data['msgTotalTooLarge'],
+    };
+    return known[payload?.code ?? ''] ?? data['msgErrorBody'] ?? '';
+  };
+
   const clearResult = () => {
     if (!result) return;
     result.textContent = '';
@@ -139,11 +158,11 @@ if (form) {
       const dot = file.name.lastIndexOf('.');
       const extension = dot === -1 ? '' : file.name.slice(dot).toLowerCase();
       if (!accepted.includes(extension)) {
-        return (data['msgBadType'] ?? '{name}').replace('{name}', file.name);
+        return (data['msgBadType'] ?? '{name}').replace('{name}', () => file.name);
       }
 
       if (file.size > maxFileBytes) {
-        return (data['msgFileTooLarge'] ?? '{name}').replace('{name}', file.name);
+        return (data['msgFileTooLarge'] ?? '{name}').replace('{name}', () => file.name);
       }
     }
 
@@ -216,14 +235,21 @@ if (form) {
     }
 
     try {
+      const body = new FormData(form);
+      const files = body.getAll('files').filter((entry) => entry instanceof File);
+      body.delete('files');
+      // One at a time: five full-size photos decoded at once is a lot of memory
+      // for a phone.
+      for (const file of files) body.append('files', await shrinkPhoto(file));
+
       const response = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
+        body,
         headers: { Accept: 'application/json' },
       });
 
       const payload = (await response.json().catch(() => null)) as
-        | { ok?: boolean; reference?: string; message?: string }
+        | { ok?: boolean; reference?: string; code?: string; file?: string }
         | null;
 
       if (response.ok && payload?.ok) {
@@ -237,7 +263,7 @@ if (form) {
         // A fresh stamp, so a second enquiry is not read as a bot replaying.
         if (timeField) timeField.value = String(Date.now());
       } else {
-        fail(payload?.message ?? data['msgErrorBody'] ?? '');
+        fail(refusal(payload));
       }
     } catch {
       // Offline, blocked, or the function is down. Say so and give them the
@@ -252,9 +278,3 @@ if (form) {
     }
   });
 }
-
-/* This file is loaded as a module by its component and has no imports or
-   exports of its own, which would leave TypeScript treating it as a global
-   script — every top-level name shared with every other script in src/scripts.
-   The empty export makes it a module, so its scope is its own. */
-export {};

@@ -215,9 +215,9 @@ function measure(route, htmlPath) {
   return { total, deferred };
 }
 
-const PAGES = ['', 'products/', 'industries/', 'sourcing/', 'brands/', 'about/', 'quote/'];
+const PAGES = ['', 'products/', 'industries/', 'sourcing/', 'brands/', 'about/', 'quote/', 'privacy/'];
 
-// All fourteen routes (§3): seven pages, each in both languages.
+// All sixteen routes (§3): eight pages, each in both languages.
 const routes = ['', 'zh/'].flatMap((prefix) =>
   PAGES.map((page) => [`/${prefix}${page}`, `${prefix}${page}index.html`]),
 );

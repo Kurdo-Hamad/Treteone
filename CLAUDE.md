@@ -56,6 +56,8 @@ no backend systems beyond the single form function in §8, without written appro
 - `subset-font` — build-time CJK subsetting
 - `sharp` AVIF quality set to **40** in `astro.config.mjs`
 - `vite.build.assetsInlineLimit: 0` — do not remove, see §10
+- GitHub Actions (`.github/workflows/checks.yml`) — runs the form tests, type
+  check, build and page-weight check on every pull request (Dec 2026)
 
 Rules:
 - **Output mode: static.** No UI framework, no hydration, no framework runtime.
@@ -89,8 +91,9 @@ The homepage is a gateway; detail lives on its own routes.
 | `/brands` | Page head · filterable brand directory (chips + search), a typeset index of names (§16) |
 | `/about` | Page head (lead: "Guangzhou Treteone Trading Co., Ltd. is a registered trading company in Guangzhou, Guangdong Province, China.") · six definition blocks. The registered-details band was removed (Nov 2026): it repeated the footer |
 | `/quote` | The form, on its own page |
+| `/privacy` | What the form collects and where it goes (Dec 2026, security audit). Linked beside the form only, not in the nav or footer |
 
-Each mirrored under `/zh/`. Fourteen routes, plus a not-found page in each language
+Each mirrored under `/zh/`. Sixteen pages, plus a not-found page in each language
 (`src/pages/404.astro`, `zh/404.astro`; noindex, out of the sitemap). Cloudflare
 Pages serves the nearest `404.html` — without one it answers every bad address with
 the homepage and a 200.
@@ -120,11 +123,11 @@ as filler. One `/products` page until a real product database exists (§12).
 ```
 src/
   data/         categories.ts industries.ts brands.ts scope.ts process.ts
-                navigation.ts company.ts hero.ts stats.ts …
+                navigation.ts company.ts heroSlides.ts quote.ts standIns.ts …
   i18n/         ui.ts                       helpers: t(), localisePath(), hreflang
-                en/  common home products industries sourcing brands about quote
+                en/  common home products industries sourcing brands about quote privacy
                      index.ts               barrel; fails the build on a duplicate key
-                zh/  the same eight modules, each typed against its en module
+                zh/  the same nine modules, each typed against its en module
                      index.ts
   styles/       tokens.css global.css
   components/   Header Footer ImagePlaceholder … one file per section
@@ -132,12 +135,13 @@ src/
   layouts/      Base.astro
   assets/       all photography — processed by astro:assets
   pages/        index.astro products.astro industries.astro sourcing.astro
-                brands.astro about.astro quote.astro
-                zh/… same seven
+                brands.astro about.astro quote.astro privacy.astro
+                zh/… same eight
 public/
   fonts/        General Sans, Roboto, Noto Sans SC — self-hosted WOFF2
   logos/        brand logos, slug.svg
-  _headers _redirects
+  _headers _redirects robots.txt
+docs/           HISTORY.md: notes from the 2026 build passes, not the current site
 functions/      the single quote endpoint
 scripts/        Node build tooling — not shipped, do not confuse with src/scripts/
 reference/      mockup.html (design authority), BUILD-PLAN.md, superseded material
@@ -466,6 +470,16 @@ The only conversion point. It must work. Already built — keep the logic, resty
 Env vars in Cloudflare Pages: `RESEND_API_KEY`, `QUOTE_FROM`, optional `QUOTE_TO`.
 Until set, the endpoint returns 502 and the form tells the buyer to email directly.
 
+**Security rules (audit, Dec 2026):**
+- The function checks each file's first bytes, not only its name. Keep it loose
+  about which accepted format it finds; a rejected enquiry is worse than an untidy one.
+- Photos over 1 MB are shrunk in the browser (`src/scripts/shrink-photo.ts`,
+  2400px). It keeps the function inside Cloudflare's free CPU allowance.
+- The function sends its own security headers; `public/_headers` does not reach it.
+- The limits, extensions and enquiry types exist in `functions/api/quote.ts` and
+  `src/data/quote.ts`. `npm run test:quote` fails if they differ.
+- `/privacy` describes what this code does. Change one, change the other.
+
 ---
 
 ## 9. Brands
@@ -488,7 +502,9 @@ Until set, the endpoint returns 502 and the form tells the buyer to email direct
 ## 10. Hosting and delivery
 
 Mainland China is in the audience:
-- **Self-host every font.** Google Fonts is unreachable there.
+- **Self-host every font.** Google Fonts is unreachable there. Browsers keep fonts
+  for a year, so the generated Chinese font carries a version in its address
+  (`?v=…`). Commit the rebuilt `public/fonts/noto-sans-sc.*` with any Chinese copy change.
 - No Google Maps, Analytics, YouTube, or any `gstatic` asset.
 - AVIF at q40 with fallback, sized to breakpoint, lazy below the fold.
 - **Never hotlink** images, fonts or scripts from another host (unsplash.com,
@@ -552,8 +568,9 @@ Do not invent any of this. Placeholder, and list it in the README.
   chosen by the client (Dec 2026; it replaced the Unsplash stand-ins) — see
   `src/assets/STAND-INS.md`. None of them is a photograph of Treteone.
 - Brand logo files, and confirmation of which brands may be shown as logos at all
-- Real reply-time commitment. The stat renders as an unconfirmed placeholder until
-  `confirmed: true` in `src/data/stats.ts`
+- Real reply-time commitment. Shown nowhere until the business confirms one
+- A lawyer's check of `/privacy`, and the client's agreement to its two promises
+  ("How long we keep it", "Your choices")
 - Professionally written Chinese copy, reviewed by a native speaker
 
 ---

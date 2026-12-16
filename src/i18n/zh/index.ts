@@ -4,6 +4,7 @@ import { brands } from './brands';
 import { common } from './common';
 import { home } from './home';
 import { industries } from './industries';
+import { privacy } from './privacy';
 import { products } from './products';
 import { quote } from './quote';
 import { sourcing } from './sourcing';
@@ -24,4 +25,5 @@ export const zh: UIStrings = {
   ...brands,
   ...about,
   ...quote,
+  ...privacy,
 };

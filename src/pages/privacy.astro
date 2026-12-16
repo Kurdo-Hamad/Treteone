@@ -1,0 +1,51 @@
+---
+import PageHero from '~/components/PageHero.astro';
+import RowList from '~/components/RowList.astro';
+import { company } from '~/data/company';
+import { getLangFromUrl, useTranslations } from '~/i18n/ui';
+import Base from '~/layouts/Base.astro';
+
+/**
+ * /privacy: what the quote form collects and where it goes (added Dec 2026,
+ * security audit). Linked from the quote form. The plain page hero in
+ * a short navy band (as on the not-found page), then one hairline row per
+ * question; no new components.
+ *
+ * The copy states what the code does. See the note in src/i18n/en/privacy.ts
+ * before changing either.
+ *
+ * Rendered for both languages: src/pages/zh/privacy.astro renders this file.
+ */
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+
+const rows = [
+  { title: t('privacy.receive.title'), body: t('privacy.receive.body') },
+  { title: t('privacy.photos.title'), body: t('privacy.photos.body') },
+  { title: t('privacy.use.title'), body: t('privacy.use.body') },
+  { title: t('privacy.where.title'), body: t('privacy.where.body')(company.email) },
+  { title: t('privacy.keep.title'), body: t('privacy.keep.body') },
+  { title: t('privacy.tracking.title'), body: t('privacy.tracking.body') },
+  { title: t('privacy.whatsapp.title'), body: t('privacy.whatsapp.body') },
+  { title: t('privacy.choices.title'), body: t('privacy.choices.body')(company.email) },
+];
+---
+
+<Base title={t('meta.privacy.title')} description={t('meta.privacy.description')}>
+  <section class="navy">
+    <div class="wrap sec">
+      <PageHero plain title={t('privacy.hero.title')} lead={t('privacy.hero.lead')} />
+    </div>
+  </section>
+  <div class="privacy__rows">
+    <RowList id="privacy-title" title={t('privacy.heading')} rows={rows} />
+  </div>
+</Base>
+
+<style>
+  /* RowList normally follows a Statement, which brings its own space below.
+     Here it follows a navy band. */
+  .privacy__rows {
+    padding-top: var(--sec-y-sm);
+  }
+</style>

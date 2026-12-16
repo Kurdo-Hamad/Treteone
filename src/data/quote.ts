@@ -3,10 +3,10 @@ import type { UIKey } from '~/i18n/ui';
 /**
  * Shape and limits of the quote form (CLAUDE.md §7).
  *
- * ⚠ These numbers exist a second time in functions/api/quote.ts, because §7
- * requires the same rules to be applied server side and a Cloudflare Pages
- * Function is bundled separately from the site — it cannot import from src/.
- * The function's copy is marked with the same warning. Change both.
+ * ⚠ These numbers, the extensions and the enquiry types exist a second time in
+ * functions/api/quote.ts, because §8 requires the same rules to be applied
+ * server side and a Cloudflare Pages Function is bundled separately from the
+ * site. Change both: `npm run test:quote` fails if they differ.
  *
  * The client reads these through data attributes rendered by QuoteForm.astro,
  * so the browser script holds no numbers of its own.

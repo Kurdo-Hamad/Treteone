@@ -22,6 +22,8 @@ export const sourcingHref = '/sourcing/';
 export const brandsHref = '/brands/';
 export const aboutHref = '/about/';
 export const quoteHref = '/quote/';
+/** Linked beside the quote form, where the information is given. Not in the nav. */
+export const privacyHref = '/privacy/';
 
 /** A category's own entry on /products. The slug is the element id there. */
 export const categoryHref = (slug: string): string => `${productsHref}#${slug}`;
