@@ -22,8 +22,6 @@ export const common = {
   'nav.about': 'About',
   'nav.openMenu': 'Open menu',
   'nav.closeMenu': 'Close menu',
-  /** Visible label of the Menu button below 900px (design v3). */
-  'nav.menu': 'Menu',
   'nav.skip': 'Skip to main content',
   'nav.homeShort': 'Home',
 
@@ -31,8 +29,6 @@ export const common = {
 
   // ---- calls to action ----------------------------------------------------
   'cta.quote': 'Request a quote',
-  /** Short form of cta.quote, for the header pill on phones. */
-  'cta.quoteShort': 'Quote',
   'cta.whatsapp': 'WhatsApp',
 
   // ---- 404 page (src/pages/404.astro, zh/404.astro) -------------------------
@@ -50,7 +46,8 @@ export const common = {
   // ---- footer -------------------------------------------------------------
   'footer.tagline': 'Industrial supply and sourcing, from Guangzhou to plants worldwide.',
   'footer.email': 'Email',
-  'footer.phone': 'Phone · WhatsApp',
+  'footer.call': 'Phone',
+  'footer.pages': 'Pages',
   'footer.office': 'Office',
   'footer.top': 'Back to top',
   'footer.rights': (year: number, name: string) => `© ${year} ${name}`,

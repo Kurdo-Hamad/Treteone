@@ -95,8 +95,9 @@ typography.
 | `brands.statement` | new | '此列表反映的是最常见的询价需求，而非我们可采购范围的上限。如果您需要的制造商不在其中，照样发来询价。' |
 | `brands.group.count` | new | (n: number \| string) => `${n} 家制造商` |
 | `brands.noMatch` | new | '没有匹配的制造商。这并不代表我们无法采购。' |
-| `nav.menu` | new | '菜单' |
 | `notFound.lead` | changed | '网址可能输入有误，或页面已被移动。请从首页重新开始，或直接发送部件号，由我们接手处理。' |
+| `footer.call` | new | '电话' |
+| `footer.pages` | new | '导航' |
 | `footer.tagline` | changed | '工业供应与采购，立足广州，服务全球工厂。' |
 | `home.hero.spares.line` | changed | '维修团队每周都在消耗的易耗件，按您手头已有的型号报价。' |
 | `home.hero.automation.line` | changed | 'PLC 与驱动硬件、变送器与分析仪，依据您的回路图或故障模块本身确定规格。' |
@@ -830,8 +831,8 @@ field. Re-approve with `npm approve-scripts esbuild` if esbuild's version moves.
 - Navy sections get `class="dark-surface"`, which flips the foreground roles,
   the control border and the focus ring in one place. `PageHero` and
   `RollingHero` also carry `data-header-dark-zone`, which starts the header dark.
-- Cyan `#06b6d4` is 2.4:1 on white. It is a fill (buttons on navy, the header
-  CTA) or a decoration — never text, never a focus ring, on a light ground.
+- Cyan `#06b6d4` is 2.4:1 on white. It is a fill (buttons on navy) or a
+  decoration — never text, never a focus ring, on a light ground.
 - Component media queries use 720px and 1040px only.
 - Never set a `style` attribute or `setAttribute('style', …)` — CSP. Assigning
   `el.style.foo` from script is fine.
